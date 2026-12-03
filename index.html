@@ -5120,7 +5120,7 @@ async function vwCall(base, params, ms = 25000) {
   const q = new URLSearchParams({ ...params, key: VW.key(), format: 'json', errorformat: 'json' });
   const d = VW.domain(); if (d) q.set('domain', d);
   try { return await jsonp(`${base}?${q.toString()}`, ms); }
-  catch (e) { if (!/timeout|시간/i.test(e.message)) throw e; return await jsonp(`${base}?${q.toString()}`, ms + 10000); }
+  catch (e) { if (!/timeout|net|시간/i.test(e.message)) throw e; await new Promise(r => setTimeout(r, 1500)); return await jsonp(`${base}?${q.toString()}`, ms + 10000); }
 }
 function vwExact(list, q) { const n = (t) => t.replace(/\s|번지/g, ''), k = n(q); const hit = list.filter(it => n(it.label).endsWith(k) || (it.road && n(it.road).endsWith(k))); return list.length === 1 ? list[0] : hit.length === 1 ? hit[0] : null; }
 async function vwSearch(query) {
