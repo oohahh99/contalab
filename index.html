@@ -144,9 +144,22 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 .sp-side .note{color:#777;font-size:11.5px;line-height:1.5;margin:8px 0 0}
 #spView{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;min-width:0}#spView svg{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);height:auto}
 .sp-empty{color:#666;font-size:15px}
+.s3wrap{position:relative;width:100%;height:100%;min-height:520px}.s3wrap canvas{display:block;width:100%;height:100%;cursor:grab;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.12)}.s3cap{position:absolute;left:18px;bottom:14px;font:12px ui-monospace,monospace;color:#555;display:flex;gap:10px;flex-wrap:wrap;pointer-events:none}.s3cap b{color:#222}
 #quick{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:#f7faf8}#quick .qrow{display:flex;gap:6px;margin-bottom:6px}#quick input{flex:1;min-width:0;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:5px 8px}#quick button{font-size:12px;white-space:nowrap}#quick .qrow button{flex:1}#quick .qrow:first-child button{flex:none}
 #quick small{display:block;color:#6b756f;font-size:11px;line-height:1.4}#qRes{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;font-size:12px}#qRes:empty{display:none}#qRes button{text-align:left;font-size:12px}
 #vwDiag{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:rgba(20,30,25,.3)}#vwDiag[hidden]{display:none}#vwDiag .card{width:min(640px,92vw);max-height:80vh;overflow:auto;padding:16px;font-size:12.5px}#vwDiag pre{white-space:pre-wrap;word-break:break-all;background:#f4f4f2;padding:8px;border-radius:6px;font-size:11.5px}
+#eumPanel{position:fixed;inset:0;z-index:41;display:flex;background:#eef1ee}#eumPanel[hidden]{display:none}
+.eum-side{width:300px;flex:none;background:#fff;border-right:1px solid #ddd;padding:14px 16px;overflow:auto;font-size:13px}.eum-side .lb{display:block;margin:12px 0 5px;color:#555;font-size:12px}
+.eum-side button{font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid #d5d5d0;background:#fafaf8;border-radius:7px;cursor:pointer}.eum-side button.pri{background:#1f4e8c;border-color:#1f4e8c;color:#fff}
+.eum-q{display:flex;gap:6px}.eum-q input{flex:1;min-width:0;padding:6px 8px;border:1px solid #ccc;border-radius:7px;font:inherit}
+#eumRes,#eumHist{display:flex;flex-direction:column;gap:4px;margin-top:6px}#eumRes button,#eumHist button{text-align:left;font-size:12px}.eum-btns{display:grid;gap:6px;margin-top:14px}.eum-side .note{color:#777;font-size:11.5px;line-height:1.5}
+#eumDoc{flex:1;overflow:auto;padding:24px 34px;font-size:13.5px;color:#222}#eumDoc>*{max-width:980px;margin-left:auto;margin-right:auto}
+.eum-wait{color:#666;padding:40px;text-align:center}.eum-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:3px solid #1f4e8c;padding-bottom:8px;margin-bottom:12px}.eum-h h2{margin:0;font-size:22px;color:#1f4e8c}.eum-h span{color:#777;font-size:12px}
+.eum-t{width:100%;border-collapse:collapse;background:#fff;margin-bottom:12px}.eum-t th,.eum-t td{border:1px solid #cfd6dd;padding:8px 10px;text-align:left;vertical-align:top}.eum-t th{background:#eef3f8;width:150px;font-weight:600;color:#1f3550}.eum-t td.sub{background:#f7f9fb;width:260px;font-size:12.5px;color:#334}.eum-t small{display:block;color:#777;font-size:11.5px;margin-top:2px}
+.eum-t details{margin-top:6px}.eum-t summary{cursor:pointer;color:#1f4e8c;font-size:12px;display:list-item}.eum-t .eum-mini{width:auto;margin-top:4px}.eum-t .eum-mini td{border:0;padding:2px 10px 2px 0;font-size:12px}.eum-map{background:#fff;border:1px solid #cfd6dd;margin-bottom:14px}.eum-mh{display:flex;background:#eef3f8;border-bottom:1px solid #cfd6dd}.eum-mh b,.eum-mh span{padding:8px 10px;font-weight:600;color:#1f3550}.eum-mh b{flex:1}.eum-mh span{width:200px;border-left:1px solid #cfd6dd}
+.eum-mb{display:flex}.eum-svg{flex:1;padding:8px}.eum-lg{width:200px;border-left:1px solid #cfd6dd;margin:0;padding:10px;list-style:none;font-size:12px}.eum-lg li{display:flex;align-items:center;gap:6px;margin:4px 0}.eum-lg i{display:inline-block;width:16px;height:12px;flex:none}
+.eum-s{font-size:15px;color:#1f3550;margin:18px auto 6px}.eum-n{color:#555;font-size:12.5px;line-height:1.6}.eum-note{background:#fff8e6;border:1px solid #f0dfb0;padding:10px 14px;font-size:12px;line-height:1.6;margin-top:16px}.eum-note ol{margin:6px 0 0;padding-left:18px}.eum-err pre{font-size:11px;white-space:pre-wrap}.warn{color:#c0392b}
+@media print{body.eum-printing>*:not(#eumPanel){display:none!important}body.eum-printing #eumPanel{position:static;display:block;background:#fff}body.eum-printing .eum-side{display:none}body.eum-printing #eumDoc{overflow:visible;padding:0}}
 #modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,30,25,.3);z-index:30}
 #modal .card{position:relative;width:340px;padding:16px}
 #modal h3{margin:0 0 8px;font-size:15px}
@@ -198,7 +211,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 <button id="bLabels" class="on">라벨</button><button id="bLabMenu" aria-label="라벨 종류">▾</button><button id="bKind">건물 종류색</button>
 <button id="bAcc" disabled title="준비 중">정도</button><button id="bAccMenu" disabled aria-label="정도 메뉴">▾</button>
 <span class="sep"></span>
-<button id="bSite">대지분석</button><button id="bShot">이미지</button><button id="bExport" class="pri">스케치업 내보내기</button>
+<button id="bSite">대지분석</button><button id="bEum">토지이음</button><button id="bShot">이미지</button><button id="bExport" class="pri">스케치업 내보내기</button>
 </nav>
 <div id="legend" class="card"></div>
 <input type="color" id="legPick" hidden>
@@ -315,6 +328,16 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 <div id="info" class="card"></div>
 <div id="busy"><div><span id="busyT">처리 중…</span><button id="busyX" hidden style="margin-left:10px">취소</button></div></div>
 <div id="vwDiag" hidden><div class="card"><h3 style="margin:0 0 8px">브이월드 연결 점검</h3><div id="vwDiagOut">점검 중…</div><div style="text-align:right;margin-top:10px"><button id="vwDiagClose">닫기</button></div></div></div>
+<div id="eumPanel" hidden>
+<aside class="eum-side"><div class="sp-head"><b>토지이음 · 토지이용계획</b><button id="eumClose" aria-label="닫기">✕</button></div>
+<label class="lb">주소 · 지번</label><div class="eum-q"><input id="eumQ" type="search" placeholder="예: 해운대구 우동 49-3" autocomplete="off"><button id="eumGo" class="pri">열람</button></div>
+<div id="eumRes"></div>
+<label class="lb">최근 열람</label><div id="eumHist"></div>
+<div class="eum-btns"><button id="eumPrint">인쇄 · PDF</button><button id="eumSvg">확인도면 SVG</button><button id="eumSite">이 필지로 대지분석</button></div>
+<p class="note">브이월드 공개 자료(연속지적도·용도지역·국가중점 토지이용계획)로 만든 참고용 화면이에요. 법적 효력이 없어요.</p>
+</aside>
+<main id="eumDoc"><div class="eum-wait">왼쪽에 지번을 넣고 열람을 누르세요</div></main>
+</div>
 <div id="sitePanel" hidden>
 <aside class="sp-side">
 <div class="sp-head"><b>대지분석</b><button id="spClose" aria-label="닫기">✕</button></div>
@@ -4235,6 +4258,7 @@ function siteRender() {
     else if (SITE.tab === 'sec') out = sectionSVG(1000);
     else if (SITE.tab === 'near') out = nearSVG(1440);
     else if (SITE.tab === 'combo') out = comboRender();
+    else if (SITE.tab === 'd3') { site3DRender(view).catch(e => { console.error(e); view.innerHTML = `<div class="sp-empty">${esc(e.message)}</div>`; }); return; }
     else { view.innerHTML = '<div class="sp-empty">왼쪽 버튼으로 3D 화면에서 대지와 분석 반경을 볼 수 있어요</div>'; SITE.last = null; return; }
   } catch (e) { console.error(e); view.innerHTML = `<div class="sp-empty">도판을 만들지 못했어요: ${esc(e.message)}</div>`; return; }
   SITE.last = out; view.innerHTML = out.svg;
@@ -4263,6 +4287,7 @@ function siteOpts() {
   else if (SITE.tab === 'combo') { comboOpts(el); return; }
   else if (SITE.tab === 'parcel') h = `<p class="note">연속지적도와 대지 필지를 브이월드에서 실시간으로 받아요. 대지 필지는 빨간색, 면적·용도지역·공시지가는 범례에 나와요.</p><button id="spReVw" class="wide">브이월드 다시 받기</button>`;
   else if (SITE.tab === 'wind' || SITE.tab === 'comfort') { wxOpts(el); return; }
+  else if (SITE.tab === 'd3') { s3Opts(el); return; }
   else h = `<button id="sp3D" class="wide pri">3D 화면에서 대지·반경 보기</button><p class="note">3D 화면으로 돌아가 대지를 가운데 두고 분석 반경 원을 표시해요. 그 상태로 '이미지'를 누르면 3D 다이어그램을 저장할 수 있어요.</p>`;
   el.innerHTML = h;
   el.querySelectorAll('[data-plate]').forEach(b => b.onclick = () => { SITE.plate = b.dataset.plate; siteOpts(); siteRender(); });
@@ -4279,7 +4304,7 @@ function siteOpts() {
   const hs = $('#spHours'); if (hs) hs.onchange = () => { SITE.hours = hs.value; siteRender(); };
   const rv = $('#spReVw'); if (rv) rv.onclick = () => { SITE.vw = null; if (typeof VW !== 'undefined') VW.cache.clear(); siteOnline(); };
 }
-function siteSetTab(t) { SITE.tab = t; document.querySelectorAll('#spTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); siteOpts(); siteRender(); }
+function siteSetTab(t) { if (t !== 'd3' && typeof s3Stop === 'function') s3Stop(); SITE.tab = t; document.querySelectorAll('#spTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); siteOpts(); siteRender(); }
 function siteDefault() {
   if (SITE.x != null || !DATA) return;
   if (S.area) { SITE.x = S.area.cx; SITE.y = S.area.cy; SITE.r = Math.max(200, Math.min(1500, Math.round(S.area.size / 2 / 50) * 50)); }
@@ -4293,7 +4318,7 @@ function openSite() {
   siteInfo(); siteSetTab(SITE.tab); siteStats(); if (typeof siteOnline === 'function') siteOnline().catch(e => console.error(e));
   if (!SITE.stations && DATA.src && DATA.src.find) { const Ls = DATA.src.find(['A013']); SITE.stations = []; if (Ls.length) DATA.src.load(Ls[0], DATA.extW, null, true).then(r => { SITE.stations = r.feats.map(f => ({ ...f, parts: f.parts.map(p => p.map(q => [q[0] - DATA.ox, q[1] - DATA.oy])) })); if (SITE.tab === 'near') siteRender(); }).catch(() => { }); }
 }
-function closeSite() { $('#sitePanel').hidden = true; }
+function closeSite() { $('#sitePanel').hidden = true; if (typeof s3Stop === 'function') s3Stop(); }
 function sitePicked(p) { SITE.x = p[0]; SITE.y = p[1]; SITE.sec = null; SITE.vw = null; SITE.bound = []; openSite(); }
 function site3D() {
   closeSite(); const z = demAt(SITE.x, SITE.y) ?? 0;
@@ -4316,6 +4341,7 @@ function siteViewClick(e) {
 function siteFileName(ext) { const t = (SITE.last && SITE.last.title || '대지분석').replace(/[\\/:*?"<>|·\s]+/g, '_'); return `대지분석_${t}.${ext}`; }
 function siteSaveSVG() { if (!SITE.last) return; download(new Blob([SITE.last.svg], { type: 'image/svg+xml' }), siteFileName('svg')); }
 function siteSavePNG() {
+  if (SITE.last && SITE.last.canvas) { SITE.last.canvas.toBlob(b => download(b, '대지분석_3D.png'), 'image/png'); return; }
   if (!SITE.last) return; const { svg, W, H } = SITE.last, sc = SITE.res / Math.max(W, H) * Math.max(1, Math.max(W, H) / 1000);
   const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   img.onload = () => { const c = document.createElement('canvas'); const res = W >= 4200 ? W : SITE.res; c.width = Math.round(W * res / Math.max(W, H)); c.height = Math.round(H * res / Math.max(W, H)); const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => download(b, siteFileName('png')), 'image/png'); };
@@ -4503,15 +4529,15 @@ async function wxRender(view) {
 // 건폐율·용적률 분포, 보행권, 주변 시설·지명, 등고선, 향, 조망(가시권), 여러 시각 그림자, 대지 경계, 반경 안 요약, 전체 내려받기, A3 도판, 쌓아 보기
 Object.assign(SITE, { bound: [], pick: null, tmp: [], speed: 80, eye: 1.6, hours: '9,12,15', comboView: 'one', sheetTitle: '' });
 const PLATE_GROUPS = [
-  ['기본', [['all', '종합 현황도'], ['figure', '형태 (도형-배경)']]],
-  ['토지', [['parcel', '지적 (필지)'], ['zone', '용도지역']]],
+  ['기본', [['aerial', '항공사진'], ['all', '종합 현황도'], ['figure', '형태 (도형-배경)']]],
+  ['토지', [['parcel', '지적 (필지)'], ['zone', '용도지역'], ['jiga', '공시지가']]],
   ['건물', [['use', '건물 용도'], ['height', '건물 높이 (층수)'], ['bcr', '건폐율 분포'], ['far', '용적률 분포']]],
-  ['도시', [['road', '도로 체계'], ['walk', '보행권'], ['green', '녹지·수계'], ['names', '주변 시설·지명']]],
+  ['도시', [['road', '도로 체계'], ['walk', '보행권'], ['transit', '대중교통'], ['green', '녹지·수계'], ['names', '주변 시설·지명']]],
   ['지형', [['contour', '등고선'], ['terrain', '표고'], ['slope', '경사도'], ['aspect', '향']]],
-  ['환경', [['view', '조망 (가시권)']]]
+  ['환경', [['view', '조망 (가시권)'], ['svf', '개방감 (하늘 보임)']]]
 ];
 PLATES.length = 0; for (const [, list] of PLATE_GROUPS) PLATES.push(...list);
-SITE.combo = { all: true, figure: true, parcel: true, zone: true, use: true, height: true, bcr: false, far: false, road: true, walk: false, green: true, names: false, contour: false, terrain: true, slope: false, aspect: false, view: false };
+SITE.combo = { aerial: true, jiga: false, transit: false, all: true, figure: true, parcel: true, zone: true, use: true, height: true, bcr: false, far: false, road: true, walk: false, green: true, names: false, contour: false, terrain: true, slope: false, aspect: false, view: false };
 SITE.plate = 'all'; SITE.tab = 'combo';
 SITE_TABS.length = 0; SITE_TABS.push(['combo', '01', '도판 결합'], ['parcel', '02', '지적(필지)'], ['sun', '03', '일조·그림자'], ['sec', '04', '단면'], ['near', '05', '주변 반경'], ['d3', '06', '3D 보기'], ['wind', '07', '바람'], ['comfort', '08', '열쾌적']);
 
@@ -4543,7 +4569,83 @@ const niceStep = (v) => [10, 20, 25, 30, 40, 50, 75, 100, 150, 200].reduce((a, b
 
 // ---------- 추가 도판 ----------
 const ASP = [['북', '#4f7fbf'], ['북동', '#6fb1d6'], ['동', '#9fd3a8'], ['남동', '#e9e27a'], ['남', '#f2a65a'], ['남서', '#e0684b'], ['서', '#b5539b'], ['북서', '#7a63b8']];
+const ASYNC = { aerial: null, transit: null };
+const waitMsg = (M, th, msg) => `<text x="${M.cx}" y="${M.cy - 40}" text-anchor="middle" font-size="22" font-weight="700" fill="${th.text}">${esc(msg)}</text>`;
+// 항공사진: 위성사진 타일을 받아 지도 좌표(TM)에 맞게 다시 그림
+async function siteAerial(R) {
+  const key = [SITE.x, SITE.y, R, S.satSrc].map(v => typeof v === 'number' ? Math.round(v) : v).join('|');
+  if (ASYNC.aerial && ASYNC.aerial.key === key) return ASYNC.aerial;
+  ASYNC.aerial = { key, loading: true };
+  const N = 1000, ext = R, toLL = (x, y) => U.tmInverse(DATA.P, x + DATA.ox, y + DATA.oy);
+  const c4 = [toLL(SITE.x - ext, SITE.y - ext), toLL(SITE.x + ext, SITE.y - ext), toLL(SITE.x - ext, SITE.y + ext), toLL(SITE.x + ext, SITE.y + ext)];
+  const mt = (la, lo, z) => { const n = 2 ** z, sn = Math.sin(la * Math.PI / 180); return [(lo + 180) / 360 * n * 256, (0.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * n * 256]; };
+  let z = Math.min(19, Math.round(Math.log2(156543.034 * Math.cos(c4[0][0] * Math.PI / 180) / (2 * ext / N)))), tx0, ty0, tx1, ty1;
+  for (; z >= 12; z--) { const ps = c4.map(c => mt(c[0], c[1], z)); tx0 = Math.floor(Math.min(...ps.map(p => p[0])) / 256); tx1 = Math.floor(Math.max(...ps.map(p => p[0])) / 256); ty0 = Math.floor(Math.min(...ps.map(p => p[1])) / 256); ty1 = Math.floor(Math.max(...ps.map(p => p[1])) / 256); if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= 100) break; }
+  const url = (x, y) => S.satSrc === 'vworld' && S.vkey ? `https://api.vworld.kr/req/wmts/1.0.0/${encodeURIComponent(S.vkey)}/Satellite/${z}/${y}/${x}.jpeg` : `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+  const mos = Object.assign(document.createElement('canvas'), { width: (tx1 - tx0 + 1) * 256, height: (ty1 - ty0 + 1) * 256 }), mg = mos.getContext('2d'); let ok = 0;
+  const jobs = []; for (let y = ty0; y <= ty1; y++) for (let x = tx0; x <= tx1; x++) jobs.push([x, y]);
+  await Promise.all(Array.from({ length: 6 }, async () => { while (jobs.length) { const [x, y] = jobs.shift(); await new Promise(res => { const im = new Image(); const to = setTimeout(() => res(), 10000); im.crossOrigin = 'anonymous'; im.onload = () => { try { mg.drawImage(im, (x - tx0) * 256, (y - ty0) * 256); ok++; } catch (e) { } clearTimeout(to); res(); }; im.onerror = () => { clearTimeout(to); res(); }; im.src = url(x, y); }); } }));
+  if (!ok) { ASYNC.aerial = { key, err: '항공사진 타일을 받지 못했어요 (인터넷·브이월드 키 확인)' }; return ASYNC.aerial; }
+  const src = mg.getImageData(0, 0, mos.width, mos.height).data, out = document.createElement('canvas'); out.width = out.height = N; const og = out.getContext('2d'), im = og.createImageData(N, N), S16 = 16, gp = [];
+  for (let j = 0; j <= N; j += S16) for (let i = 0; i <= N; i += S16) { const ll = toLL(SITE.x - ext + i / N * 2 * ext, SITE.y + ext - j / N * 2 * ext); gp.push(mt(ll[0], ll[1], z)); }
+  const gw = N / S16 + 1;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const gi = Math.min(gw - 2, Math.floor(i / S16)), gj = Math.min(gw - 2, Math.floor(j / S16)), u = (i - gi * S16) / S16, v = (j - gj * S16) / S16, a = gp[gj * gw + gi], b = gp[gj * gw + gi + 1], c = gp[(gj + 1) * gw + gi], d = gp[(gj + 1) * gw + gi + 1];
+    const px = Math.round((a[0] * (1 - u) + b[0] * u) * (1 - v) + (c[0] * (1 - u) + d[0] * u) * v - tx0 * 256), py = Math.round((a[1] * (1 - u) + b[1] * u) * (1 - v) + (c[1] * (1 - u) + d[1] * u) * v - ty0 * 256);
+    if (px < 0 || py < 0 || px >= mos.width || py >= mos.height) continue; const so = (py * mos.width + px) * 4, o = (j * N + i) * 4; im.data[o] = src[so]; im.data[o + 1] = src[so + 1]; im.data[o + 2] = src[so + 2]; im.data[o + 3] = 255;
+  }
+  og.putImageData(im, 0, 0);
+  ASYNC.aerial = { key, url: out.toDataURL('image/jpeg', 0.85), ext, src: S.satSrc === 'vworld' && S.vkey ? '브이월드 항공영상' : 'Esri World Imagery' }; return ASYNC.aerial;
+}
+// 대중교통: OpenStreetMap(Overpass)에서 버스 정류장·철도/지하철역
+async function siteTransit(R) {
+  const key = [SITE.x, SITE.y, R].map(Math.round).join('|'); if (ASYNC.transit && ASYNC.transit.key === key) return ASYNC.transit;
+  ASYNC.transit = { key, loading: true };
+  const a = U.tmInverse(DATA.P, SITE.x - R + DATA.ox, SITE.y - R + DATA.oy), b = U.tmInverse(DATA.P, SITE.x + R + DATA.ox, SITE.y + R + DATA.oy), bb = `${Math.min(a[0], b[0])},${Math.min(a[1], b[1])},${Math.max(a[0], b[0])},${Math.max(a[1], b[1])}`;
+  const q = `[out:json][timeout:25];(node["highway"="bus_stop"](${bb});node["railway"~"^(station|halt|subway_entrance)$"](${bb});node["public_transport"="station"](${bb}););out body;`;
+  try {
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json(), P = DATA.P, list = (d.elements || []).map(e => { const t = llToTM(P, e.lat, e.lon); const tg = e.tags || {}; return { x: t[0] - DATA.ox, y: t[1] - DATA.oy, name: tg.name || tg['name:ko'] || '', kind: tg.highway === 'bus_stop' ? 'bus' : tg.railway === 'subway_entrance' ? 'exit' : 'station', sub: /subway|metro|지하철|도시철도/.test((tg.station || '') + (tg.subway || '') + (tg.network || '') + (tg.name || '')) }; });
+    ASYNC.transit = { key, list }; } catch (e) { ASYNC.transit = { key, err: 'OpenStreetMap 대중교통 자료를 받지 못했어요: ' + e.message }; }
+  return ASYNC.transit;
+}
 const PLATE_EXT = {
+  aerial: (M, th, F) => {
+    const A = ASYNC.aerial, key = [SITE.x, SITE.y, M.R * 1.06, S.satSrc].map(v => typeof v === 'number' ? Math.round(v) : v).join('|');
+    if (!A || A.key !== key) { siteAerial(M.R * 1.06).then(() => { if (!$('#sitePanel').hidden) siteRender(); }); return { body: baseLayers(M, th, F) + waitMsg(M, th, '항공사진 받는 중…'), legend: [], head: '' }; }
+    if (A.loading) return { body: baseLayers(M, th, F) + waitMsg(M, th, '항공사진 받는 중…'), legend: [], head: '' };
+    if (A.err) return { body: baseLayers(M, th, F) + waitMsg(M, th, A.err), legend: [], head: '' };
+    const sz = 2 * A.ext * M.k;
+    return { body: `<image href="${A.url}" x="${M.cx - sz / 2}" y="${M.cy - sz / 2}" width="${sz}" height="${sz}" preserveAspectRatio="none"/>` + bldSVG(M, F.bld, () => 'none', '#ffffff', 0.5), legend: [['none', `출처: ${A.src}`]], head: '항공사진 (건물 윤곽 = 수치지도)' };
+  },
+  transit: (M, th, F) => {
+    const T0 = ASYNC.transit, key = [SITE.x, SITE.y, M.R * 1.05].map(Math.round).join('|');
+    let body = baseLayers(M, th, F) + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#3a3d41' : '#e6e3dc');
+    if (!T0 || T0.key !== key) { siteTransit(M.R * 1.05).then(() => { if (!$('#sitePanel').hidden) siteRender(); }); return { body: body + waitMsg(M, th, '대중교통 자료 받는 중…'), legend: [], head: '' }; }
+    if (T0.loading) return { body: body + waitMsg(M, th, '대중교통 자료 받는 중…'), legend: [], head: '' };
+    if (T0.err) return { body: body + waitMsg(M, th, T0.err), legend: [], head: '' };
+    for (const [m, c] of [[5, '#1b7f5f'], [10, '#e9c46a']]) { const r = m * SITE.speed * M.k; body += `<circle cx="${M.X(SITE.x)}" cy="${M.Y(SITE.y)}" r="${r}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="8 5"/><text x="${M.X(SITE.x) + 4}" y="${M.Y(SITE.y) - r + 15}" font-size="12" font-weight="700" fill="${c}">도보 ${m}분</text>`; }
+    let n1 = 0, n2 = 0, lab = ''; const seen = new Set();
+    for (const p of T0.list) { if (!inSite(p.x, p.y, M.R * 1.05)) continue;
+      if (p.kind === 'bus') { n1++; body += `<circle cx="${M.X(p.x)}" cy="${M.Y(p.y)}" r="4.5" fill="#2b6cb0" stroke="#fff" stroke-width="1.2"/>`; }
+      else if (p.kind === 'exit') body += `<rect x="${M.X(p.x) - 3.5}" y="${M.Y(p.y) - 3.5}" width="7" height="7" fill="#e67e22" stroke="#fff"/>`;
+      else { n2++; body += `<circle cx="${M.X(p.x)}" cy="${M.Y(p.y)}" r="9" fill="#e67e22" stroke="#fff" stroke-width="2"/>`; const nm = p.name.replace(/역$/, '') + '역'; if (p.name && !seen.has(nm)) { seen.add(nm); lab += `<text x="${M.X(p.x)}" y="${M.Y(p.y) - 14}" text-anchor="middle" font-size="13" font-weight="700" fill="${th.text}" stroke="${th.bg}" stroke-width="3" paint-order="stroke">${esc(nm)}</text>`; } } }
+    return { body: body + lab, legend: [['#2b6cb0', `버스 정류장 ${n1}곳`, 'dot'], ['#e67e22', `철도·지하철역 ${n2}곳 (네모 = 출입구)`, 'dot'], ['#1b7f5f', `도보 5분 (${5 * SITE.speed}m)`, 'line'], ['#e9c46a', `도보 10분 (${10 * SITE.speed}m)`, 'line']], head: '대중교통 (© OpenStreetMap 기여자)' };
+  },
+  jiga: (M, th, F) => {
+    const V = SITE.vw; let body = baseLayers(M, th, F, { green: th.land });
+    if (!V || V.loading) return { body: body + waitMsg(M, th, '브이월드에서 받는 중…'), legend: [], head: '' };
+    const ps = V.parcels.filter(f => f.t === 'A' && +f.props.jiga > 0); if (!ps.length) return { body: body + waitMsg(M, th, '공시지가 자료가 없어요 · ⚙ 연결 점검'), legend: [], head: '' };
+    const vals = ps.map(f => +f.props.jiga).sort((a, b) => a - b), qv = [0.2, 0.4, 0.6, 0.8].map(q => vals[Math.floor(q * (vals.length - 1))]), cols = ['#fff5d6', '#fdd49e', '#fc8d59', '#d7301f', '#7f0000'];
+    const groups = cols.map(() => ''); for (const f of ps) { const v = +f.props.jiga, c = qv.findIndex(t => v <= t); groups[c < 0 ? 4 : c] += M.path(f, true); }
+    groups.forEach((d, c) => { if (d) body += `<path d="${d}" fill="${cols[c]}" fill-rule="evenodd" stroke="#fff" stroke-width="0.4"/>`; });
+    body += bldSVG(M, F.bld, () => 'none', '#555', 0.3);
+    const site = siteParcel(); if (site) body += `<path d="${M.path(site.f, true)}" fill="none" stroke="#1d3557" stroke-width="2.5"/>`;
+    const man = (v) => (v / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 0 });
+    const lg = cols.map((c, i) => [c, i === 0 ? `${man(vals[0])}–${man(qv[0])}만원/㎡` : i === 4 ? `${man(qv[3])}만원/㎡ 이상` : `${man(qv[i - 1])}–${man(qv[i])}만원/㎡`]);
+    if (site && site.jiga) lg.push(['#1d3557', `대지 ${man(site.jiga)}만원/㎡ (${site.year})`, 'line']);
+    return { body, legend: lg, head: '개별공시지가 (브이월드 연속지적도, 5분위)' };
+  },
   bcr: (M, th, F) => blockPlate(M, th, 'bcr'),
   far: (M, th, F) => blockPlate(M, th, 'far'),
   walk: (M, th, F) => {
@@ -4588,6 +4690,20 @@ const PLATE_EXT = {
       if (inSite(x, y)) { cnt[k]++; tot++; } return k; }, k => k === 8 ? [236, 236, 234] : U.hex2rgb(ASP[k][1]).map(v => Math.round(v * 255)));
     body += bldSVG(M, F.bld, () => 'none', '#ffffff', 0.7);
     return { body, legend: ASP.map((a, i) => [a[1], `${a[0]}향 · ${tot ? Math.round(cnt[i] / tot * 100) : 0}%`]).concat([['#ececea', `평지 (경사 3% 미만) · ${tot ? Math.round(cnt[8] / tot * 100) : 0}%`]]), head: '향 (경사면이 바라보는 방향, 도북 기준)' };
+  },
+  svf: (M, th, F) => {
+    const ext = M.R * 1.06, N = Math.min(200, Math.max(100, Math.round(2 * ext / 6))), B = bldInfo(ext * 1.1), Rb = bldRaster(ext, N, B), cell = 2 * ext / N, H = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, x = SITE.x - ext + (i + 0.5) * cell, y = SITE.y + ext - (j + 0.5) * cell; H[k] = (demAt(x, y) ?? 0) + (Rb.cov[k] > 0.5 ? Rb.fl[k] * (S.floorH || 3.3) : 0); }
+    const D16 = Array.from({ length: 16 }, (_, a) => [Math.cos(a * Math.PI / 8), Math.sin(a * Math.PI / 8)]), maxD = Math.min(150, ext), steps = Math.ceil(maxD / cell), V = new Float32Array(N * N).fill(NaN); let sum = 0, cnt = 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i, x = SITE.x - ext + (i + 0.5) * cell, y = SITE.y + ext - (j + 0.5) * cell; if (Rb.cov[k] > 0.5 || !inSite(x, y, ext)) continue;
+      const z0 = H[k] + 1.5; let acc = 0;
+      for (const [dx, dy] of D16) { let mx = 0; for (let s2 = 1; s2 <= steps; s2++) { const ii = Math.round(i + dx * s2), jj = Math.round(j - dy * s2); if (ii < 0 || jj < 0 || ii >= N || jj >= N) break; const t = (H[jj * N + ii] - z0) / (s2 * cell); if (t > mx) mx = t; } const sn = mx / Math.sqrt(1 + mx * mx); acc += sn * sn; }
+      V[k] = 1 - acc / 16; if (inSite(x, y)) { sum += V[k]; cnt++; } }
+    const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N), st = [[40, 40, 90], [90, 80, 160], [120, 170, 210], [220, 240, 250]];
+    for (let k = 0; k < N * N; k++) { if (isNaN(V[k])) continue; const col = ramp(st, (V[k] - 0.3) / 0.7); im.data[k * 4] = col[0]; im.data[k * 4 + 1] = col[1]; im.data[k * 4 + 2] = col[2]; im.data[k * 4 + 3] = 225; }
+    g.putImageData(im, 0, 0); const sz = 2 * ext * M.k;
+    const body = `<image href="${c.toDataURL('image/png')}" x="${M.cx - sz / 2}" y="${M.cy - sz / 2}" width="${sz}" height="${sz}" preserveAspectRatio="none"/>` + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#888' : '#ffffff', '#555', 0.4);
+    return { body, legend: [[hex(st[3]), '하늘이 넓게 보임 (1.0)'], [hex(st[2]), '0.75'], [hex(st[1]), '0.5'], [hex(st[0]), '막힘 (0.3 이하)'], ['none', `범위 평균 ${(cnt ? sum / cnt : 0).toFixed(2)}`]], head: '개방감 (하늘 보임 비율, 눈높이 1.5m · 150m 안 건물·지형)' };
   },
   view: (M, th, F) => {
     const ext = M.R * 1.06, N = Math.min(320, Math.max(120, Math.round(2 * ext / 4))), B = bldInfo(ext * 1.05), Rb = bldRaster(ext, N, B), cell = 2 * ext / N, H = new Float32Array(N * N);
@@ -4730,6 +4846,179 @@ function siteBoundClick(w, dbl) {
 $('#spTabs').innerHTML = SITE_TABS.map(([k, n, l]) => `<button data-tab="${k}"><span>${n}</span>${l}</button>`).join('');
 document.querySelectorAll('#spTabs button').forEach(b => b.onclick = () => siteSetTab(b.dataset.tab));
 Object.assign(window.ContaLab.site, { stack: stackSVG, a3: a3SVG, stats: siteStats, saveAll: siteSaveAll });
+
+// ===================== 대지분석 3D 보기 (분석 범위 원판 + 건물 매스 + 바람 흐름 애니메이션) =====================
+// 분석 범위만 잘라 원판으로 보여줌. 바람은 가장 가까운 관측소(TMYx)의 주풍향·평균풍속을 받아
+// 건물을 장애물로 둔 2D 퍼텐셜 흐름을 높이 3층(10m 미만 · 10–30m · 30m 이상)으로 풀고, 입자 흐름선으로 그림.
+const S3 = { az: -0.6, el: 0.62, ex: 1, wind: true, season: 'year', anim: 0, scene: null, field: null, parts: null, key: '' };
+function s3Data() {
+  const R = SITE.r, B = bldInfo(R * 1.02).filter(b => b.f.parts[0].every(p => (p[0] - SITE.x) ** 2 + (p[1] - SITE.y) ** 2 <= R * R)).map(b => ({ ...b, z0: demAt(b.cx, b.cy) ?? 0 }));
+  const n = 56, step = 2 * R / n, G = [];
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = SITE.x - R + i * step, y = SITE.y - R + j * step; G.push(demAt(x, y) ?? 0); }
+  let zmin = Infinity, zmax = -Infinity; for (const z of G) { zmin = Math.min(zmin, z); zmax = Math.max(zmax, z); }
+  for (const b of B) zmax = Math.max(zmax, b.z0 + b.h);
+  return { R, B, G, n, step, zmin, zmax };
+}
+function s3Proj(W, H, D) {
+  const ca = Math.cos(S3.az), sa = Math.sin(S3.az), se = Math.sin(S3.el), ce = Math.cos(S3.el);
+  const sc = Math.min(W / (2.25 * D.R), H / (2 * D.R * se + (D.zmax - D.zmin + 30) * ce * S3.ex) / 1.08), cx = W / 2, z0 = D.zmin - 12;
+  const cy = H / 2 + ((D.zmax - z0) * ce * S3.ex * sc) / 2 - 10;
+  const P = (x, y, z) => { const dx = x - SITE.x, dy = y - SITE.y, xr = dx * ca - dy * sa, yr = dx * sa + dy * ca; return [cx + xr * sc, cy - yr * se * sc - (z - z0) * ce * S3.ex * sc, yr]; };
+  return { P, sc, z0 };
+}
+const shadeC = (c, k) => `rgb(${c.map(v => Math.round(Math.max(0, Math.min(255, v * k)))).join(',')})`;
+function s3DrawScene(cv, D) {
+  const W = cv.width, H = cv.height, g = cv.getContext('2d'), { P, z0 } = s3Proj(W, H, D), th = THEME[SITE.theme], R = D.R;
+  g.fillStyle = th.bg; g.fillRect(0, 0, W, H);
+  const L = [Math.cos(S3.az + 2.2) * 0.6, Math.sin(S3.az + 2.2) * 0.6, 0.75]; // 빛 방향
+  // 원판 옆면
+  const ring = []; for (let k = 0; k <= 180; k++) { const a = k / 180 * Math.PI * 2, x = SITE.x + Math.cos(a) * R, y = SITE.y + Math.sin(a) * R; ring.push([x, y, demAt(x, y) ?? D.zmin]); }
+  const side = SITE.theme === 'dark' ? [70, 74, 80] : [150, 152, 158];
+  for (let k = 0; k < 180; k++) { const a = ring[k], b = ring[k + 1], pa = P(...a), pb = P(...b), qa = P(a[0], a[1], z0), qb = P(b[0], b[1], z0); g.fillStyle = shadeC(side, 0.85 + 0.2 * Math.cos(k / 180 * Math.PI * 2 + S3.az)); g.beginPath(); g.moveTo(pa[0], pa[1]); g.lineTo(pb[0], pb[1]); g.lineTo(qb[0], qb[1]); g.lineTo(qa[0], qa[1]); g.closePath(); g.fill(); }
+  // 지형 칸 + 건물을 깊이 순으로
+  const items = [], { n, step, G } = D, base = SITE.theme === 'dark' ? [96, 100, 106] : [236, 236, 232];
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = SITE.x - R + (i + 0.5) * step, y = SITE.y - R + (j + 0.5) * step; if ((x - SITE.x) ** 2 + (y - SITE.y) ** 2 > (R + step * 0.7) ** 2) continue;
+    const z = [G[j * (n + 1) + i], G[j * (n + 1) + i + 1], G[(j + 1) * (n + 1) + i + 1], G[(j + 1) * (n + 1) + i]];
+    const nx = -((z[1] + z[2]) - (z[0] + z[3])) / (2 * step), ny = -((z[2] + z[3]) - (z[0] + z[1])) / (2 * step), ln = Math.hypot(nx, ny, 1), lit = Math.max(0.55, (nx * L[0] + ny * L[1] + L[2]) / ln);
+    const pts = [[x - step / 2, y - step / 2, z[0]], [x + step / 2, y - step / 2, z[1]], [x + step / 2, y + step / 2, z[2]], [x - step / 2, y + step / 2, z[3]]].map(p => { const dx = p[0] - SITE.x, dy = p[1] - SITE.y, d = Math.hypot(dx, dy); if (d > R) { p[0] = SITE.x + dx / d * R; p[1] = SITE.y + dy / d * R; } return p; });
+    items.push({ d: P(x, y, 0)[2], draw: () => { g.fillStyle = shadeC(base, 0.72 + 0.3 * lit); g.strokeStyle = g.fillStyle; g.lineWidth = 0.6; g.beginPath(); pts.forEach((p, k) => { const q = P(...p); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath(); g.fill(); g.stroke(); } });
+  }
+  const bc = SITE.theme === 'dark' ? [150, 154, 160] : [196, 196, 198];
+  for (const b of D.B) {
+    const top = b.z0 + Math.max(2, b.h);
+    items.push({ d: P(b.cx, b.cy, 0)[2] - 0.01, draw: () => {
+      for (const r of b.f.parts) { const rr = U.cleanRing(r); for (let k = 0; k < rr.length; k++) { const a = rr[k], c = rr[(k + 1) % rr.length], ex = c[0] - a[0], ey = c[1] - a[1], ln = Math.hypot(ex, ey) || 1, nx = ey / ln, ny = -ex / ln;
+          const ca = Math.cos(S3.az), sa = Math.sin(S3.az); if (nx * sa + ny * ca > 0.02 && U.area2(rr) > 0) continue; // 뒤를 보는 벽은 생략
+          const lit = 0.62 + 0.38 * Math.max(0, nx * L[0] + ny * L[1]);
+          const p1 = P(a[0], a[1], b.z0 - 1), p2 = P(c[0], c[1], b.z0 - 1), p3 = P(c[0], c[1], top), p4 = P(a[0], a[1], top);
+          g.fillStyle = shadeC(bc, lit); g.beginPath(); g.moveTo(p1[0], p1[1]); g.lineTo(p2[0], p2[1]); g.lineTo(p3[0], p3[1]); g.lineTo(p4[0], p4[1]); g.closePath(); g.fill(); } }
+      g.fillStyle = shadeC(bc, 1.12); g.strokeStyle = shadeC(bc, 0.8); g.lineWidth = 0.5; g.beginPath();
+      for (const r of b.f.parts) r.forEach((p, k) => { const q = P(p[0], p[1], top); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); });
+      g.fill('evenodd'); g.stroke();
+    } });
+  }
+  items.sort((a, b) => b.d - a.d); for (const it of items) it.draw();
+  // 대지 표시
+  const c0 = P(SITE.x, SITE.y, (demAt(SITE.x, SITE.y) ?? 0) + 1); g.fillStyle = '#e5383b'; g.beginPath(); g.arc(c0[0], c0[1], 6, 0, Math.PI * 2); g.fill();
+  if (SITE.bound.length > 2) { g.strokeStyle = '#e5383b'; g.lineWidth = 2.5; g.beginPath(); SITE.bound.forEach((p, k) => { const q = P(p[0], p[1], (demAt(p[0], p[1]) ?? 0) + 0.5); k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.closePath(); g.stroke(); }
+}
+// 퍼텐셜 흐름: 장애물(건물) 칸은 빼고 라플라스 방정식 풀기
+function s3Flow(D, dir, U0) {
+  const N = 110, ext = D.R * 1.08, Rb = bldRaster(ext, N, bldInfo(ext * 1.05)), cell = 2 * ext / N, ux = Math.sin(dir) * U0, uy = Math.cos(dir) * U0, levels = [0, 10, 30], out = [];
+  for (const hcut of levels) {
+    const solid = new Uint8Array(N * N), phi = new Float32Array(N * N);
+    for (let k = 0; k < N * N; k++) solid[k] = Rb.cov[k] > 0.45 && Rb.fl[k] * (S.floorH || 3.3) > hcut ? 1 : 0;
+    const X = (i) => -ext + (i + 0.5) * cell, Y = (j) => ext - (j + 0.5) * cell;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) phi[j * N + i] = -(ux * X(i) + uy * Y(j));
+    for (let it = 0; it < 260; it++) for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const k = j * N + i; if (solid[k]) continue; let s = 0, c = 0; for (const q of [k - 1, k + 1, k - N, k + N]) if (!solid[q]) { s += phi[q]; c++; } if (c) phi[k] += 1.6 * (s / c - phi[k]); }
+    const vx = new Float32Array(N * N), vy = new Float32Array(N * N);
+    for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const k = j * N + i; if (solid[k]) continue; const pe = solid[k + 1] ? phi[k] : phi[k + 1], pw = solid[k - 1] ? phi[k] : phi[k - 1], pn = solid[k - N] ? phi[k] : phi[k - N], ps = solid[k + N] ? phi[k] : phi[k + N]; vx[k] = -(pe - pw) / (2 * cell); vy[k] = -(pn - ps) / (2 * cell); }
+    out.push({ vx, vy, solid });
+  }
+  return { N, ext, cell, levels, L: out, U0, dir };
+}
+function s3Vel(F, x, y, z) {
+  const i = Math.floor((x - SITE.x + F.ext) / F.cell), j = Math.floor((SITE.y + F.ext - y) / F.cell); if (i < 1 || j < 1 || i >= F.N - 1 || j >= F.N - 1) return null;
+  const L = F.L[z < 10 ? 0 : z < 30 ? 1 : 2], k = j * F.N + i; if (L.solid[k]) return null; return [L.vx[k], L.vy[k]];
+}
+function s3Spawn(D, F) {
+  const up = [-Math.sin(F.dir), -Math.cos(F.dir)], side = [Math.cos(F.dir), -Math.sin(F.dir)], R = D.R, s = (Math.random() * 2 - 1) * R, back = Math.random() < 0.6 ? R * (0.9 + Math.random() * 0.2) : (Math.random() * 2 - 1) * R;
+  const x = SITE.x + up[0] * back + side[0] * s, y = SITE.y + up[1] * back + side[1] * s, g = demAt(x, y) ?? D.zmin, hz = Math.random() < 0.7 ? 2 + Math.random() * 18 : 20 + Math.random() * Math.max(20, D.zmax - g);
+  return { x, y, hz, t: [], life: 120 + Math.random() * 160 };
+}
+async function s3Wind(D) {
+  let dir = Math.PI * 1.5, U0 = 3, name = '';
+  try { const X = await wxLoad(); if (X) { const st = windStats(X.d, SEASONS[S3.season][1]); dir = ((st.top * 22.5 + 180) % 360 - gridConv(SITE.x, SITE.y)) * Math.PI / 180; U0 = st.mean; name = `${SEASONS[S3.season][0]} · 주풍향 ${DIR16[st.top]}풍 · 평균 ${st.mean.toFixed(1)}m/s · ${X.st.name}`; } } catch (e) { }
+  return { F: s3Flow(D, dir, U0), name };
+}
+function s3Stop() { cancelAnimationFrame(S3.anim); S3.anim = 0; }
+async function site3DRender(view) {
+  s3Stop();
+  view.innerHTML = `<div class="s3wrap"><canvas id="s3c"></canvas><div id="s3cap" class="s3cap"></div></div>`;
+  const cv = $('#s3c'), wrap = cv.parentElement, W = Math.max(600, wrap.clientWidth || 1000), H = Math.max(500, wrap.clientHeight || 760), dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const D = s3Data(), st = document.createElement('canvas'); st.width = cv.width; st.height = cv.height;
+  const redraw = () => { s3DrawScene(st, D); };
+  redraw();
+  const g = cv.getContext('2d'); g.drawImage(st, 0, 0);
+  const cap = $('#s3cap'), [la, lo] = siteLL(SITE.x, SITE.y);
+  cap.innerHTML = `<b>3D · 반경 ${SITE.r}m</b> <span>${la.toFixed(4)}°N ${lo.toFixed(4)}°E</span><span id="s3w"></span>`;
+  // 끌어서 돌리기
+  let drag = null;
+  cv.onpointerdown = (e) => { drag = [e.clientX, e.clientY, S3.az, S3.el]; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = (e) => { if (!drag) return; S3.az = drag[2] + (e.clientX - drag[0]) * 0.008; S3.el = Math.max(0.25, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.005)); clearTimeout(S3._rt); S3._rt = setTimeout(() => { redraw(); if (!S3.wind) g.drawImage(st, 0, 0); }, 30); };
+  cv.onpointerup = () => { drag = null; };
+  S3.canvas = cv; S3.static = st;
+  SITE.last = { canvas: cv, title: '3D_바람' };
+  if (!S3.wind) return;
+  const { F, name } = await s3Wind(D); if (SITE.tab !== 'd3') return;
+  $('#s3w').textContent = name ? ' · 바람 ' + name : ' · 바람 자료 없음 (서풍 3m/s 가정)';
+  const parts = Array.from({ length: 700 }, () => { const p = s3Spawn(D, F); p.life *= Math.random(); return p; });
+  const step = () => {
+    const { P } = s3Proj(cv.width, cv.height, D);
+    g.drawImage(st, 0, 0); g.lineCap = 'round';
+    for (const p of parts) {
+      const v = s3Vel(F, p.x, p.y, p.hz); p.life--;
+      if (!v || p.life < 0 || (p.x - SITE.x) ** 2 + (p.y - SITE.y) ** 2 > (D.R * 1.02) ** 2) { if (p.t.length < 3 || p.life < 0 || !v) Object.assign(p, s3Spawn(D, F)); else p.t.shift(); continue; }
+      const dt = 1.6; p.x += v[0] * dt; p.y += v[1] * dt; const gz = demAt(p.x, p.y) ?? D.zmin;
+      p.t.push(P(p.x, p.y, gz + p.hz)); if (p.t.length > 22) p.t.shift();
+      const sp = Math.hypot(v[0], v[1]) / Math.max(0.5, F.U0), c = sp > 1.25 ? [70, 200, 150] : sp > 0.8 ? [110, 205, 190] : [90, 150, 200];
+      for (let k = 1; k < p.t.length; k++) { g.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(k / p.t.length * 0.85).toFixed(2)})`; g.lineWidth = 1.1 * dpr; g.beginPath(); g.moveTo(p.t[k - 1][0], p.t[k - 1][1]); g.lineTo(p.t[k][0], p.t[k][1]); g.stroke(); }
+    }
+    if (SITE.tab === 'd3' && !$('#sitePanel').hidden && document.body.contains(cv)) S3.anim = requestAnimationFrame(step); else s3Stop();
+  };
+  S3.anim = requestAnimationFrame(step);
+}
+// GLB (3D 매스): 분석 범위 원판 지형 + 건물 매스 → glTF 2.0 바이너리
+function siteSaveGLB() {
+  const D = s3Data(), pos = [], idx = [], mats = [], groups = [];
+  const add = (verts, tris, mat) => { const b = pos.length / 3; for (const v of verts) pos.push(v[0] - SITE.x, v[2], -(v[1] - SITE.y)); const s = idx.length; for (const t of tris) idx.push(b + t[0], b + t[1], b + t[2]); groups.push({ mat, start: s, count: idx.length - s }); };
+  // 지형 (원 안 격자)
+  { const { n, step, G, R } = D, V = [], Tr = [], id = new Map();
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { let x = SITE.x - R + i * step, y = SITE.y - R + j * step; const dx = x - SITE.x, dy = y - SITE.y, d = Math.hypot(dx, dy); if (d > R) { x = SITE.x + dx / d * R; y = SITE.y + dy / d * R; } id.set(j * (n + 1) + i, V.length); V.push([x, y, G[j * (n + 1) + i]]); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const cx = SITE.x - R + (i + 0.5) * step, cy = SITE.y - R + (j + 0.5) * step; if ((cx - SITE.x) ** 2 + (cy - SITE.y) ** 2 > (R + step * 0.7) ** 2) continue; const a = id.get(j * (n + 1) + i), b = id.get(j * (n + 1) + i + 1), c = id.get((j + 1) * (n + 1) + i + 1), d = id.get((j + 1) * (n + 1) + i); Tr.push([a, b, c], [a, c, d]); }
+    add(V, Tr, 0); }
+  for (const b of D.B) {
+    const top = b.z0 + Math.max(2, b.h), bot = b.z0 - 1;
+    for (const r0 of b.f.parts) { const r = U.cleanRing(r0); if (r.length < 3) continue; const V = [], Tr = [];
+      for (let k = 0; k < r.length; k++) { const a = r[k], c = r[(k + 1) % r.length], o = V.length; V.push([a[0], a[1], bot], [c[0], c[1], bot], [c[0], c[1], top], [a[0], a[1], top]); Tr.push([o, o + 1, o + 2], [o, o + 2, o + 3]); }
+      add(V, Tr, 1); }
+    const P = SHP.polygons(b.f.parts); for (const pg of P) { const T3 = U.triangulate(pg.outer, pg.holes || []); const V = [], Tr = []; for (const t of T3) { const o = V.length; for (const p of t) V.push([p[0], p[1], top]); Tr.push([o, o + 1, o + 2]); } add(V, Tr, 1); }
+  }
+  // 버퍼
+  const pa = new Float32Array(pos), ia = new Uint32Array(idx);
+  let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pa.length; i += 3) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], pa[i + k]); mx[k] = Math.max(mx[k], pa[i + k]); }
+  const bin = new Uint8Array(pa.byteLength + ia.byteLength); bin.set(new Uint8Array(pa.buffer), 0); bin.set(new Uint8Array(ia.buffer), pa.byteLength);
+  const prims = [0, 1].map(m => groups.filter(g2 => g2.mat === m)).map((gs, m) => gs.length ? gs : null);
+  const accessors = [{ bufferView: 0, componentType: 5126, count: pa.length / 3, type: 'VEC3', min: mn, max: mx }], meshes = [];
+  const views = [{ buffer: 0, byteOffset: 0, byteLength: pa.byteLength, target: 34962 }];
+  // 재질별 인덱스를 따로 모음
+  let off = pa.byteLength; const chunks = [];
+  prims.forEach((gs, m) => { if (!gs) return; const arr = []; for (const g2 of gs) for (let i = 0; i < g2.count; i++) arr.push(ia[g2.start + i]); const u = new Uint32Array(arr); chunks.push(u); views.push({ buffer: 0, byteOffset: off, byteLength: u.byteLength, target: 34963 }); accessors.push({ bufferView: views.length - 1, componentType: 5125, count: u.length, type: 'SCALAR' }); meshes.push({ name: m ? '건물' : '지형', primitives: [{ attributes: { POSITION: 0 }, indices: accessors.length - 1, material: m }] }); off += u.byteLength; });
+  const bin2 = new Uint8Array(off); bin2.set(new Uint8Array(pa.buffer), 0); let o2 = pa.byteLength; for (const u of chunks) { bin2.set(new Uint8Array(u.buffer), o2); o2 += u.byteLength; }
+  const gltf = { asset: { version: '2.0', generator: '콘타랩 3D 대지분석' }, scene: 0, scenes: [{ nodes: meshes.map((_, i) => i) }], nodes: meshes.map((m, i) => ({ mesh: i, name: m.name })), meshes, accessors, bufferViews: views, buffers: [{ byteLength: bin2.byteLength }],
+    materials: [{ name: '지형', pbrMetallicRoughness: { baseColorFactor: [0.9, 0.9, 0.88, 1], metallicFactor: 0, roughnessFactor: 1 }, doubleSided: true }, { name: '건물', pbrMetallicRoughness: { baseColorFactor: [0.78, 0.78, 0.8, 1], metallicFactor: 0, roughnessFactor: 0.9 }, doubleSided: true }] };
+  let js = new TextEncoder().encode(JSON.stringify(gltf)); const jp = (4 - js.length % 4) % 4; if (jp) { const t = new Uint8Array(js.length + jp).fill(0x20); t.set(js); js = t; }
+  const bp = (4 - bin2.length % 4) % 4, binP = bp ? (() => { const t = new Uint8Array(bin2.length + bp); t.set(bin2); return t; })() : bin2;
+  const total = 12 + 8 + js.length + 8 + binP.length, out = new Uint8Array(total), dv = new DataView(out.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, total, true); dv.setUint32(12, js.length, true); dv.setUint32(16, 0x4E4F534A, true); out.set(js, 20);
+  dv.setUint32(20 + js.length, binP.length, true); dv.setUint32(24 + js.length, 0x004E4942, true); out.set(binP, 28 + js.length);
+  download(new Blob([out], { type: 'model/gltf-binary' }), `대지분석_3D매스_반경${SITE.r}m.glb`);
+  toast(`GLB 저장: 건물 ${D.B.length}동 + 지형 원판 (좌표 원점 = 대지 중심, Y축 위)`);
+}
+function s3Opts(el) {
+  const btns = (name, list, cur) => `<div class="seg">${list.map(([v, l]) => `<button data-${name}="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  el.innerHTML = `<label class="lb">바람 흐름</label>${btns('s3w', [['1', '켜기'], ['0', '끄기']], S3.wind ? '1' : '0')}
+  <label class="lb">기간</label>${btns('s3s', Object.entries(SEASONS).map(([k, v]) => [k, v[0].split(' ')[0]]), S3.season)}
+  <label class="lb">높이 과장</label>${btns('s3e', [[1, '1×'], [1.5, '1.5×'], [2, '2×']], S3.ex)}
+  <p class="note">끌어서 돌려 볼 수 있어요. 바람은 가까운 관측소의 주풍향·평균풍속을 건물 사이로 흘린 근사 흐름이에요 (CFD 아님).</p>
+  <button id="s3Glb" class="wide pri">3D 매스 GLB 내려받기</button><button id="sp3D" class="wide">메인 3D 화면에서 보기</button>`;
+  el.querySelectorAll('[data-s3w]').forEach(b => b.onclick = () => { S3.wind = b.dataset.s3w === '1'; s3Opts(el); siteRender(); });
+  el.querySelectorAll('[data-s3s]').forEach(b => b.onclick = () => { S3.season = b.dataset.s3s; s3Opts(el); siteRender(); });
+  el.querySelectorAll('[data-s3e]').forEach(b => b.onclick = () => { S3.ex = +b.dataset.s3e; s3Opts(el); siteRender(); });
+  $('#s3Glb').onclick = siteSaveGLB; $('#sp3D').onclick = () => { s3Stop(); site3D(); };
+}
 
 // ===================== 온라인: 지번만으로 시작 · 브이월드 자동 조회 =====================
 // 1) 연속수치지도 폴더는 한 번만 연결(브라우저가 폴더 위치를 기억) → 지번을 넣으면 그 주변만 골라 읽음
@@ -4919,6 +5208,129 @@ function onlineInit() {
 }
 onlineInit();
 Object.assign(window.ContaLab, { vw: { VW, search: vwSearch, data: vwData, quick: quickJibun, llToTM, siteOnline, siteParcel } });
+
+// ===================== 토지이음 (토지이용계획 열람) =====================
+// 지번을 넣으면 소재지·지목·면적·개별공시지가·지역지구등 지정여부·확인도면·건폐율/용적률(법정 상한)을 보여줌.
+// 자료: 브이월드 (연속지적도 LP_PA_CBND_BUBUN, 용도지역 LT_C_UQ111~114, 국가중점 토지이용계획/토지특성/개별공시지가)
+// 수치지도를 불러오지 않아도 따로 쓸 수 있음. 법적 효력 없음 — 공식 확인은 토지이음(eum.go.kr)·토지이용계획확인서.
+const EUM = { cur: null, hist: [] };
+const JIMOK = { 전: '전', 답: '답', 과: '과수원', 목: '목장용지', 임: '임야', 광: '광천지', 염: '염전', 대: '대', 장: '공장용지', 학: '학교용지', 차: '주차장', 주: '주유소용지', 창: '창고용지', 도: '도로', 철: '철도용지', 제: '제방', 천: '하천', 구: '구거', 유: '유지', 양: '양어장', 수: '수도용지', 공: '공원', 체: '체육용지', 원: '유원지', 종: '종교용지', 사: '사적지', 묘: '묘지', 잡: '잡종지' };
+// 국토계획법 시행령 제84조(건폐율)·제85조(용적률) 법정 범위 — 실제 적용은 시·군 도시·군계획조례
+const ZLIM = [
+  ['제1종전용주거', 50, '50~100'], ['제2종전용주거', 50, '50~150'], ['제1종일반주거', 60, '100~200'], ['제2종일반주거', 60, '100~250'], ['제3종일반주거', 50, '100~300'], ['준주거', 70, '200~500'],
+  ['중심상업', 90, '200~1,500'], ['일반상업', 80, '200~1,300'], ['근린상업', 70, '200~900'], ['유통상업', 80, '200~1,100'],
+  ['전용공업', 70, '150~300'], ['일반공업', 70, '150~350'], ['준공업', 70, '150~400'],
+  ['보전녹지', 20, '50~80'], ['생산녹지', 20, '50~100'], ['자연녹지', 20, '50~100'],
+  ['보전관리', 20, '50~80'], ['생산관리', 20, '50~80'], ['계획관리', 40, '50~100'], ['농림', 20, '50~80'], ['자연환경보전', 20, '50~80']
+];
+const zlimOf = (n) => ZLIM.find(z => n.replace(/\s/g, '').includes(z[0]));
+// 국가중점 API (응답 모양이 조금씩 달라서 첫 배열을 찾음)
+async function nedCall(path, params) {
+  const r = await vwCall('https://api.vworld.kr/ned/data/' + path, { numOfRows: '1000', pageNo: '1', ...params }, 9000);
+  const findArr = (o, d = 0) => { if (!o || d > 4) return null; if (Array.isArray(o)) return o; for (const v of Object.values(o)) { const a = typeof v === 'object' ? findArr(v, d + 1) : null; if (a) return a; } return null; };
+  if (r && r.response && r.response.status === 'ERROR') throw new Error(r.response.error && r.response.error.text || '오류');
+  return findArr(r) || [];
+}
+function eumConv(P, o) {
+  return (g) => { const G = g.geometry; if (!G) return null; const tr = (c) => { const p = llToTM(P, c[1], c[0]); return [p[0] - o[0], p[1] - o[1]]; }; let parts = [];
+    if (G.type === 'Polygon') parts = G.coordinates.map(r => r.map(tr)); else if (G.type === 'MultiPolygon') for (const pg of G.coordinates) for (const r of pg) parts.push(r.map(tr)); else return null;
+    let b = [Infinity, Infinity, -Infinity, -Infinity]; for (const r of parts) for (const p of r) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); }
+    return { t: 'A', parts, bbox: b, props: g.properties || {} }; };
+}
+async function eumLookup(it) {
+  const out = $('#eumDoc'); out.innerHTML = '<div class="eum-wait">토지이용계획을 불러오는 중…</div>';
+  const P = DATA ? DATA.P : U.parsePrj(''), c = llToTM(P, it.lat, it.lon), o = [c[0], c[1]], conv = eumConv(P, o), d = 0.0016, bb = [it.lon - d, it.lat - d * 0.8, it.lon + d, it.lat + d * 0.8];
+  const E = { it, P, o, parcels: [], zones: [], uses: null, chr: null, prices: null, err: [] };
+  try { E.parcels = (await vwData('LP_PA_CBND_BUBUN', bb, 3)).map(conv).filter(Boolean); } catch (e) { E.err.push('연속지적도: ' + e.message); }
+  E.site = E.parcels.find(f => inRings(f, 0, 0)) || E.parcels.sort((a, b) => Math.hypot((a.bbox[0] + a.bbox[2]) / 2, (a.bbox[1] + a.bbox[3]) / 2) - Math.hypot((b.bbox[0] + b.bbox[2]) / 2, (b.bbox[1] + b.bbox[3]) / 2))[0];
+  for (const L of ['LT_C_UQ111', 'LT_C_UQ112', 'LT_C_UQ113', 'LT_C_UQ114']) { try { const fs = (await vwData(L, bb, 2)).map(conv).filter(Boolean); fs.forEach(f => f.props._layer = L); E.zones.push(...fs); } catch (e) { E.err.push(L + ': ' + e.message); } }
+  const pnu = E.site && E.site.props.pnu;
+  if (pnu) {
+    const tasks = [
+      nedCall('getLandUseAttr', { pnu, cnflcAt: '' }).then(a => E.uses = a).catch(e => E.err.push('토지이용계획(국가중점): ' + e.message)),
+      nedCall('getLandCharacteristics', { pnu, stdrYear: String(new Date().getFullYear()) }).then(a => E.chr = a[0] || null).catch(e => E.err.push('토지특성(국가중점): ' + e.message)),
+      nedCall('getIndvdLandPriceAttr', { pnu }).then(a => E.prices = a).catch(e => E.err.push('개별공시지가 이력(국가중점): ' + e.message))
+    ];
+    await Promise.all(tasks);
+    if (E.chr === null) try { E.chr = (await nedCall('getLandCharacteristics', { pnu, stdrYear: String(new Date().getFullYear() - 1) }))[0] || null; } catch (e) { }
+  }
+  EUM.cur = E; eumRender();
+}
+function eumMap(E, W = 760) {
+  const s = E.site; if (!s) return '<div class="eum-wait">필지를 찾지 못했어요</div>';
+  const cx = (s.bbox[0] + s.bbox[2]) / 2, cy = (s.bbox[1] + s.bbox[3]) / 2, span = Math.max(60, Math.max(s.bbox[2] - s.bbox[0], s.bbox[3] - s.bbox[1]) * 3.2), H = W * 0.72, k = Math.min(W, H) / span;
+  const X = (x) => W / 2 + (x - cx) * k, Y = (y) => H / 2 - (y - cy) * k, path = (f) => f.parts.map(r => 'M' + r.map(p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L') + 'Z').join('');
+  const ZC = (n) => /전용주거/.test(n) ? '#f7f0a8' : /제1종일반주거/.test(n) ? '#f2e37a' : /제2종일반주거/.test(n) ? '#ecd35a' : /제3종일반주거/.test(n) ? '#e2b93b' : /준주거/.test(n) ? '#f0a85c' : /주거/.test(n) ? '#efd56a' : /중심상업/.test(n) ? '#d6455b' : /일반상업/.test(n) ? '#e66b7d' : /근린상업/.test(n) ? '#f09aa6' : /상업/.test(n) ? '#e57a8a' : /공업/.test(n) ? '#a9a3dc' : /보전녹지/.test(n) ? '#6fae6b' : /생산녹지/.test(n) ? '#a3cf86' : /자연녹지/.test(n) ? '#bfe0a4' : /녹지/.test(n) ? '#a8d18e' : /계획관리/.test(n) ? '#e8e0b0' : /관리/.test(n) ? '#dfe2b5' : /농림/.test(n) ? '#cde3a1' : /자연환경/.test(n) ? '#8fc0a0' : '#dddddd';
+  let svg = `<rect width="${W}" height="${H}" fill="#fff"/>`; const used = new Map();
+  for (const z of E.zones) { const n = z.props.uname || ''; used.set(n, ZC(n)); svg += `<path d="${path(z)}" fill="${ZC(n)}" fill-opacity="0.55" stroke="#fff" stroke-width="0.5"/>`; }
+  let lab = ''; for (const f of E.parcels) { svg += `<path d="${path(f)}" fill="none" stroke="#666" stroke-width="0.7"/>`; const b = f.bbox; if ((b[2] - b[0]) * k > 36 && (b[3] - b[1]) * k > 14) lab += `<text x="${X((b[0] + b[2]) / 2)}" y="${Y((b[1] + b[3]) / 2) + 4}" text-anchor="middle" font-size="10.5" fill="#333">${esc(String(f.props.jibun || '').trim())}</text>`; }
+  svg += `<path d="${path(s)}" fill="#e5383b" fill-opacity="0.12" stroke="#e5383b" stroke-width="2.5"/>` + lab;
+  const sc = Math.round(1 / (k / (96 / 0.0254)) / 100) * 100;
+  svg += `<g font-size="11" fill="#333"><rect x="${W - 150}" y="${H - 34}" width="${Math.round(20 * k)}" height="5" fill="#333"/><text x="${W - 150}" y="${H - 40}">20m · 약 1/${sc.toLocaleString()} (화면 기준)</text></g><g transform="translate(${W - 34} 36)"><path d="M0 -18 L7 6 L0 1 L-7 6Z" fill="#222"/><text y="-22" text-anchor="middle" font-size="12" font-weight="700">N</text></g>`;
+  E._legend = [...used];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" font-family="'Pretendard','Malgun Gothic',sans-serif">${svg}</svg>`;
+}
+function eumRender() {
+  const E = EUM.cur, el = $('#eumDoc'); if (!E) return;
+  const s = E.site, pr = s ? s.props : {}, jm = (String(pr.jibun || '').match(/([가-힣])$/) || [])[1];
+  let area = 0; if (s) s.parts.forEach((r, i) => { const v = Math.abs(U.area2(r)) / 2; area += i ? -v : v; });
+  const ch = E.chr || {}, addr = pr.addr || E.it.label, jimok = ch.lndcgrCodeNm || (jm && JIMOK[jm]) || '-', ar = +ch.lndpclAr || 0;
+  const jiga = +pr.jiga || 0, jy = pr.gosi_year ? `${pr.gosi_year}${pr.gosi_month ? '/' + pr.gosi_month : ''}` : '';
+  // 지역지구
+  let lawA = [], lawB = [];
+  if (E.uses && E.uses.length) {
+    for (const u of E.uses) { const nm = u.prposAreaDstrcCodeNm || u.prposAreaDstrcNm || ''; if (!nm) continue; const cf = u.cnflcAtNm || ''; const t = nm + (cf && cf !== '포함' ? `(${cf})` : ''); (/^UQ/.test(u.prposAreaDstrcCode || '') ? lawA : lawB).push(t); }
+  } else lawA = [...new Set(E.zones.filter(z => inRings(z, 0, 0)).map(z => z.props.uname).filter(Boolean))];
+  lawA = [...new Set(lawA)]; lawB = [...new Set(lawB)];
+  const zones = lawA.map(n => zlimOf(n)).filter(Boolean);
+  const hist = (E.prices || []).filter(p => p.pblntfPclnd || p.pblntfPc).map(p => [p.stdrYear || p.stdrYearNm || '', +(p.pblntfPclnd || p.pblntfPc)]).sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 10);
+  const eumLink = pr.pnu ? `https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?pnu=${pr.pnu}&mode=search&isNoScr=script&selGbn=umd` : 'https://www.eum.go.kr/web/am/amMain.jsp';
+  const map = eumMap(E);
+  el.innerHTML = `
+  <div class="eum-h"><h2>토지이용계획</h2><span>${esc(new Date().toLocaleDateString('ko-KR'))} 열람 · 참고용</span></div>
+  <table class="eum-t">
+    <tr><th>소재지</th><td colspan="3"><b>${esc(addr)}</b>${pr.pnu ? `<small>PNU ${pr.pnu}</small>` : ''}</td></tr>
+    <tr><th>지목</th><td>${esc(jimok)}${ch.ladUseSittnNm ? `<small>이용상황: ${esc(ch.ladUseSittnNm)}</small>` : ''}</td><th>면적</th><td>${ar ? `${U.fmt(ar, 1)} ㎡ <small>(공부상)</small>` : area ? `약 ${U.fmt(area, 1)} ㎡ <small>(도면 계산값, 공부상 면적과 다를 수 있음)</small>` : '-'}</td></tr>
+    <tr><th>개별공시지가 (㎡당)</th><td colspan="3">${jiga ? `<b>${jiga.toLocaleString()}원</b> <small>(${jy} 기준)</small>` : '-'}${hist.length > 1 ? `<details><summary>연도별 보기</summary><table class="eum-mini">${hist.map(h => `<tr><td>${esc(h[0])}년</td><td>${h[1].toLocaleString()}원</td></tr>`).join('')}</table></details>` : ''}</td></tr>
+    <tr><th rowspan="3">지역지구등<br>지정여부</th><td class="sub">「국토의 계획 및 이용에 관한 법률」에 따른 지역ㆍ지구등</td><td colspan="2">${lawA.length ? esc(lawA.join(', ')) : '-'}</td></tr>
+    <tr><td class="sub">다른 법령 등에 따른 지역ㆍ지구등</td><td colspan="2">${E.uses ? (lawB.length ? esc(lawB.join(', ')) : '-') : '<span class="warn">국가중점 API로 받지 못했어요 — 토지이음 원본에서 확인하세요</span>'}</td></tr>
+    <tr><td class="sub">「토지이용규제 기본법 시행령」 제9조제4항 각 호에 해당되는 사항</td><td colspan="2">${E.uses ? '-' : '<span class="warn">확인 필요</span>'}</td></tr>
+  </table>
+  ${ch.tpgrphHgCodeNm || ch.roadSideCodeNm || ch.tpgrphFrmCodeNm ? `<table class="eum-t"><tr><th>토지 특성</th><td>${[['지형 높이', ch.tpgrphHgCodeNm], ['지형 형상', ch.tpgrphFrmCodeNm], ['도로 접면', ch.roadSideCodeNm]].filter(q => q[1]).map(q => `${q[0]}: <b>${esc(q[1])}</b>`).join(' · ')}</td></tr></table>` : ''}
+  <div class="eum-map"><div class="eum-mh"><b>확인도면</b><span>범례</span></div><div class="eum-mb"><div class="eum-svg">${map}</div><ul class="eum-lg"><li><i style="border:2px solid #e5383b;background:#fde8e8"></i>대지</li>${(E._legend || []).map(([n, c]) => `<li><i style="background:${c}"></i>${esc(n)}</li>`).join('')}<li><i style="border:1px solid #666;background:#fff"></i>필지 경계</li></ul></div></div>
+  <h3 class="eum-s">지역ㆍ지구등 안에서의 건폐율ㆍ용적률 (법정 범위)</h3>
+  ${zones.length ? `<table class="eum-t"><tr><th>용도지역</th><th>건폐율 상한</th><th>용적률 범위</th><th>대지 기준 (최대)</th></tr>${zones.map(z => { const fmax = parseInt(z[2].split('~')[1].replace(/,/g, ''), 10), A = ar || area; return `<tr><td>${z[0]}지역</td><td>${z[1]}% 이하</td><td>${z[2]}%</td><td>${A ? `건축면적 ${U.fmt(A * z[1] / 100, 0)}㎡ · 연면적 ${U.fmt(A * fmax / 100, 0)}㎡` : '-'}</td></tr>`; }).join('')}</table>
+  <p class="eum-n">국토계획법 시행령 제84조·제85조의 범위예요. 실제 한도는 ${esc((addr.split(' ')[0] || '해당 시·군'))} 도시·군계획조례, 지구단위계획, 다른 법령에 따라 더 낮을 수 있어요.</p>` : '<p class="eum-n">용도지역을 확인하지 못했어요.</p>'}
+  <h3 class="eum-s">행위제한 내용</h3>
+  <p class="eum-n">용도지역별로 지을 수 있는 건축물(국토계획법 시행령 별표 2~22)과 조례 내용은 토지이음 원본에서 확인하세요. <a href="${eumLink}" target="_blank" rel="noopener">토지이음에서 이 필지 열기 ↗</a></p>
+  <div class="eum-note"><b>유의사항</b><ol><li>이 화면은 브이월드 공개 자료로 만든 참고용이며 법적 효력이 없어요. 재산권 등 중요한 사항은 토지이용계획확인서를 발급받아 확인하세요.</li><li>"확인도면"은 지정 여부를 확인하기 위한 참고 도면으로, 측량이나 그 밖의 목적으로 쓸 수 없어요.</li><li>자료 시점 차이나 오류로 실제와 다를 수 있어요. 지목·면적·지가·지역지구는 해당 시·군·구에 문의하세요.</li></ol></div>
+  ${E.err.length ? `<details class="eum-err"><summary>받지 못한 자료 ${E.err.length}건</summary><pre>${esc(E.err.join('\n'))}</pre></details>` : ''}`;
+  if (!EUM.hist.find(h => h.label === E.it.label)) { EUM.hist.unshift(E.it); EUM.hist = EUM.hist.slice(0, 8); }
+  eumHist();
+}
+function eumHist() { $('#eumHist').innerHTML = EUM.hist.map((h, i) => `<button data-eh="${i}">${esc(h.label)}</button>`).join(''); $('#eumHist').querySelectorAll('[data-eh]').forEach(b => b.onclick = () => eumLookup(EUM.hist[+b.dataset.eh])); }
+async function eumSearch() {
+  const q = $('#eumQ').value.trim(), res = $('#eumRes'); res.innerHTML = ''; if (!q) return;
+  let list; try { list = await vwSearch(q); } catch (e) { res.innerHTML = `<small class="warn">지번 검색 실패: ${esc(e.message)} (웹 주소에서 열었는지, 브이월드 키를 확인하세요)</small>`; return; }
+  if (!list.length) { res.innerHTML = '<small>찾지 못했어요. 시·군·구를 붙여 보세요 (예: 해운대구 우동 49-3)</small>'; return; }
+  if (list.length === 1) { eumLookup(list[0]); return; }
+  for (const it of list.slice(0, 10)) { const b = document.createElement('button'); b.textContent = it.label; b.onclick = () => { res.innerHTML = ''; eumLookup(it); }; res.appendChild(b); }
+}
+function eumOpen() {
+  $('#eumPanel').hidden = false;
+  if (!EUM.cur) { const j = ($('#jibun') && $('#jibun').value.trim()) || ''; if (j) $('#eumQ').value = j;
+    if (DATA && SITE.x != null && !j) { const [la, lo] = siteLL(SITE.x, SITE.y); eumLookup({ lat: la, lon: lo, label: '대지분석 대지 위치' }); } }
+}
+function eumInit() {
+  $('#bEum').onclick = eumOpen; $('#eumClose').onclick = () => $('#eumPanel').hidden = true;
+  $('#eumGo').onclick = eumSearch; $('#eumQ').addEventListener('keydown', e => { if (e.key === 'Enter') eumSearch(); });
+  $('#eumPrint').onclick = () => { document.body.classList.add('eum-printing'); window.print(); setTimeout(() => document.body.classList.remove('eum-printing'), 500); };
+  $('#eumSvg').onclick = () => { const sv = $('#eumDoc .eum-svg svg'); if (sv) download(new Blob([sv.outerHTML], { type: 'image/svg+xml' }), '토지이용계획_확인도면.svg'); };
+  $('#eumSite').onclick = () => { const E = EUM.cur; if (!E || !DATA) { toast('수치지도를 불러온 뒤 쓸 수 있어요'); return; } const t = llToTM(DATA.P, E.it.lat, E.it.lon); SITE.x = t[0] - DATA.ox; SITE.y = t[1] - DATA.oy; SITE.vw = null; SITE.bound = E.site ? E.site.parts[0].map(p => llToTM(DATA.P, ...U.tmInverse(E.P, p[0] + E.o[0], p[1] + E.o[1])).map((v, i) => v - (i ? DATA.oy : DATA.ox))) : []; $('#eumPanel').hidden = true; openSite(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#eumPanel').hidden) $('#eumPanel').hidden = true; });
+}
+eumInit();
+Object.assign(window.ContaLab, { eum: { EUM, lookup: eumLookup, search: eumSearch } });
 
 }
 
