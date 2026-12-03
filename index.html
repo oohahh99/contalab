@@ -5115,10 +5115,12 @@ function llToTM(P, lat, lon) { // 역변환(TM→경위도)을 뉴턴법으로 �
 }
 const defaultP = () => U.parsePrj(''); // 연속수치지도 기본(UTM-K, EPSG:5179)
 // ---------- 브이월드 호출 (JSONP: 내 컴퓨터 파일에서도, 웹에서도 같은 방식) ----------
-function vwCall(base, params, ms = 12000) {
+// 브이월드가 느릴 때(10초 이상)가 있어 넉넉히 기다리고, 시간 초과면 한 번 더 시도
+async function vwCall(base, params, ms = 25000) {
   const q = new URLSearchParams({ ...params, key: VW.key(), format: 'json', errorformat: 'json' });
   const d = VW.domain(); if (d) q.set('domain', d);
-  return jsonp(`${base}?${q.toString()}`, ms);
+  try { return await jsonp(`${base}?${q.toString()}`, ms); }
+  catch (e) { if (!/timeout|시간/i.test(e.message)) throw e; return await jsonp(`${base}?${q.toString()}`, ms + 10000); }
 }
 function vwExact(list, q) { const n = (t) => t.replace(/\s|번지/g, ''), k = n(q); const hit = list.filter(it => n(it.label).endsWith(k) || (it.road && n(it.road).endsWith(k))); return list.length === 1 ? list[0] : hit.length === 1 ? hit[0] : null; }
 async function vwSearch(query) {
@@ -5356,7 +5358,7 @@ const ZLIM = [
 const zlimOf = (n) => ZLIM.find(z => n.replace(/\s/g, '').includes(z[0]));
 // 국가중점 API (응답 모양이 조금씩 달라서 첫 배열을 찾음)
 async function nedCall(path, params) {
-  const r = await vwCall('https://api.vworld.kr/ned/data/' + path, { numOfRows: '1000', pageNo: '1', ...params }, 9000);
+  const r = await vwCall('https://api.vworld.kr/ned/data/' + path, { numOfRows: '1000', pageNo: '1', ...params }, 25000);
   const findArr = (o, d = 0) => { if (!o || d > 4) return null; if (Array.isArray(o)) return o; for (const v of Object.values(o)) { const a = typeof v === 'object' ? findArr(v, d + 1) : null; if (a) return a; } return null; };
   if (r && r.response && r.response.status === 'ERROR') throw new Error(r.response.error && r.response.error.text || '오류');
   return findArr(r) || [];
