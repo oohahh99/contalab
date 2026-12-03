@@ -180,6 +180,13 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 .eum-h4{margin:16px 0 6px;font-size:14px;color:#1f4e8c}.eum-reg td small{display:block;color:#777;font-size:11px;margin-top:2px}.eum-reg tr.stl td{font-size:11.5px;background:#fafafa;padding-top:3px;padding-bottom:3px}
 .eum-ord{margin:10px 0}.eum-ord summary{cursor:pointer;color:#1f4e8c;font-size:12.5px}.muted{color:#888}
 .sp-q{display:flex;gap:4px;margin:6px 0}.sp-q input{flex:1;min-width:0;padding:6px 8px;border:1px solid #ccc;border-radius:7px}.sp-qres{display:flex;flex-direction:column;gap:3px}.sp-qres button{text-align:left;font-size:12px}
+.eum-rh{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}.eum-rh b{font-size:15px}.eum-rh i{font-style:normal;color:#1f4e8c;font-size:10px;vertical-align:middle;margin-right:4px}.toonb{background:#d9361e;color:#fff;border:0;border-radius:3px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.eum-pill{text-align:center;margin:16px 0 -14px;position:relative;z-index:1}.eum-pill span{display:inline-block;background:#3f4d8c;color:#fff;font-weight:700;padding:9px 20px;border-radius:4px;font-size:14px}
+.eum-rb{border:1px solid #d9d9d9;background:#fff;padding:30px 18px 16px;margin-bottom:8px}.eum-row2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.eum-row2>div{text-align:center}
+.eum-ex{display:inline-block;border:1px solid #bbb;border-radius:4px;background:#fafafa;padding:7px 16px;margin:4px 0 10px;font-size:13.5px;color:#1f3d7a}
+.eum-mine{border-left:4px solid #1f4e8c;background:#eef3fb;padding:9px 12px;margin:10px 0;font-size:13px}.eum-mine b:first-child{color:#1f4e8c;margin-right:6px}
+.eum-lawt{margin-top:12px;text-align:left}.eum-mini2{border-collapse:collapse;width:100%;font-size:12.5px}.eum-mini2 th,.eum-mini2 td{border:1px solid #ccc;padding:6px;text-align:center}.eum-mini2 th{background:#f1f4f9}
+@media(max-width:900px){.eum-row2{grid-template-columns:1fr}}
 @media print{body.eum-printing>*:not(#eumPanel){display:none!important}body.eum-printing #eumPanel{position:static;display:block;background:#fff}body.eum-printing .eum-side{display:none}body.eum-printing #eumDoc{overflow:visible;padding:0}}
 #modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,30,25,.3);z-index:30}
 #modal .card{position:relative;width:340px;padding:16px}
@@ -5434,30 +5441,6 @@ function eumUseTab(zks) {
   <p class="eum-n">국토계획법 시행령 별표 2~22를 건축법 별표1 대분류로 요약한 표예요. 바닥면적·층수 제한, 세부 시설 예외, 지구단위계획·다른 법령(교육환경보호구역 등) 제한은 따로 확인해야 해요.</p>`;
   return h;
 }
-function eumHeightTab(zks, names) {
-  const res = zks.filter(z => /주거/.test(z)).length > 0, rows = [];
-  if (zks.includes('제1종일반주거')) rows.push(['제1종일반주거지역', '4층 이하 (단지형 연립·다세대는 5층 이하) — 국토계획법 시행령 별표4']);
-  if (zks.includes('제1종전용주거') || zks.includes('제2종전용주거')) rows.push(['전용주거지역', '층수는 도시·군계획조례·지구단위계획으로 정함 (저층 위주)']);
-  if (res) rows.push(['일조 등의 확보를 위한 높이 제한', '전용주거·일반주거지역: 정북방향 인접대지경계선에서 높이 10m 이하 부분은 1.5m 이상, 10m 초과 부분은 그 높이의 1/2 이상 띄워야 함 — 건축법 제61조, 시행령 제86조']);
-  if (names.some(n => /고도지구/.test(n))) rows.push(['고도지구', '도시·군관리계획으로 정한 최고 높이 이하 — 국토계획법 시행령 제74조']);
-  if (names.some(n => /경관지구/.test(n))) rows.push(['경관지구', '조례로 정한 높이·층수·형태 제한 — 시행령 제72조']);
-  if (names.some(n => /지구단위/.test(n))) rows.push(['지구단위계획구역', '지구단위계획 결정 고시문의 높이·층수 계획을 따름 — 국토계획법 제54조']);
-  rows.push(['가로구역별 최고높이', '지정된 곳은 그 높이 이하 — 건축법 제60조 (해당 시·군 고시 확인)']);
-  return `<table class="eum-t">${rows.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
-}
-function eumLineTab() {
-  return `<table class="eum-t"><tr><th>건축선</th><td>도로와 접한 부분의 건축선은 대지와 도로의 경계선. 도로 너비가 4m 미만이면 도로 중심선에서 소요너비의 1/2만큼 물러난 선 (도로 반대쪽이 하천·철도 등이면 그 경계선에서 소요너비만큼) — 건축법 제46조</td></tr>
-  <tr><th>건축선에 따른 제한</th><td>건축물과 담장은 건축선의 수직면을 넘을 수 없음 (지표 아래 제외), 높이 4.5m 이하 출입구·창문은 열고 닫을 때 건축선을 넘지 않는 구조 — 건축법 제47조</td></tr>
-  <tr><th>도로 모퉁이 (가각전제)</th><td>너비 8m 미만 도로 모퉁이는 교차각과 도로 너비에 따라 꼭짓점에서 2~4m 물러난 선이 건축선 — 건축법 시행령 제31조<br><table class="eum-mini2"><tr><th>교차각</th><th>6~8m × 6~8m</th><th>6~8m × 4~6m</th><th>4~6m × 4~6m</th></tr><tr><td>90° 미만</td><td>4m</td><td>3m</td><td>3m</td></tr><tr><td>90°~120°</td><td>3m</td><td>2m</td><td>2m</td></tr></table></td></tr>
-  <tr><th>지정 건축선</th><td>시장·군수·구청장이 따로 지정한 건축선(지구단위계획 등)이 있으면 그 선 — 건축법 제46조제2항</td></tr></table>`;
-}
-function eumRoadTab(ch) {
-  return `<table class="eum-t">${ch.roadSideCodeNm ? `<tr><th>이 필지의 도로 접면</th><td><b>${esc(ch.roadSideCodeNm)}</b> (토지특성)</td></tr>` : ''}
-  <tr><th>대지와 도로의 관계</th><td>대지는 2m 이상 도로(자동차만 다니는 도로 제외)에 접해야 함 — 건축법 제44조</td></tr>
-  <tr><th>규모가 큰 건축물</th><td>연면적 2,000㎡ 이상(공장은 3,000㎡ 이상)이면 너비 6m 이상 도로에 4m 이상 접해야 함 — 건축법 시행령 제28조</td></tr>
-  <tr><th>도로의 정의</th><td>보행·자동차 통행이 가능한 너비 4m 이상 도로 (막다른 도로는 길이에 따라 2~6m) — 건축법 제2조제1항제11호, 시행령 제3조의3</td></tr>
-  <tr><th>도로의 지정·폐지</th><td>허가권자가 도로 위치를 지정·공고할 때 이해관계인 동의가 필요할 수 있음 — 건축법 제45조</td></tr></table>`;
-}
 function eumRender() {
   const E = EUM.cur, el = $('#eumDoc'); if (!E) return;
   const s = E.site, pr = s ? s.props : {}, jm = (String(pr.jibun || '').match(/([가-힣])$/) || [])[1];
@@ -5475,7 +5458,7 @@ function eumRender() {
   const eumLink = pr.pnu ? `https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?pnu=${pr.pnu}&mode=search&isNoScr=script&selGbn=umd` : 'https://www.eum.go.kr/web/am/amMain.jsp';
   if (eumPageHook(E, el)) { eumNav(); return; }
   const map = eumMap(E), subs = [['use', '행위가능여부'], ['far', '건폐율·용적률'], ['hgt', '층수·높이제한'], ['line', '건축선'], ['road', '도로조건']];
-  const sub = EUM.sub === 'use' ? eumUseTab(zks) : EUM.sub === 'far' ? eumFarTab(E, lawA, A, addr, region) : EUM.sub === 'hgt' ? eumHeightTab(zks, allNames) : EUM.sub === 'line' ? eumLineTab() : eumRoadTab(ch);
+  const sub = EUM.sub === 'use' ? eumUseWrap(zks) : EUM.sub === 'far' ? eumFarTab(E, lawA, A, addr, region) : EUM.sub === 'hgt' ? eumHeightTab(zks, allNames, region) : EUM.sub === 'line' ? eumLineTab(ch) : eumRoadTab(ch, A, zks, region);
   el.innerHTML = `
   <div class="eum-h" id="eumSec1"><h2>토지이용계획</h2><span>${esc(new Date().toLocaleDateString('ko-KR'))} 열람 · 참고용</span></div>
   <table class="eum-t">
@@ -5674,6 +5657,7 @@ function eumPageHook(E, el) {
   return true;
 }
 function eumFarBind() {
+  eumToonBind();
   const t = $('#eumToon'); if (t) t.onclick = () => { EUM.toon = !EUM.toon; $('#eumToonBox').hidden = !EUM.toon; };
   const sv = $('#eumOrdSave'); if (!sv) return;
   const E = EUM.cur, addr = (E.site && E.site.props.addr) || E.it.label, aw = addr.split(' '), region = { sido: aw[0] || '', sgg: aw[1] && /(시|군|구)$/.test(aw[1]) ? aw[1] : '' }, key = ordKey(region);
@@ -5681,6 +5665,149 @@ function eumFarBind() {
   $('#eumOrdReset').onclick = () => { const u = ordUser(); delete u[key]; localStorage.setItem('contalab.ord', JSON.stringify(u)); eumRender(); };
 }
 function eumNav() { const P = EUM.page || 'plan'; document.querySelectorAll('.eum-nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === 'pg:' + P || (P === 'plan' && !/^pg:/.test(b.dataset.go) && b.dataset.go === (EUM.tab || 'law')))); }
+
+// ===================== 토지이음 3 : 행위제한내용 설명 탭 그림 (행위가능·높이·건축선·도로) =====================
+// 토지이음 설명 화면 구성(빨간 유의문 → 규제사항 → 예시 그림 → 근거 법령 → 만화설명)을 콘타랩 그림으로 새로 그림
+const EG = {
+  defs: `<defs><pattern id="egH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff8e8"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f3c9a0" stroke-width="3"/></pattern><marker id="egA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fc0"/></marker><marker id="egR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c22"/></marker></defs>`,
+  svg: (w, h, b) => `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px" font-family="'Pretendard','Malgun Gothic',sans-serif">${EG.defs}${b}</svg>`,
+  lot: (x, y, w, h, t = '대지') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff2cc" stroke="#2f4f8f" stroke-width="1.5"/>${t ? `<text x="${x + w / 2}" y="${y + h / 2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#333">${t}</text>` : ''}`,
+  roadV: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#aaa7a5"/><line x1="${x + w / 2}" y1="${y}" x2="${x + w / 2}" y2="${y + h}" stroke="#fff" stroke-width="4" stroke-dasharray="22 16"/>`,
+  roadH: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#aaa7a5"/><line x1="${x}" y1="${y + h / 2}" x2="${x + w}" y2="${y + h / 2}" stroke="#fff" stroke-width="4" stroke-dasharray="22 16"/>`,
+  hatch: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#egH)" stroke="#2f4f8f" stroke-width="1"/>`,
+  red: (x1, y1, x2, y2, t, tx, ty) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e00" stroke-width="4"/>${t ? `<text x="${tx ?? x1}" y="${ty ?? y1 - 10}" text-anchor="middle" font-size="14" font-weight="700" fill="#e00">${t}</text>` : ''}`,
+  dim: (x1, y1, x2, y2, c = '#2f6fc0', m = 'egA') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5" marker-start="url(#${m})" marker-end="url(#${m})"/>`,
+  dot: (x, y, t, c = '#2f6fc0', r = 22, fs = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#fff" stroke-width="2"/>${String(t).split('\n').map((l, i, a) => `<text x="${x}" y="${y + 5 + (i - (a.length - 1) / 2) * 15}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff">${l}</text>`).join('')}`,
+  txt: (x, y, t, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || 'middle'}" font-size="${o.s || 13}" font-weight="${o.w || 400}" fill="${o.c || '#333'}">${t}</text>`,
+  no: (x, y) => `<g stroke="#e00" stroke-width="5"><line x1="${x - 16}" y1="${y - 16}" x2="${x + 16}" y2="${y + 16}"/><line x1="${x + 16}" y1="${y - 16}" x2="${x - 16}" y2="${y + 16}"/></g>`,
+  ok: (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="#1a9a3a" stroke-width="5"/>`
+};
+const egNotes = (a) => `<ul class="eum-red">${a.map(t => `<li>${t}</li>`).join('')}</ul>`;
+const egHead = (id) => `<div class="eum-rh"><b><i>■</i> 규제사항</b><button class="toonb" data-toon="${id}">만화설명 보기</button></div>`;
+const egPill = (t) => `<div class="eum-pill"><span>${t}</span></div>`;
+const egEx = (t) => `<div class="eum-ex">[${t}]</div>`;
+const egBox = (inner) => `<div class="eum-rb">${inner}</div>`;
+const egToon = (id, steps) => `<div class="eum-toon" id="${id}" ${EUM.toonOn && EUM.toonOn[id] ? '' : 'hidden'}><div class="eum-tg">${steps.map((s, i) => `<div>${s[2] || ''}<p><b>${'①②③④⑤'[i]} ${s[0]}</b> ${s[1]}</p></div>`).join('')}</div></div>`;
+const egLaw = (rows) => `<table class="eum-t eum-lawt">${rows.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>`;
+const egMine = (t) => `<div class="eum-mine"><b>이 필지</b> ${t}</div>`;
+const COMMON_NOTE = ['아래 그림은 이해를 돕기 위한 예시이며 모든 법률적 요건을 반영한 결과가 아닙니다.', '본 화면은 법적 효력이 없으며, 참고 자료로만 활용할 수 있습니다.'];
+// ---------- 행위가능여부 ----------
+function eumUseWrap(zks) {
+  return egNotes(['아래 가능여부는 「국토의 계획 및 이용에 관한 법률 시행령」 별표의 용도지역별 건축 제한을 건축법 시설 분류로 요약한 것으로, 모든 법률적 요건을 반영한 결과가 아닙니다.', '지구단위계획·용도지구·다른 법령(교육환경보호구역 등)에 따라 추가로 제한될 수 있으므로 해당 지자체에 문의하시기 바랍니다.', COMMON_NOTE[1]])
+    + egHead('tUse') + egToon('tUse', [
+      ['시설 찾기', '짓고 싶은 건물(예: 일반음식점, 다세대주택)을 검색하거나 자주 찾는 시설물을 누르세요.', EG.svg(160, 90, `<rect x="10" y="30" width="110" height="28" rx="6" fill="#fff" stroke="#999"/>${EG.txt(20, 49, '일반음식점', { a: 'start' })}<rect x="122" y="30" width="30" height="28" rx="6" fill="#d33"/>${EG.txt(137, 49, '검색', { c: '#fff', s: 11 })}`)],
+      ['기호 읽기', '○ 지을 수 있음, △ 조례로 정한 경우에만 가능하거나 일부만 가능, × 지을 수 없음.', EG.svg(160, 90, `${EG.txt(35, 55, '○', { s: 30, c: '#1f6fd1' })}${EG.txt(80, 55, '△', { s: 30, c: '#e0662c' })}${EG.txt(125, 55, '×', { s: 30, c: '#c22' })}`)],
+      ['조건 확인', '○여도 바닥면적·층수 등 세부 조건이 있을 수 있어요. 🔍를 누르면 근거 별표가 나와요.', EG.svg(160, 90, `${EG.txt(80, 55, '🔍 근거 보기', { s: 16 })}`)]
+    ]) + eumUseTab(zks);
+}
+// ---------- 층수·높이제한 ----------
+function egSunSVG() {
+  const s = 10, gx = 400, gy = 290, X = (m) => gx - m * s, Y = (m) => gy - m * s;
+  const env = `M${X(14)} ${gy} L${X(1.5)} ${gy} L${X(1.5)} ${Y(10)} L${X(5)} ${Y(10)} L${X(12)} ${Y(24)} L${X(14)} ${Y(24)} Z`;
+  return EG.svg(560, 330, `<rect x="0" y="${gy}" width="560" height="40" fill="#e9dfc4"/><rect x="${gx}" y="${Y(9)}" width="120" height="${9 * s}" fill="#d9d9d9" stroke="#888"/>${EG.txt(gx + 60, Y(4), '인접 대지', { c: '#555' })}
+  <path d="${env}" fill="#cfe1f6" stroke="#2f6fc0" stroke-width="2"/>${EG.txt(X(8), Y(5), '건축 가능 범위', { w: 700, c: '#1f4e8c' })}
+  <line x1="${gx}" y1="20" x2="${gx}" y2="${gy}" stroke="#e00" stroke-width="3" stroke-dasharray="8 6"/>${EG.txt(gx, 16, '정북방향 인접대지경계선', { c: '#e00', w: 700 })}
+  <line x1="${X(5)}" y1="${Y(10)}" x2="${X(12)}" y2="${Y(24)}" stroke="#e00" stroke-width="2"/>
+  ${EG.dim(X(1.5), gy - 18, gx, gy - 18, '#c22', 'egR')}${EG.txt(X(0.75), gy + 24, '1.5m 이상', { c: '#c22', w: 700, s: 12 })}
+  ${EG.dim(X(5), Y(10) - 14, gx, Y(10) - 14, '#c22', 'egR')}${EG.txt(X(2.5), Y(10) - 22, 'h/2 이상', { c: '#c22', w: 700, s: 12 })}
+  ${EG.dim(X(18), gy, X(18), Y(10))}${EG.txt(X(18) - 8, Y(5), '10m', { a: 'end', w: 700, c: '#2f6fc0' })}
+  ${EG.dim(X(23), gy, X(23), Y(24))}${EG.txt(X(23) - 8, Y(18), '높이 h', { a: 'end', w: 700, c: '#2f6fc0' })}
+  <g transform="translate(520 60)"><path d="M0 -22 L9 8 L0 2 L-9 8Z" fill="#333"/>${EG.txt(0, -28, 'N', { w: 700 })}</g>${EG.txt(gx + 60, Y(9) - 70, '북쪽 →', { c: '#666' })}`);
+}
+function egFloorSVG(lim, lab) {
+  let b = `<rect x="0" y="200" width="300" height="20" fill="#e9dfc4"/>`;
+  for (let i = 0; i < 6; i++) { const y = 200 - (i + 1) * 28, ok = i < lim; b += `<rect x="100" y="${y}" width="100" height="26" fill="${ok ? '#a9c8ea' : '#f3f3f3'}" stroke="${ok ? '#4d7fb5' : '#ccc'}" stroke-dasharray="${ok ? '' : '4 3'}"/>${EG.txt(90, y + 18, (i + 1) + 'F', { a: 'end', s: 11, c: '#555' })}`; }
+  b += `<line x1="80" y1="${200 - lim * 28}" x2="230" y2="${200 - lim * 28}" stroke="#e00" stroke-width="3"/>${EG.txt(236, 200 - lim * 28 + 5, lab, { a: 'start', c: '#e00', w: 700, s: 12 })}`;
+  return EG.svg(320, 230, b);
+}
+function eumHeightTab(zks, names, region) {
+  const res = zks.some(z => /주거/.test(z)), z1 = zks.includes('제1종일반주거'), apt = zks.some(z => /주거|준주거|근린상업/.test(z));
+  const o = zks.length ? ordOf(region, zks[0]) : null, fl = o && o.b ? Math.floor(o.f / o.b) : 0;
+  let h = egNotes([...COMMON_NOTE.slice(0, 1), '가로구역별 최고높이·고도지구·경관지구·지구단위계획으로 높이가 따로 정해진 경우 그 규정에 따르므로, 지자체에 문의하시기 바랍니다.', COMMON_NOTE[1]]) + egHead('tHgt');
+  h += egToon('tHgt', [
+    ['해가 드는 쪽 이웃 지키기', '주거지역에서는 북쪽 이웃 집에 햇빛이 들도록, 내 건물을 북쪽 경계에서 띄워야 해요.', EG.svg(160, 90, `<circle cx="30" cy="25" r="12" fill="#f6c343"/><rect x="60" y="35" width="40" height="45" fill="#a9c8ea"/><rect x="115" y="50" width="35" height="30" fill="#ddd"/><line x1="30" y1="25" x2="130" y2="55" stroke="#f6c343" stroke-width="2"/>`)],
+    ['10m까지는 1.5m', '건물 높이 10m 이하 부분은 북쪽 경계에서 1.5m 이상 띄우면 돼요.'],
+    ['10m 넘으면 높이의 절반', '10m를 넘는 부분은 그 부분 높이의 1/2 이상 띄워야 해서 위로 갈수록 계단·경사 모양이 돼요.'],
+    ['층수는 용도지역·조례로', '제1종일반주거지역은 4층 이하처럼 층수 상한이 있고, 그 밖에는 용적률·조례·지구단위계획으로 정해져요.']
+  ]);
+  if (res) h += egPill('일조 등의 확보를 위한 건축물의 높이 제한 (정북방향)') + egBox(egSunSVG() + egLaw([['적용 지역', '전용주거지역 · 일반주거지역'], ['높이 10m 이하 부분', '정북방향 인접대지경계선에서 <b>1.5m 이상</b>'], ['높이 10m 초과 부분', '정북방향 인접대지경계선에서 <b>그 부분 높이의 1/2 이상</b>'], ['근거', '건축법 제61조제1항, 시행령 제86조제1항 (지자체가 정남방향 기준으로 정한 곳은 그 기준)']]));
+  else h += egMine('이 필지의 용도지역에는 정북방향 일조 높이제한(건축법 제61조제1항)이 적용되지 않아요.');
+  if (apt) h += egPill('공동주택의 높이 제한 (채광창 방향 · 동간 거리)') + egBox(egLaw([['채광 방향', '건축물 각 부분 높이는 채광창이 있는 벽면에서 직각 방향 인접대지경계선까지 수평거리의 <b>2배</b> 이하 (근린상업·준주거지역은 4배) — 건축법 시행령 제86조제3항'], ['같은 대지 안 동간 거리', '두 동 이상이면 마주보는 부분의 높이에 따라 일정 거리 이상 띄움 (조례로 정한 비율) — 시행령 제86조제3항'], ['적용 제외', '일반상업·중심상업지역의 공동주택은 적용 안 함']]));
+  h += egPill('층수 제한') + egBox(`<div class="eum-row2">${z1 ? `<div>${egEx('제1종일반주거지역')}${egFloorSVG(4, '4층 이하')}<p class="eum-n">단지형 연립·다세대는 5층 이하까지 — 국토계획법 시행령 별표4</p></div>` : ''}${fl ? `<div>${egEx('용적률 ÷ 건폐율로 본 이 필지')}${egFloorSVG(Math.min(6, fl), `약 ${fl}층`)}<p class="eum-n">건폐율 ${o.b}%로 가득 지을 때 용적률 ${o.f}%로 쌓을 수 있는 층수 (높이 제한은 별도)</p></div>` : ''}</div>`
+    + egLaw([['용도지역별 층수', '제1종전용주거: 단독·공동주택 위주 저층 (조례) · 제1종일반주거: 4층 이하 · 그 밖: 용적률과 조례·지구단위계획으로 정함'], ['가로구역별 최고높이', '허가권자가 지정·공고한 가로구역은 그 높이 이하 — 건축법 제60조'], names.some(n => /고도지구/.test(n)) ? ['고도지구', '<b>이 필지 해당</b> · 도시·군관리계획으로 정한 최고 높이 이하 — 국토계획법 시행령 제72조'] : ['고도지구', '지정된 곳은 최고 높이 이하'], names.some(n => /경관지구/.test(n)) ? ['경관지구', '<b>이 필지 해당</b> · 조례로 정한 높이·층수·형태 제한'] : ['경관지구', '지정된 곳은 조례로 높이 제한'], names.some(n => /지구단위/.test(n)) ? ['지구단위계획구역', '<b>이 필지 해당</b> · 결정 고시문의 최고층수·높이가 우선 — 국토계획법 제54조'] : ['비행안전구역 등', '군사기지법·공항시설법 지역은 별도 높이 제한']]));
+  return h;
+}
+// ---------- 건축선 ----------
+function egLine1() {
+  return EG.svg(440, 380, `${EG.lot(20, 50, 100, 250)}${EG.hatch(120, 50, 50, 250)}${EG.roadV(170, 20, 100, 330)}${EG.hatch(270, 50, 50, 250)}${EG.lot(320, 50, 100, 250)}
+  ${EG.red(120, 50, 120, 300, '건축선', 120, 40)}${EG.red(320, 50, 320, 300, '건축선', 320, 40)}${EG.dim(124, 150, 166, 150)}${EG.dim(174, 150, 266, 150)}${EG.dim(274, 150, 316, 150)}
+  ${EG.dot(220, 150, '2m\n도로')}${EG.dot(145, 190, '1m', '#c00', 17, 13)}${EG.dot(295, 190, '1m', '#c00', 17, 13)}
+  <line x1="120" y1="300" x2="120" y2="345" stroke="#555" stroke-dasharray="4 4"/><line x1="320" y1="300" x2="320" y2="345" stroke="#555" stroke-dasharray="4 4"/>${EG.dim(124, 340, 316, 340)}${EG.dot(220, 340, '4m', '#2f6fc0', 18, 13)}`);
+}
+function egLine2() {
+  return EG.svg(440, 380, `<rect x="20" y="50" width="150" height="250" fill="#4472c4"/>${EG.txt(95, 180, '하천 · 철도 등', { c: '#fff', w: 700, s: 14 })}${EG.roadV(170, 20, 100, 330)}${EG.hatch(270, 50, 100, 250)}${EG.lot(370, 50, 50, 250)}
+  ${EG.red(370, 50, 370, 300, '건축선', 370, 40)}${EG.dim(174, 150, 266, 150)}${EG.dot(220, 150, '2m\n도로')}${EG.dim(274, 190, 366, 190, '#2f6fc0')}${EG.dot(320, 190, '2m', '#c00', 18, 13)}
+  <line x1="170" y1="300" x2="170" y2="345" stroke="#555" stroke-dasharray="4 4"/><line x1="370" y1="300" x2="370" y2="345" stroke="#555" stroke-dasharray="4 4"/>${EG.dim(174, 340, 366, 340)}${EG.dot(270, 340, '4m', '#2f6fc0', 18, 13)}`);
+}
+function egCorner() {
+  return EG.svg(440, 360, `${EG.roadH(20, 40, 400, 90)}${EG.roadV(40, 130, 90, 210)}${EG.lot(130, 130, 290, 210, '')}
+  <path d="M130 130 L200 130 L130 200 Z" fill="url(#egH)" stroke="#2f4f8f"/>${EG.red(200, 130, 130, 200, '')}${EG.txt(290, 250, '대지', { s: 15, w: 700 })}
+  ${EG.dim(130, 146 - 30, 200, 146 - 30, '#c22', 'egR')}${EG.txt(165, 110, '2~4m', { c: '#c22', w: 700, s: 12 })}${EG.dim(116, 130, 116, 200, '#c22', 'egR')}${EG.txt(112, 170, '2~4m', { a: 'end', c: '#c22', w: 700, s: 12 })}
+  ${EG.txt(215, 185, '모퉁이 건축선', { a: 'start', c: '#e00', w: 700, s: 14 })}${EG.dot(330, 85, '8m 미만\n도로', '#2f6fc0', 30, 11)}${EG.dot(85, 290, '8m 미만\n도로', '#2f6fc0', 30, 11)}`);
+}
+function egLimit() {
+  return EG.svg(440, 260, `<rect x="0" y="220" width="440" height="40" fill="#e9dfc4"/>${EG.roadH(0, 220, 200, 0)}<rect x="0" y="220" width="200" height="12" fill="#aaa7a5"/>${EG.txt(100, 250, '도로', { w: 700 })}
+  <rect x="220" y="60" width="180" height="160" fill="#a9c8ea" stroke="#4d7fb5"/>${EG.txt(310, 120, '건축물', { w: 700 })}<rect x="220" y="160" width="10" height="60" fill="#8a6b45"/>
+  <path d="M220 160 A60 60 0 0 1 280 220" fill="none" stroke="#1a9a3a" stroke-width="2" stroke-dasharray="5 4"/>${EG.txt(290, 200, '문은 안쪽으로', { a: 'start', s: 11, c: '#1a9a3a' })}
+  ${EG.red(220, 30, 220, 220, '건축선', 220, 22)}<path d="M220 60 L170 60 L170 110 L220 110" fill="none" stroke="#e00" stroke-width="2" stroke-dasharray="5 4"/>${EG.no(195, 85)}${EG.txt(170, 135, '넘으면 안 됨', { s: 11, c: '#e00', a: 'end' })}
+  ${EG.dim(205, 220, 205, 160)}${EG.txt(198, 195, '4.5m 이하 출입구·창', { a: 'end', s: 11, c: '#2f6fc0' })}`);
+}
+function eumLineTab(ch) {
+  let h = egNotes([COMMON_NOTE[0], '건축선이 따로 지정된 경우에는 해당 건축선 규정에 따르므로, 지자체에 문의하시기 바랍니다.', COMMON_NOTE[1]]) + egHead('tLine');
+  h += egToon('tLine', [
+    ['건축선이란', '도로와 대지가 만나는 곳에서 건물을 지을 수 있는 한계선이에요. 보통은 대지와 도로의 경계선이에요.'],
+    ['좁은 길이면 물러나기', '길이 4m보다 좁으면 길 가운데에서 2m씩 확보되도록 양쪽 대지가 물러나요. 물러난 땅에는 건물·담장을 지을 수 없어요.'],
+    ['한쪽이 하천이면', '길 건너편이 하천·철도·경사지처럼 물러날 수 없는 곳이면, 내 쪽 대지가 4m가 될 만큼 모두 물러나요.'],
+    ['모퉁이는 잘라내기', '8m 미만 도로가 만나는 모퉁이는 차가 잘 보이도록 꼭짓점에서 2~4m 잘라낸 선이 건축선이에요.']
+  ]);
+  if (ch && ch.roadSideCodeNm) h += egMine(`도로 접면: <b>${esc(ch.roadSideCodeNm)}</b> (토지특성) — ${/세로|맹지/.test(ch.roadSideCodeNm) ? '좁은 도로(세로)에 접해 있어 건축선 후퇴 여부를 꼭 확인하세요.' : /각지/.test(ch.roadSideCodeNm) ? '도로 모퉁이(각지)라 가각전제 건축선을 확인하세요.' : '도로 너비가 4m 이상이면 대지 경계선이 건축선이에요.'}`);
+  h += egPill('도로 소요너비(4m) 확보를 위한 건축선 후퇴') + egBox(`<div class="eum-row2"><div>${egEx('예시1 - 대지 사이에 도로가 끼인 경우')}${egLine1()}</div><div>${egEx('예시2 - 도로의 한 면이 하천, 철도 등에 접한 경우')}${egLine2()}</div></div>`
+    + egLaw([['소요너비에 못 미치는 도로', '도로 중심선에서 소요너비의 1/2만큼 물러난 선 — 건축법 제46조제1항'], ['반대쪽이 경사지·하천·철도·선로부지 등', '경사지 등이 있는 쪽 도로경계선에서 소요너비만큼 물러난 선 — 같은 조'], ['물러난 부분', '대지면적에서 제외 — 건축법 시행령 제119조제1항제1호']]));
+  h += egPill('도로 모퉁이에서의 건축선 (가각전제)') + egBox(`<div class="eum-row2"><div>${egCorner()}</div><div><table class="eum-mini2"><tr><th rowspan="2">도로의 교차각</th><th colspan="2">해당 도로의 너비</th><th rowspan="2">교차되는 도로 너비</th></tr><tr><th>6m 이상 8m 미만</th><th>4m 이상 6m 미만</th></tr><tr><td>90° 미만</td><td>4m</td><td>3m</td><td>6m 이상 8m 미만</td></tr><tr><td></td><td>3m</td><td>2m</td><td>4m 이상 6m 미만</td></tr><tr><td>90° 이상 120° 미만</td><td>3m</td><td>2m</td><td>6m 이상 8m 미만</td></tr><tr><td></td><td>2m</td><td>2m</td><td>4m 이상 6m 미만</td></tr></table><p class="eum-n">교차각 120° 이상이면 적용 안 함 — 건축법 시행령 제31조제1항</p></div></div>`);
+  h += egPill('건축선에 따른 건축제한') + egBox(`<div class="eum-row2"><div>${egLimit()}</div><div>${egLaw([['건축물·담장', '건축선의 수직면을 넘을 수 없음 (지표 아래 부분 제외) — 건축법 제47조제1항'], ['출입구·창문', '도로면에서 높이 4.5m 이하 부분은 열고 닫을 때 건축선을 넘지 않는 구조 — 같은 조 제2항']])}</div></div>`);
+  h += egPill('지정 건축선') + egBox(egLaw([['시가지 안 건축선 지정', '특별자치시장·시장·군수·구청장은 시가지 건축물 위치 정비 등을 위해 도로 경계선에서 4m 이하 범위에서 건축선을 따로 지정할 수 있음 — 건축법 제46조제2항, 시행령 제31조제2항'], ['지구단위계획 건축한계선·벽면지정선', '지구단위계획구역이면 결정 고시문의 건축한계선·건축지정선을 따름']]));
+  return h;
+}
+// ---------- 도로조건 ----------
+function egRoad1() {
+  return EG.svg(440, 300, `${EG.lot(30, 30, 170, 170)}${EG.roadH(0, 200, 440, 70)}${EG.red(30, 200, 200, 200, '')}${EG.dim(30, 186, 200, 186, '#1a9a3a')}${EG.txt(115, 180, '2m 이상 접함', { c: '#1a9a3a', w: 700 })}${EG.ok(115, 60)}
+  ${EG.lot(250, 30, 170, 120, '맹지')}<rect x="250" y="150" width="170" height="50" fill="#d9d9d9" stroke="#888"/>${EG.txt(335, 180, '다른 땅', { c: '#666' })}${EG.no(335, 60)}${EG.dot(220, 235, '도로', '#2f6fc0', 22, 12)}`);
+}
+function egRoad2() {
+  return EG.svg(440, 300, `${EG.lot(40, 20, 360, 170, '연면적 2,000㎡ 이상')}${EG.roadH(0, 190, 440, 90)}${EG.red(140, 190, 300, 190, '')}${EG.dim(140, 176, 300, 176, '#1a9a3a')}${EG.txt(220, 168, '4m 이상 접함', { c: '#1a9a3a', w: 700 })}${EG.dim(420, 194, 420, 276)}${EG.dot(360, 235, '6m 이상\n도로', '#2f6fc0', 30, 11)}`);
+}
+function egRoad3() {
+  const one = (x, L, w, lab) => `${EG.lot(x, 20, 40, 200, '')}${EG.lot(x + 40 + w, 20, 40, 200, '')}<rect x="${x + 40}" y="${220 - L}" width="${w}" height="${L}" fill="#aaa7a5"/><rect x="${x}" y="220" width="${80 + w}" height="30" fill="#aaa7a5"/>${EG.dim(x + 40 + w / 2, 222 - L, x + 40 + w / 2, 216)}${EG.txt(x + 40 + w / 2, 270, lab, { w: 700, s: 12 })}`;
+  return EG.svg(560, 290, `${one(10, 60, 30, '10m 미만 → 2m')}${one(190, 120, 45, '10~35m → 3m')}${one(380, 190, 70, '35m 이상 → 6m')}`);
+}
+function eumRoadTab(ch, A, zks, region) {
+  const o = zks && zks.length ? ordOf(region, zks[0]) : null, gfa = o && A ? A * o.f / 100 : 0;
+  let h = egNotes([COMMON_NOTE[0], '도로의 지정·폐지, 건축법상 도로 해당 여부는 허가권자(시·군·구)가 판단하므로 지자체에 문의하시기 바랍니다.', COMMON_NOTE[1]]) + egHead('tRoad');
+  h += egToon('tRoad', [
+    ['길에 붙어 있어야 지어요', '건물을 지으려면 대지가 사람·차가 다닐 수 있는 도로에 2m 이상 붙어 있어야 해요. 길이 없는 땅(맹지)은 원칙적으로 못 지어요.'],
+    ['큰 건물은 큰 길에', '연면적 2,000㎡ 이상(공장 3,000㎡ 이상)이면 너비 6m 이상 도로에 4m 이상 붙어야 해요.'],
+    ['막다른 길은 길이에 따라', '막다른 길은 길이가 길수록 더 넓어야 건축법상 도로로 인정돼요 (10m 미만 2m, 35m 미만 3m, 그 이상 6m).']
+  ]);
+  if (ch && ch.roadSideCodeNm) h += egMine(`도로 접면: <b>${esc(ch.roadSideCodeNm)}</b>${/맹지/.test(ch.roadSideCodeNm) ? ' — 도로에 접하지 않은 땅이라 진입도로 확보가 먼저 필요해요.' : ''}${gfa ? ` · 조례 용적률로 지을 수 있는 최대 연면적 약 ${U.fmt(gfa, 0)}㎡ ${gfa >= 2000 ? '→ <b>2,000㎡ 이상이면 6m 도로에 4m 이상 접해야 해요</b>' : '→ 2,000㎡ 미만이면 2m 접도 기준'}` : ''}`);
+  h += egPill('대지와 도로의 관계 (접도 의무)') + egBox(`<div class="eum-row2"><div>${egEx('예시1 - 도로에 2m 이상 접한 대지와 맹지')}${egRoad1()}</div><div>${egEx('예시2 - 연면적 2,000㎡ 이상 건축물')}${egRoad2()}</div></div>`
+    + egLaw([['일반 기준', '대지는 2m 이상 도로(자동차만 다니는 도로 제외)에 접해야 함 — 건축법 제44조제1항'], ['예외', '출입에 지장이 없다고 인정되는 경우, 대지 주변에 광장·공원 등 허가권자가 인정한 공지가 있는 경우, 농막 등'], ['큰 건축물', '연면적 합계 2,000㎡(공장 3,000㎡) 이상: 너비 6m 이상 도로에 4m 이상 접함 (축사·작물재배사 등 제외) — 시행령 제28조제2항']]));
+  h += egPill('막다른 도로의 너비') + egBox(egRoad3() + egLaw([['막다른 도로 길이 10m 미만', '너비 2m 이상'], ['10m 이상 35m 미만', '너비 3m 이상'], ['35m 이상', '너비 6m 이상 (도시지역이 아닌 읍·면은 4m 이상) — 건축법 시행령 제3조의3']]));
+  h += egPill('건축법상 도로') + egBox(egLaw([['도로의 정의', '보행과 자동차 통행이 가능한 너비 4m 이상의 도로로, 국토계획법·도로법 등으로 고시된 도로이거나 건축허가 때 허가권자가 위치를 지정·공고한 도로 — 건축법 제2조제1항제11호'], ['지형상 곤란한 곳', '허가권자가 지정한 구간은 너비 3m 이상 (길이 10m 미만 막다른 도로는 2m) — 시행령 제3조의3'], ['도로의 지정·폐지', '이해관계인 동의를 받아 지정, 폐지·변경도 동의 필요 (주민이 오래 쓴 통로는 조례로 동의 없이 지정 가능) — 건축법 제45조']]));
+  return h;
+}
+function eumToonBind() {
+  document.querySelectorAll('#eumDoc [data-toon]').forEach(b => b.onclick = () => { const id = b.dataset.toon, el = document.getElementById(id); EUM.toonOn = EUM.toonOn || {}; EUM.toonOn[id] = el.hidden; el.hidden = !el.hidden; if (!el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+}
 
 // ===================== 지번 하나로 모든 탭 연동 (3D · 대지분석 · 토지이음) =====================
 const LINK = { busy: false, last: '' };
