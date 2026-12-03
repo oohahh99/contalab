@@ -5120,7 +5120,7 @@ function vwCall(base, params, ms = 12000) {
   const d = VW.domain(); if (d) q.set('domain', d);
   return jsonp(`${base}?${q.toString()}`, ms);
 }
-function vwExact(list, q) { const n = (t) => t.replace(/\s|번지/g, ''), k = n(q); const hit = list.filter(it => n(it.label).endsWith(k)); return list.length === 1 ? list[0] : hit.length === 1 ? hit[0] : null; }
+function vwExact(list, q) { const n = (t) => t.replace(/\s|번지/g, ''), k = n(q); const hit = list.filter(it => n(it.label).endsWith(k) || (it.road && n(it.road).endsWith(k))); return list.length === 1 ? list[0] : hit.length === 1 ? hit[0] : null; }
 async function vwSearch(query) {
   const r = await vwCall('https://api.vworld.kr/req/search', { service: 'search', request: 'search', version: '2.0', crs: 'EPSG:4326', size: '15', page: '1', query, type: 'address', category: 'parcel' });
   const R = r && r.response; if (!R) throw new Error('응답 없음');
@@ -5129,7 +5129,7 @@ async function vwSearch(query) {
   if (!items.length && /(로|길)\s*\d/.test(query)) { // 도로명 주소도 받기
     const r2 = await vwCall('https://api.vworld.kr/req/search', { service: 'search', request: 'search', version: '2.0', crs: 'EPSG:4326', size: '15', page: '1', query, type: 'address', category: 'road' });
     items = (r2 && r2.response && r2.response.result && r2.response.result.items) || [];
-    return items.map(it => ({ label: (it.address && (it.address.parcel || it.address.road)) || it.title || '', road: it.address && it.address.road, lat: +it.point.y, lon: +it.point.x }));
+    return items.map(it => { const rd = ((it.address && it.address.road) || '').replace(/\s*\(.*\)\s*$/, ''), pc = (it.address && it.address.parcel) || ''; return { label: rd + (pc ? ` (${pc})` : ''), road: rd, lat: +it.point.y, lon: +it.point.x }; });
   }
   return items.map(it => ({ label: (it.address && (it.address.parcel || it.address.road)) || it.title || '', lat: +it.point.y, lon: +it.point.x }));
 }
