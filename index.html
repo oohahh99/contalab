@@ -135,6 +135,12 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 .sp-side .plist{display:grid;grid-template-columns:1fr 1fr;gap:5px}.sp-side .ck{display:flex;gap:5px;align-items:center;font-size:12.5px}.sp-side .cks{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
 .sp-side input[type=range]{width:100%}.sp-side select,.sp-side input[type=date]{width:100%;padding:5px;margin-top:4px}
 #spTabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;border-top:1px solid #eee;padding-top:10px}#spTabs button{text-align:left}#spTabs button span{opacity:.6;margin-right:5px;font-size:11px}
+.sp-side .row2b{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.sp-side .pg{font-size:11px;color:#888;font-weight:700;margin:10px 2px 3px}.sp-side .prow{display:flex;align-items:center;gap:6px;border-radius:7px}.sp-side .prow button{flex:1;text-align:left;border:0;background:transparent;padding:5px 8px}.sp-side .prow:hover{background:#f3f4f1}.sp-side .prow.on{background:#e3efe8}.sp-side .prow.on button{color:#1f5c45;font-weight:700}.sp-side .prow input{margin-right:6px}
+.sp-side input[type=text],.sp-side input[type=number]{width:100%;padding:5px 7px;border:1px solid #d5d5d0;border-radius:6px;font:inherit;margin-top:4px;box-sizing:border-box}
+#spStats .big{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}#spStats .big div{background:#f4f6f3;border-radius:8px;padding:7px;text-align:center}#spStats .big b{display:block;font-size:18px}#spStats .big small{font-size:11px}#spStats .big span{font-size:11px;color:#666}
+#spStats table{width:100%;font-size:12px;border-collapse:collapse}#spStats td{padding:3px 0;border-bottom:1px solid #f0f0ee}#spStats td:last-child{text-align:right}
+#spStats .kinds{margin-top:8px}#spStats .kb{position:relative;display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0}#spStats .kb i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px}#spStats .kb em{position:absolute;left:0;bottom:0;height:2px}
 .sp-side .note{color:#777;font-size:11.5px;line-height:1.5;margin:8px 0 0}
 #spView{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;min-width:0}#spView svg{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);height:auto}
 .sp-empty{color:#666;font-size:15px}
@@ -315,12 +321,14 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 <section><label class="lb">대지</label><div id="spSiteInfo" class="sp-info"></div>
 <div class="row2"><button id="spPick">지도에서 지정</button><button id="spJibun">지번 위치로</button><button id="spArea">영역 가운데</button></div>
 <label class="lb">분석 범위 <b id="spRV">500m</b></label><input type="range" id="spR" min="200" max="1500" step="50" value="500">
-<div class="seg"><button data-shape="circle" class="on">원형</button><button data-shape="square">정사각형</button></div></section>
+<div class="seg"><button data-shape="circle" class="on">원형</button><button data-shape="square">정사각형</button></div>
+<div class="row2b"><button id="spBound">경계 그리기</button><button id="spBoundClr">경계 지우기</button></div></section>
 <nav id="spTabs"></nav>
 <section id="spOpts"></section>
 <section><label class="lb">도판 설정</label><div class="seg"><button data-theme="light" class="on">밝은 배경</button><button data-theme="dark">어두운 배경</button></div>
 <div class="cks"><label class="ck"><input type="checkbox" id="spT" checked>제목</label><label class="ck"><input type="checkbox" id="spL" checked>범례</label><label class="ck"><input type="checkbox" id="spN" checked>방위표</label><label class="ck"><input type="checkbox" id="spS" checked>축척 막대</label></div>
 <label class="lb">PNG 해상도</label><select id="spRes"><option value="2000" selected>2000px</option><option value="3000">3000px</option><option value="4000">4000px</option></select></section>
+<section><label class="lb">반경 안 요약</label><div id="spStats"></div></section>
 <div class="row3"><button id="spPNG" class="pri">PNG</button><button id="spSVG">SVG</button><button id="spDXF">DXF (캐드)</button></div>
 <p class="note">바람·열쾌적: 전국 98개 관측소 TMYx(2011–2025) 중 대지에서 가장 가까운 곳을 자동으로 써요.</p>
 </aside>
@@ -4008,6 +4016,8 @@ function plateSVG(kind, vp, opt = {}) {
       const site = siteParcel(); if (site) body += `<path d="${M.path(site.f, true)}" fill="none" stroke="#e5383b" stroke-width="2.5"/>`;
       legend = [...names].sort((a, b) => a[0].localeCompare(b[0], 'ko')).slice(0, 14).map(([n, c]) => [c, n]); head = '용도지역 (브이월드 실시간)';
     }
+  } else if (PLATE_EXT[kind]) {
+    const r = PLATE_EXT[kind](M, th, F); body = r.body; legend = r.legend; head = r.head;
   } else if (kind === 'figure') {
     const bg = SITE.theme === 'dark' ? '#111' : '#fff', fg = SITE.theme === 'dark' ? '#fff' : '#111';
     body = `<rect x="${vp.x}" y="${vp.y}" width="${vp.w}" height="${vp.h}" fill="${bg}"/>` + bldSVG(M, F.bld, () => fg);
@@ -4055,7 +4065,9 @@ function plateSVG(kind, vp, opt = {}) {
     legend = [['#7fb56a', `녹지(식생) ${(cv.green * 100).toFixed(1)}%`], ['#4f9fd1', `수계 ${(cv.water * 100).toFixed(1)}%`], ['#2f7d32', '공원 (수치지도 주요지점)', 'dot']]; head = '녹지·수계 구성비';
   }
   const th2 = th, bg = `<rect x="${vp.x}" y="${vp.y}" width="${vp.w}" height="${vp.h}" fill="${th2.bg}"/>`;
-  const map = `<defs>${M.clip}</defs><g clip-path="url(#${M.clipId})">${body}${opt.extra ? opt.extra(M) : ''}</g>${frameSVG(M, th2)}${siteMark(M, th2)}`;
+  const inner = `${body}${opt.extra ? opt.extra(M) : ''}${siteBoundSVG(M)}`;
+  if (opt.bare) return { svg: `<defs>${M.clip}</defs><circle cx="${M.cx}" cy="${M.cy}" r="${M.R * M.k}" fill="${th2.bg}" stroke="${th2.frame}" stroke-width="2"/><g clip-path="url(#${M.clipId})">${inner}</g>${siteMark(M, th2)}`, M, title };
+  const map = `<defs>${M.clip}</defs><g clip-path="url(#${M.clipId})">${inner}</g>${frameSVG(M, th2)}${siteMark(M, th2)}`;
   return { svg: bg + map + titleSVG(M, th2, opt.title || title, opt.sub || siteSub()) + legendSVG(M, th2, opt.legend || legend, opt.head !== undefined ? opt.head : head) + northSVG(M, th2) + scaleSVG(M, th2), M, title: opt.title || title };
 }
 const sheet = (W, H, inner, th) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif"><rect width="${W}" height="${H}" fill="${th.bg}"/>${inner}${sourceSVG(W, H, th)}</svg>`;
@@ -4080,6 +4092,8 @@ function sunSVG(vp) {
       const sun = sunAt(SITE.time); if (sun.alt <= 0) return `<text x="${M.cx}" y="${M.cy}" text-anchor="middle" font-size="22" fill="${th.text}">해가 진 시각이에요</text>`;
       let d = ''; for (const f of near) { const v = shadowVec(sun, bH(f)); for (const r of shadowPolys(f, v)) d += M.ring(r) + 'Z'; }
       s += `<g opacity="0.55"><path d="${d}" fill="#3b4a6b"/></g>`;
+    } else if (SITE.shMode === 'multi') {
+      s += multiShadow(M, th).s;
     } else if (SITE.shMode === 'flow') {
       const hrs = []; for (let h = 8; h <= 16; h++) hrs.push(h);
       hrs.forEach((h, i) => { const sun = sunAt(h); if (sun.alt <= 0) return; let d = ''; for (const f of near) { const v = shadowVec(sun, bH(f)); for (const r of shadowPolys(f, v)) d += M.ring(r) + 'Z'; } const c = hex(ramp([[40, 90, 200], [120, 60, 170], [220, 70, 60]], i / (hrs.length - 1))); s += `<g opacity="0.18"><path d="${d}" fill="${c}"/></g>`; });
@@ -4101,6 +4115,7 @@ function sunSVG(vp) {
   };
   let legend, head, title;
   if (SITE.shMode === 'time') { const sun = sunAt(SITE.time); title = `일조·그림자 · ${D.name} ${fmtT(SITE.time)}`; head = `태양 고도 ${sun.alt.toFixed(1)}° · 방위 ${sun.az.toFixed(1)}° (진북 기준)`; legend = [['#3b4a6b', '그림자'], ['#ffffff', '건물 (층수 × 층고 ' + S.floorH + 'm)']]; }
+  else if (SITE.shMode === 'multi') { title = `그림자 · ${D.name} 여러 시각`; head = '겹친 곳일수록 오래 그늘'; legend = multiShadow({ ring: () => '', X: () => 0, Y: () => 0 }, th).lg; }
   else if (SITE.shMode === 'flow') { title = `그림자 흐름 · ${D.name} 08–16시`; head = '1시간 간격 그림자'; legend = [8, 10, 12, 14, 16].map((h, i) => [hex(ramp([[40, 90, 200], [120, 60, 170], [220, 70, 60]], (h - 8) / 8)), fmtT(h)]); }
   else { title = `그림자 시간 · ${D.name} 08–16시`; head = '그림자 드는 시간 (30분 간격 계산)'; legend = [0.25, 0.5, 0.75, 1].map(t => [hex(ramp([[255, 248, 205], [250, 190, 90], [220, 100, 60], [120, 40, 90], [40, 30, 80]], t)), `${(8 * t).toFixed(0)}시간`]); }
   const base = (M) => baseLayers(M, th, siteFeats(), { green: th.land }) + mk(M);
@@ -4214,11 +4229,12 @@ function siteRender() {
     return;
   }
   try {
-    if (SITE.tab === 'plate') { const r = plateSVG(SITE.plate, { x: 0, y: 0, w: 1000, h: 1000 }); out = { svg: sheet(1000, 1000, r.svg, th), W: 1000, H: 1000, title: r.title }; SITE._planM = r.M; }
+    if (SITE.tab === 'parcel') { const r = plateSVG('parcel', { x: 0, y: 0, w: 1000, h: 1000 }); out = { svg: sheet(1000, 1000, r.svg, th), W: 1000, H: 1000, title: r.title }; SITE._planM = r.M; }
+    else if (SITE.tab === 'plate') { const r = plateSVG(SITE.plate, { x: 0, y: 0, w: 1000, h: 1000 }); out = { svg: sheet(1000, 1000, r.svg, th), W: 1000, H: 1000, title: r.title }; SITE._planM = r.M; }
     else if (SITE.tab === 'sun') { const r = sunSVG({ x: 0, y: 0, w: 1000, h: 1000 }); out = { svg: sheet(1000, 1000, r.svg + (SITE.shMode === 'time' ? sunPathSVG(880, 220, 80, th) : ''), th), W: 1000, H: 1000, title: r.title }; SITE._planM = r.M; }
     else if (SITE.tab === 'sec') out = sectionSVG(1000);
     else if (SITE.tab === 'near') out = nearSVG(1440);
-    else if (SITE.tab === 'combo') out = comboSVG();
+    else if (SITE.tab === 'combo') out = comboRender();
     else { view.innerHTML = '<div class="sp-empty">왼쪽 버튼으로 3D 화면에서 대지와 분석 반경을 볼 수 있어요</div>'; SITE.last = null; return; }
   } catch (e) { console.error(e); view.innerHTML = `<div class="sp-empty">도판을 만들지 못했어요: ${esc(e.message)}</div>`; return; }
   SITE.last = out; view.innerHTML = out.svg;
@@ -4238,12 +4254,14 @@ function siteOpts() {
   const btns = (name, list, cur) => `<div class="seg">${list.map(([v, l]) => `<button data-${name}="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   if (SITE.tab === 'plate') h = `<label class="lb">도판 종류</label><div class="plist">${PLATES.map(([k, l]) => `<button data-plate="${k}" class="${SITE.plate === k ? 'on' : ''}">${l}</button>`).join('')}</div><p class="note">건물 용도·층수는 수치지도 건물 속성, 도로 등급은 도로중심선 폭(rvwd), 녹지는 식생(D) 레이어 기준이에요. 준공연도(연대)는 수치지도에 없어서 넣지 못했어요.</p>`;
   else if (SITE.tab === 'sun') h = `<label class="lb">날짜</label>${btns('sdate', [['spring', '춘분'], ['summer', '하지'], ['autumn', '추분'], ['winter', '동지'], ['custom', '직접']], SITE.date)}${SITE.date === 'custom' ? `<input type="date" id="spDate" value="${SITE.customDate}">` : ''}
-    <label class="lb">보기</label>${btns('shm', [['time', '시각 그림자'], ['flow', '그림자 흐름'], ['acc', '그림자 시간']], SITE.shMode)}
+    <label class="lb">보기</label>${btns('shm', [['time', '시각 그림자'], ['multi', '여러 시각'], ['flow', '그림자 흐름'], ['acc', '그림자 시간']], SITE.shMode)}
+    ${SITE.shMode === 'multi' ? `<label class="lb">시각 (쉼표로 최대 4개)</label><input type="text" id="spHours" value="${esc(SITE.hours)}">` : ''}
     ${SITE.shMode === 'time' ? `<label class="lb">시각 <b id="spTimeV">${fmtT(SITE.time)}</b></label><input type="range" id="spTime" min="6" max="19" step="0.25" value="${SITE.time}">` : ''}
     <button id="spSun3D" class="wide">3D 화면 해 위치에 적용</button><p class="note">건물 높이 = 층수 × 층고(${S.floorH}m), 지형 높낮이는 무시한 평면 그림자예요. 법정 일조권 검토가 아니에요.</p>`;
-  else if (SITE.tab === 'sec') h = `<button id="spSecPick" class="wide${SITE.secPick ? ' on' : ''}">${SITE.secPick ? `지도에서 ${SITE.secPick === 1 ? '첫' : '두'} 번째 점을 찍으세요` : '단면선 긋기'}</button><label class="lb">높이 과장</label>${btns('exag', [[1, '1×'], [2, '2×'], [5, '5×']], SITE.exag)}<p class="note">지형은 등고선으로 만든 지형, 건물은 층수 × 층고(${S.floorH}m)예요.</p>`;
+  else if (SITE.tab === 'sec') h = `<button id="spSecPick" class="wide${SITE.secPick ? ' on' : ''}">${SITE.secPick ? `지도에서 ${SITE.secPick === 1 ? '첫' : '두'} 번째 점을 찍으세요` : '단면선 긋기'}</button><label class="lb">높이 과장</label>${btns('exag', [[1, '1×'], [2, '2×'], [3, '3×'], [5, '5×']], SITE.exag)}<p class="note">지형은 등고선으로 만든 지형, 건물은 층수 × 층고(${S.floorH}m)예요.</p>`;
   else if (SITE.tab === 'near') h = `<label class="lb">원</label>${btns('ring', [['dist', '거리'], ['walk', '도보 시간']], SITE.ring)}<p class="note">시설은 수치지도 건물 이름·주요지점·역 이름으로 나눴어요. 이름이 없는 시설은 빠져요. 도보 시간은 분당 80m로 셈.</p>`;
-  else if (SITE.tab === 'combo') h = `<label class="lb">넣을 도판</label><div class="plist">${PLATES.map(([k, l]) => `<label class="ck"><input type="checkbox" data-combo="${k}"${SITE.combo[k] ? ' checked' : ''}>${l}</label>`).join('')}</div>`;
+  else if (SITE.tab === 'combo') { comboOpts(el); return; }
+  else if (SITE.tab === 'parcel') h = `<p class="note">연속지적도와 대지 필지를 브이월드에서 실시간으로 받아요. 대지 필지는 빨간색, 면적·용도지역·공시지가는 범례에 나와요.</p><button id="spReVw" class="wide">브이월드 다시 받기</button>`;
   else if (SITE.tab === 'wind' || SITE.tab === 'comfort') { wxOpts(el); return; }
   else h = `<button id="sp3D" class="wide pri">3D 화면에서 대지·반경 보기</button><p class="note">3D 화면으로 돌아가 대지를 가운데 두고 분석 반경 원을 표시해요. 그 상태로 '이미지'를 누르면 3D 다이어그램을 저장할 수 있어요.</p>`;
   el.innerHTML = h;
@@ -4258,6 +4276,8 @@ function siteOpts() {
   const s3 = $('#spSun3D'); if (s3) s3.onclick = () => { const sun = sunAt(SITE.shMode === 'time' ? SITE.time : 12); if (sun.alt <= 0) { toast('그 시각엔 해가 없어요'); return; } S.light.az = Math.round(sun.azG); S.light.alt = Math.max(2, Math.round(sun.alt)); syncUI(); needs = true; toast(`3D 해 위치: 방위 ${sun.az.toFixed(0)}° · 고도 ${sun.alt.toFixed(0)}° (${siteDate().name} ${fmtT(SITE.time)})`); };
   const sp = $('#spSecPick'); if (sp) sp.onclick = () => { SITE.secPick = SITE.secPick ? 0 : 1; SITE._p1 = null; siteOpts(); };
   const b3 = $('#sp3D'); if (b3) b3.onclick = () => site3D();
+  const hs = $('#spHours'); if (hs) hs.onchange = () => { SITE.hours = hs.value; siteRender(); };
+  const rv = $('#spReVw'); if (rv) rv.onclick = () => { SITE.vw = null; if (typeof VW !== 'undefined') VW.cache.clear(); siteOnline(); };
 }
 function siteSetTab(t) { SITE.tab = t; document.querySelectorAll('#spTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); siteOpts(); siteRender(); }
 function siteDefault() {
@@ -4270,11 +4290,11 @@ function openSite() {
   siteDefault(); $('#sitePanel').hidden = false; $('#spR').value = SITE.r; $('#spRV').textContent = SITE.r + 'm';
   document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('on', b.dataset.shape === SITE.shape));
   document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('on', b.dataset.theme === SITE.theme));
-  siteInfo(); siteSetTab(SITE.tab); if (typeof siteOnline === 'function') siteOnline().catch(e => console.error(e));
+  siteInfo(); siteSetTab(SITE.tab); siteStats(); if (typeof siteOnline === 'function') siteOnline().catch(e => console.error(e));
   if (!SITE.stations && DATA.src && DATA.src.find) { const Ls = DATA.src.find(['A013']); SITE.stations = []; if (Ls.length) DATA.src.load(Ls[0], DATA.extW, null, true).then(r => { SITE.stations = r.feats.map(f => ({ ...f, parts: f.parts.map(p => p.map(q => [q[0] - DATA.ox, q[1] - DATA.oy])) })); if (SITE.tab === 'near') siteRender(); }).catch(() => { }); }
 }
 function closeSite() { $('#sitePanel').hidden = true; }
-function sitePicked(p) { SITE.x = p[0]; SITE.y = p[1]; SITE.sec = null; SITE.vw = null; openSite(); }
+function sitePicked(p) { SITE.x = p[0]; SITE.y = p[1]; SITE.sec = null; SITE.vw = null; SITE.bound = []; openSite(); }
 function site3D() {
   closeSite(); const z = demAt(SITE.x, SITE.y) ?? 0;
   cam.tx = SITE.x; cam.ty = SITE.y; cam.tz = z * S.ex; cam.dist = SITE.r * 2.6; cam.el = 0.6;
@@ -4283,6 +4303,7 @@ function site3D() {
 }
 // 도판 위 클릭 (단면선)
 function siteViewClick(e) {
+  if (SITE.pick === 'site' && SITE._planM) { const sv = $('#spView svg'); if (!sv) return; const pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(sv.getScreenCTM().inverse()), M = SITE._planM; siteBoundClick([SITE.x + (q.x - M.cx) / M.k, SITE.y - (q.y - M.cy) / M.k], e.detail > 1); return; }
   if (SITE.tab !== 'sec' || !SITE.secPick || !SITE._planM) return;
   const sv = $('#spView svg'); if (!sv) return; const pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(sv.getScreenCTM().inverse());
   const M = SITE._planM; if (q.y > M.vp.y + M.vp.h) return;
@@ -4297,7 +4318,7 @@ function siteSaveSVG() { if (!SITE.last) return; download(new Blob([SITE.last.sv
 function siteSavePNG() {
   if (!SITE.last) return; const { svg, W, H } = SITE.last, sc = SITE.res / Math.max(W, H) * Math.max(1, Math.max(W, H) / 1000);
   const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  img.onload = () => { const c = document.createElement('canvas'); c.width = Math.round(W * SITE.res / Math.max(W, H)); c.height = Math.round(H * SITE.res / Math.max(W, H)); const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => download(b, siteFileName('png')), 'image/png'); };
+  img.onload = () => { const c = document.createElement('canvas'); const res = W >= 4200 ? W : SITE.res; c.width = Math.round(W * res / Math.max(W, H)); c.height = Math.round(H * res / Math.max(W, H)); const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); c.toBlob(b => download(b, siteFileName('png')), 'image/png'); };
   img.onerror = () => { URL.revokeObjectURL(url); toast('PNG로 바꾸지 못했어요. SVG로 저장해 주세요'); };
   img.src = url; void sc;
 }
@@ -4325,7 +4346,7 @@ function siteInit() {
   $('#bSite').onclick = openSite; $('#spClose').onclick = closeSite;
   $('#spTabs').innerHTML = SITE_TABS.map(([k, n, l]) => `<button data-tab="${k}"><span>${n}</span>${l}</button>`).join('');
   document.querySelectorAll('#spTabs button').forEach(b => b.onclick = () => siteSetTab(b.dataset.tab));
-  $('#spR').oninput = (e) => { SITE.r = +e.target.value; $('#spRV').textContent = SITE.r + 'm'; siteInfo(); clearTimeout(SITE._rt); SITE._rt = setTimeout(() => { siteRender(); siteOnline(); }, 300); };
+  $('#spR').oninput = (e) => { SITE.r = +e.target.value; $('#spRV').textContent = SITE.r + 'm'; siteInfo(); clearTimeout(SITE._rt); SITE._rt = setTimeout(() => { siteRender(); siteOnline(); siteStats(); }, 300); };
   document.querySelectorAll('[data-shape]').forEach(b => b.onclick = () => { SITE.shape = b.dataset.shape; document.querySelectorAll('[data-shape]').forEach(q => q.classList.toggle('on', q === b)); siteRender(); });
   document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => { SITE.theme = b.dataset.theme; document.querySelectorAll('[data-theme]').forEach(q => q.classList.toggle('on', q === b)); siteRender(); });
   for (const [id, key] of [['spT', 'title'], ['spL', 'legend'], ['spN', 'north'], ['spS', 'scale']]) $('#' + id).onchange = (e) => { SITE[key] = e.target.checked; siteRender(); };
@@ -4335,7 +4356,10 @@ function siteInit() {
   $('#spJibun').onclick = () => { if (S.area) { SITE.x = S.area.cx; SITE.y = S.area.cy; SITE.sec = null; SITE.vw = null; siteInfo(); siteRender(); siteOnline(); } };
   $('#spPNG').onclick = siteSavePNG; $('#spSVG').onclick = siteSaveSVG; $('#spDXF').onclick = siteSaveDXF;
   $('#spView').addEventListener('click', siteViewClick);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sitePanel').hidden) { if (SITE.secPick) { SITE.secPick = 0; siteOpts(); } else closeSite(); } });
+  $('#spBound').onclick = () => { if (SITE.pick === 'site') { siteBoundClick(null, true); return; } if (!['combo', 'parcel', 'sun'].includes(SITE.tab) || (SITE.tab === 'combo' && SITE.comboView !== 'one')) { SITE.tab = 'combo'; SITE.comboView = 'one'; siteSetTab('combo'); } SITE.pick = 'site'; SITE.tmp = []; $('#spBound').textContent = '경계 그리기 끝내기 (더블클릭·Enter)'; $('#spBound').classList.add('on'); toast('대지 경계 꼭짓점을 차례로 클릭하세요 · 더블클릭이나 Enter로 끝내기'); };
+  $('#spBoundClr').onclick = () => { SITE.bound = []; SITE.pick = null; SITE.tmp = []; siteRender(); siteStats(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && SITE.pick === 'site' && !$('#sitePanel').hidden) siteBoundClick(null, true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#sitePanel').hidden) { if (SITE.pick) { SITE.pick = null; SITE.tmp = []; siteRender(); return; } if (SITE.secPick) { SITE.secPick = 0; siteOpts(); } else closeSite(); } });
 }
 siteInit();
 window.ContaLab.site = { SITE, open: openSite, render: siteRender, setTab: siteSetTab, sunAt, facilities, saveDXF: siteSaveDXF };
@@ -4474,6 +4498,238 @@ async function wxRender(view) {
   if (!WXD.cur) { view.innerHTML = `<div class="sp-empty">${esc(WXD.err || '기상 자료가 없어요')}</div>`; SITE.last = null; return null; }
   return SITE.tab === 'wind' ? windSVG() : comfortSVG();
 }
+
+// ===================== 대지분석 추가 (S2 대안에서 가져온 기능) =====================
+// 건폐율·용적률 분포, 보행권, 주변 시설·지명, 등고선, 향, 조망(가시권), 여러 시각 그림자, 대지 경계, 반경 안 요약, 전체 내려받기, A3 도판, 쌓아 보기
+Object.assign(SITE, { bound: [], pick: null, tmp: [], speed: 80, eye: 1.6, hours: '9,12,15', comboView: 'one', sheetTitle: '' });
+const PLATE_GROUPS = [
+  ['기본', [['all', '종합 현황도'], ['figure', '형태 (도형-배경)']]],
+  ['토지', [['parcel', '지적 (필지)'], ['zone', '용도지역']]],
+  ['건물', [['use', '건물 용도'], ['height', '건물 높이 (층수)'], ['bcr', '건폐율 분포'], ['far', '용적률 분포']]],
+  ['도시', [['road', '도로 체계'], ['walk', '보행권'], ['green', '녹지·수계'], ['names', '주변 시설·지명']]],
+  ['지형', [['contour', '등고선'], ['terrain', '표고'], ['slope', '경사도'], ['aspect', '향']]],
+  ['환경', [['view', '조망 (가시권)']]]
+];
+PLATES.length = 0; for (const [, list] of PLATE_GROUPS) PLATES.push(...list);
+SITE.combo = { all: true, figure: true, parcel: true, zone: true, use: true, height: true, bcr: false, far: false, road: true, walk: false, green: true, names: false, contour: false, terrain: true, slope: false, aspect: false, view: false };
+SITE.plate = 'all'; SITE.tab = 'combo';
+SITE_TABS.length = 0; SITE_TABS.push(['combo', '01', '도판 결합'], ['parcel', '02', '지적(필지)'], ['sun', '03', '일조·그림자'], ['sec', '04', '단면'], ['near', '05', '주변 반경'], ['d3', '06', '3D 보기'], ['wind', '07', '바람'], ['comfort', '08', '열쾌적']);
+
+// ---------- 건물 정보 · 래스터 ----------
+function bldInfo(R) {
+  const out = [];
+  for (const f of DATA.buildings) {
+    if (f.t !== 'A' || f.bbox[2] < SITE.x - R || f.bbox[0] > SITE.x + R || f.bbox[3] < SITE.y - R || f.bbox[1] > SITE.y + R) continue;
+    let a = 0, cx = 0, cy = 0; f.parts.forEach((r, i) => { const v = Math.abs(U.area2(r)) / 2; a += i ? -v : v; });
+    const r0 = f.parts[0]; for (const p of r0) { cx += p[0]; cy += p[1]; } cx /= r0.length; cy /= r0.length;
+    out.push({ f, area: Math.max(0, a), fl: T.floorsOf(f.props), h: bH(f), cx, cy, kind: f.props.kind && T.KIND[f.props.kind] ? f.props.kind : 'ETC', name: f.props.name || f.props.anno || '' });
+  }
+  return out;
+}
+const inSite = (x, y, R = SITE.r) => SITE.shape === 'circle' ? (x - SITE.x) ** 2 + (y - SITE.y) ** 2 <= R * R : Math.abs(x - SITE.x) <= R && Math.abs(y - SITE.y) <= R;
+// 건물을 캔버스에 칠해 칸마다 덮임(0–1)과 층수를 얻음
+function bldRaster(ext, N, B) {
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+  const c1 = mk(), c2 = mk(), g1 = c1.getContext('2d'), g2 = c2.getContext('2d'), k = N / (2 * ext);
+  const P = (p) => [(p[0] - SITE.x + ext) * k, (SITE.y + ext - p[1]) * k];
+  const draw = (g, b) => { g.beginPath(); for (const r of b.f.parts) r.forEach((p, i) => { const q = P(p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]); }); g.fill('evenodd'); };
+  g1.fillStyle = '#000'; for (const b of B) draw(g1, b);
+  for (const b of B.slice().sort((a, b2) => a.fl - b2.fl)) { g2.fillStyle = `rgb(${Math.min(255, b.fl)},0,0)`; draw(g2, b); }
+  const d1 = g1.getImageData(0, 0, N, N).data, d2 = g2.getImageData(0, 0, N, N).data, cov = new Float32Array(N * N), fl = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) { cov[i] = d1[i * 4 + 3] / 255; fl[i] = d2[i * 4 + 3] > 127 ? d2[i * 4] : 0; }
+  return { cov, fl, N, ext, cell: 2 * ext / N };
+}
+const niceStep = (v) => [10, 20, 25, 30, 40, 50, 75, 100, 150, 200].reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a);
+
+// ---------- 추가 도판 ----------
+const ASP = [['북', '#4f7fbf'], ['북동', '#6fb1d6'], ['동', '#9fd3a8'], ['남동', '#e9e27a'], ['남', '#f2a65a'], ['남서', '#e0684b'], ['서', '#b5539b'], ['북서', '#7a63b8']];
+const PLATE_EXT = {
+  bcr: (M, th, F) => blockPlate(M, th, 'bcr'),
+  far: (M, th, F) => blockPlate(M, th, 'far'),
+  walk: (M, th, F) => {
+    let body = baseLayers(M, th, F, { road: SITE.theme === 'dark' ? '#2d2f32' : '#efede8' }) + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#3a3d41' : '#e6e3dc');
+    const v = SITE.speed, bands = [[5, '#1b7f5f'], [10, '#59a96a'], [15, '#e9c46a'], [20, '#e76f51']];
+    const key = (p) => Math.round(p[0] * 2) + ',' + Math.round(p[1] * 2), nodes = new Map(), pts = [];
+    const node = (p) => { const k = key(p); let i = nodes.get(k); if (i === undefined) { i = pts.length; nodes.set(k, i); pts.push({ p, e: [] }); } return i; };
+    const R = M.R * 1.1 + 600;
+    for (const f of DATA.center) { if (f.t !== 'L' || f.bbox[2] < SITE.x - R || f.bbox[0] > SITE.x + R || f.bbox[3] < SITE.y - R || f.bbox[1] > SITE.y + R) continue;
+      for (const part of f.parts) for (let s = 0; s + 1 < part.length; s++) { const a = node(part[s]), b = node(part[s + 1]), d = Math.hypot(part[s + 1][0] - part[s][0], part[s + 1][1] - part[s][1]); pts[a].e.push([b, d]); pts[b].e.push([a, d]); } }
+    if (!pts.length) return { body, legend: [], head: '도로중심선이 없어 보행권을 계산할 수 없어요' };
+    const dist = new Float64Array(pts.length).fill(Infinity), heap = [];
+    const push = (d, i) => { heap.push([d, i]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let c = 0; for (;;) { const l = 2 * c + 1, r = l + 1; let m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } } return top; };
+    const near = pts.map((q, i) => [Math.hypot(q.p[0] - SITE.x, q.p[1] - SITE.y), i]).sort((a, b) => a[0] - b[0]).slice(0, 6);
+    for (const [d, i] of near) if (d < near[0][0] + 80) { dist[i] = d; push(d, i); }
+    while (heap.length) { const [d, i] = pop(); if (d > dist[i] || d > 20 * v) continue; for (const [j, w] of pts[i].e) if (d + w < dist[j]) { dist[j] = d + w; push(d + w, j); } }
+    const segs = bands.map(() => '');
+    pts.forEach((q, i) => { for (const [j] of q.e) { if (j < i) continue; const m = (dist[i] + dist[j]) / 2 / v, c = bands.findIndex(b => m <= b[0]); if (c >= 0) segs[c] += `M${M.X(q.p[0]).toFixed(1)} ${M.Y(q.p[1]).toFixed(1)}L${M.X(pts[j].p[0]).toFixed(1)} ${M.Y(pts[j].p[1]).toFixed(1)}`; } });
+    segs.forEach((d, c) => { if (d) body += `<path d="${d}" fill="none" stroke="${bands[c][1]}" stroke-width="4.2" stroke-linecap="round"/>`; });
+    return { body, legend: bands.map((b, i) => [b[1], `도보 ${i ? bands[i - 1][0] + '–' : ''}${b[0]}분 · ${b[0] * v}m`, 'line']), head: `도로를 따라 걷는 거리 · 분속 ${v}m` };
+  },
+  names: (M, th, F) => {
+    let body = baseLayers(M, th, F) + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#44474b' : '#e4e4de'), lab = '', n = 0; const seen = new Set();
+    for (const f of DATA.poi) { if (f.t !== 'P' || !f.props.name) continue; const p = f.parts[0][0]; if (!inSite(p[0], p[1], M.R * 1.05)) continue; n++; lab += `<circle cx="${M.X(p[0])}" cy="${M.Y(p[1])}" r="5" fill="#d6452b"/><text x="${M.X(p[0])}" y="${M.Y(p[1]) + 16}" text-anchor="middle" font-size="11.5" fill="${th.text}" stroke="${th.bg}" stroke-width="3" paint-order="stroke">${esc(f.props.name)}</text>`; }
+    for (const f of DATA.names) { if (f.t !== 'P' || !f.props.name) continue; const p = f.parts[0][0]; if (!inSite(p[0], p[1], M.R * 1.05)) continue; lab += `<text x="${M.X(p[0])}" y="${M.Y(p[1])}" text-anchor="middle" font-size="16" font-weight="700" fill="#20507a" stroke="${th.bg}" stroke-width="3" paint-order="stroke">${esc(f.props.name)}</text>`; }
+    const named = bldInfo(M.R * 1.05).filter(b => b.name && inSite(b.cx, b.cy, M.R)).sort((a, b) => b.area - a.area);
+    for (const b of named) { const k = b.name.replace(/\s*\d+동$/, ''); if (seen.has(k)) continue; seen.add(k); body += `<path d="${M.path(b.f, true)}" fill="#f2c46b" stroke="#c79a3a" stroke-width="0.6"/>`; lab += `<text x="${M.X(b.cx)}" y="${M.Y(b.cy)}" text-anchor="middle" font-size="11" fill="${th.text}" stroke="${th.bg}" stroke-width="3" paint-order="stroke">${esc(k)}</text>`; if (seen.size > 40) break; }
+    return { body: body + lab, legend: [['#d6452b', `주요 시설 ${n}곳`, 'dot'], ['#f2c46b', '이름 있는 건물'], ['#20507a', '지명 (글자)', 'line']], head: '주변 시설·지명 (수치지도 주기)' };
+  },
+  contour: (M, th, F) => {
+    const major = (f) => { const v = parseFloat(f.props.cont); return v > 0 && Math.abs(v / 25 - Math.round(v / 25)) < 1e-6; };
+    let body = polysSVG(M, F.water.filter(f => f.t === 'A'), `fill="${th.water}" opacity="0.7"`) + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#3a3d41' : '#ebe8e1');
+    body += linesSVG(M, DATA.contours.filter(f => !major(f)), `stroke="${SITE.theme === 'dark' ? '#9c8f7e' : '#8a7a66'}" stroke-width="0.7"`) + linesSVG(M, DATA.contours.filter(major), `stroke="${SITE.theme === 'dark' ? '#d9c8b0' : '#4a3b2a'}" stroke-width="1.6"`);
+    let lab = ''; for (const f of DATA.contours) { if (!major(f) || !M.inBB(f)) continue; const r = f.parts[0], p = r[Math.floor(r.length / 2)]; if (!p || !inSite(p[0], p[1], M.R)) continue; lab += `<text x="${M.X(p[0])}" y="${M.Y(p[1]) + 3}" text-anchor="middle" font-size="10" fill="${th.text}" stroke="${th.bg}" stroke-width="3" paint-order="stroke">${parseFloat(f.props.cont)}</text>`; }
+    return { body: body + lab, legend: [[SITE.theme === 'dark' ? '#d9c8b0' : '#4a3b2a', '주곡선 (25m 마다)', 'line'], [SITE.theme === 'dark' ? '#9c8f7e' : '#8a7a66', '등고선', 'line']], head: '등고선 (연속수치지도 F001)' };
+  },
+  aspect: (M, th, F) => {
+    const D = RAW || DEM, e = Math.max(6, (D ? D.cell : 5) * 4), cnt = new Array(9).fill(0); let tot = 0;
+    let body = rasterImg(M, (x, y) => { const a = demAt(x + e, y), b = demAt(x - e, y), c = demAt(x, y + e), d = demAt(x, y - e); if ([a, b, c, d].some(v => v == null)) return null;
+      const gx = (a - b) / (2 * e), gy = (c - d) / (2 * e), s = Math.hypot(gx, gy) * 100; let k = 8; if (s >= 3) k = Math.round(((Math.atan2(-gx, -gy) * 180 / Math.PI + 360) % 360) / 45) % 8;
+      if (inSite(x, y)) { cnt[k]++; tot++; } return k; }, k => k === 8 ? [236, 236, 234] : U.hex2rgb(ASP[k][1]).map(v => Math.round(v * 255)));
+    body += bldSVG(M, F.bld, () => 'none', '#ffffff', 0.7);
+    return { body, legend: ASP.map((a, i) => [a[1], `${a[0]}향 · ${tot ? Math.round(cnt[i] / tot * 100) : 0}%`]).concat([['#ececea', `평지 (경사 3% 미만) · ${tot ? Math.round(cnt[8] / tot * 100) : 0}%`]]), head: '향 (경사면이 바라보는 방향, 도북 기준)' };
+  },
+  view: (M, th, F) => {
+    const ext = M.R * 1.06, N = Math.min(320, Math.max(120, Math.round(2 * ext / 4))), B = bldInfo(ext * 1.05), Rb = bldRaster(ext, N, B), cell = 2 * ext / N, H = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = SITE.x - ext + (i + 0.5) * cell, y = SITE.y + ext - (j + 0.5) * cell, z = demAt(x, y) ?? 0, k = j * N + i; H[k] = z + (Rb.cov[k] > 0.5 ? Rb.fl[k] * (S.floorH || 3.3) : 0); }
+    const oi = N / 2 - 0.5, oj = N / 2 - 0.5, z0 = (demAt(SITE.x, SITE.y) ?? 0) + SITE.eye, vis = new Uint8Array(N * N); let vc = 0, tc = 0;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const k = j * N + i, x = SITE.x - ext + (i + 0.5) * cell, y = SITE.y + ext - (j + 0.5) * cell; if (!inSite(x, y, ext)) continue;
+      const zt = H[k] + (Rb.cov[k] > 0.5 ? 0.3 : 1.5), L = Math.hypot(i - oi, j - oj), st = Math.ceil(L / 0.8); let ok = 1;
+      for (let s = 1; s < st; s++) { const t = s / st, ii = Math.round(oi + (i - oi) * t), jj = Math.round(oj + (j - oj) * t); if (H[jj * N + ii] > z0 + (zt - z0) * t + 0.05) { ok = 0; break; } }
+      vis[k] = ok; if (inSite(x, y)) { tc++; vc += ok; }
+    }
+    const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N);
+    for (let k = 0; k < N * N; k++) if (vis[k]) { im.data[k * 4] = 244; im.data[k * 4 + 1] = 162; im.data[k * 4 + 2] = 89; im.data[k * 4 + 3] = 205; }
+    g.putImageData(im, 0, 0); const sz = 2 * ext * M.k;
+    let body = baseLayers(M, th, F) + `<image href="${c.toDataURL('image/png')}" x="${M.cx - sz / 2}" y="${M.cy - sz / 2}" width="${sz}" height="${sz}" preserveAspectRatio="none"/>` + bldSVG(M, F.bld, () => SITE.theme === 'dark' ? '#5a5e63' : '#d6d6cf', '#999', 0.4);
+    body += `<g transform="translate(${M.X(SITE.x)} ${M.Y(SITE.y)})"><path d="M-14 0 Q0 -10 14 0 Q0 10 -14 0Z" fill="#fff" stroke="#222" stroke-width="1.5"/><circle r="4" fill="#222"/></g>`;
+    return { body, legend: [['#f4a259', `보이는 곳 · 범위의 ${tc ? Math.round(vc / tc * 100) : 0}%`], [SITE.theme === 'dark' ? '#5a5e63' : '#d6d6cf', '건물']], head: `대지 중심 눈높이 ${SITE.eye}m (지면 기준)` };
+  }
+};
+function blockPlate(M, th, kind) {
+  const ext = M.R * 1.1, B = bldInfo(ext * 1.05), N = Math.min(1400, Math.round(2 * ext / 1.5)), Rb = bldRaster(ext, N, B), bs = Math.max(20, niceStep(M.R / 12));
+  const cls = kind === 'bcr' ? [[10, '#f6f1e3'], [30, '#f2d49b'], [50, '#e9a15b'], [70, '#cf5b3a'], [1e9, '#7d2433']] : [[50, '#f3eef9'], [150, '#cdbbe4'], [300, '#9a7fc6'], [600, '#6649a0'], [1e9, '#2e1f5e']];
+  const lab = kind === 'bcr' ? ['10% 미만', '10–30%', '30–50%', '50–70%', '70% 이상'] : ['50% 미만', '50–150%', '150–300%', '300–600%', '600% 이상'];
+  const groups = cls.map(() => ''), cnt = cls.map(() => 0);
+  const gx0 = Math.floor((SITE.x - ext) / bs) * bs, gy0 = Math.floor((SITE.y - ext) / bs) * bs;
+  for (let by = gy0; by < SITE.y + ext; by += bs) for (let bx = gx0; bx < SITE.x + ext; bx += bs) {
+    if (!inSite(bx + bs / 2, by + bs / 2, M.R + bs * 0.3)) continue;
+    let tot = 0, cov = 0, fls = 0;
+    const i0 = Math.max(0, Math.floor((bx - SITE.x + ext) / Rb.cell)), i1 = Math.min(N - 1, Math.floor((bx + bs - SITE.x + ext) / Rb.cell)), j0 = Math.max(0, Math.floor((SITE.y + ext - by - bs) / Rb.cell)), j1 = Math.min(N - 1, Math.floor((SITE.y + ext - by) / Rb.cell));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = j * N + i; tot++; cov += Rb.cov[k]; fls += Rb.cov[k] * Rb.fl[k]; }
+    if (!tot) continue; const v = (kind === 'bcr' ? cov : fls) / tot * 100, c = cls.findIndex(q => v < q[0]); cnt[c]++;
+    groups[c] += `M${M.X(bx).toFixed(1)} ${M.Y(by).toFixed(1)}H${M.X(bx + bs).toFixed(1)}V${M.Y(by + bs).toFixed(1)}H${M.X(bx).toFixed(1)}Z`;
+  }
+  let body = ''; groups.forEach((d, c) => { if (d) body += `<path d="${d}" fill="${cls[c][1]}" stroke="#ffffff" stroke-width="1"/>`; });
+  body += bldSVG(M, DATA.buildings, () => 'none', '#2b2b2b', 0.5);
+  return { body, legend: cls.map((q, i) => [q[1], `${lab[i]} (${cnt[i]}칸)`]), head: `${kind === 'bcr' ? '건폐율' : '용적률'} 분포 · ${bs}m 격자 (${kind === 'bcr' ? '건축면적 ÷ 격자면적' : '바닥면적 × 층수 ÷ 격자면적'})` };
+}
+// 대지 경계 (도판에 함께 그림)
+function siteBoundSVG(M) {
+  let s = '';
+  if (SITE.bound.length > 2) s += `<path d="${M.ring(SITE.bound)}Z" fill="#e5383b" fill-opacity="0.1" stroke="#e5383b" stroke-width="3"/>`;
+  if (SITE.pick === 'site' && SITE.tmp.length) s += `<polyline points="${SITE.tmp.map(p => M.X(p[0]) + ',' + M.Y(p[1])).join(' ')}" fill="#e5383b22" stroke="#e5383b" stroke-width="2.5"/>` + SITE.tmp.map(p => `<circle cx="${M.X(p[0])}" cy="${M.Y(p[1])}" r="5" fill="#fff" stroke="#e5383b" stroke-width="2"/>`).join('');
+  return s;
+}
+
+// ---------- 반경 안 요약 ----------
+function siteStats() {
+  const el = $('#spStats'); if (!el || !DATA || SITE.x == null) return;
+  const B = bldInfo(SITE.r).filter(b => inSite(b.cx, b.cy)), area = SITE.shape === 'circle' ? Math.PI * SITE.r ** 2 : 4 * SITE.r ** 2;
+  let foot = 0, gfa = 0, fs = 0, fm = 0; const kinds = {};
+  for (const b of B) { foot += b.area; gfa += b.area * b.fl; fs += b.fl; fm = Math.max(fm, b.fl); kinds[b.kind] = (kinds[b.kind] || 0) + b.area; }
+  let zmin = Infinity, zmax = -Infinity, zs = 0, ss = 0, n = 0; const st = Math.max(4, SITE.r / 50), d = 6;
+  for (let y = SITE.y - SITE.r; y <= SITE.y + SITE.r; y += st) for (let x = SITE.x - SITE.r; x <= SITE.x + SITE.r; x += st) {
+    if (!inSite(x, y)) continue; const z = demAt(x, y); if (z == null) continue; zmin = Math.min(zmin, z); zmax = Math.max(zmax, z); zs += z; n++;
+    const a = demAt(x + d, y), b = demAt(x - d, y), c = demAt(x, y + d), e = demAt(x, y - d); if ([a, b, c, e].every(v => v != null)) ss += 100 * Math.hypot((a - b) / (2 * d), (c - e) / (2 * d)); }
+  const tot = Object.values(kinds).reduce((a, b) => a + b, 0) || 1;
+  const kb = Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="kb"><span><i style="background:${T.KIND_COLOR[k]}"></i>${T.KIND[k]}</span><b>${(v / tot * 100).toFixed(0)}%</b><em style="width:${(v / tot * 100).toFixed(1)}%;background:${T.KIND_COLOR[k]}"></em></div>`).join('');
+  const sa = SITE.bound.length > 2 ? Math.abs(U.area2(SITE.bound)) / 2 : 0;
+  el.innerHTML = `<div class="big"><div><b>${(foot / area * 100).toFixed(1)}<small>%</small></b><span>건폐율</span></div><div><b>${(gfa / area * 100).toFixed(0)}<small>%</small></b><span>용적률</span></div><div><b>${B.length}</b><span>건물 수</span></div></div>
+  <table><tr><td>분석 면적</td><td>${U.fmt(area / 10000, 2)} ha</td></tr>${sa ? `<tr><td>대지 경계</td><td>${U.fmt(sa, 0)}㎡ (${U.fmt(sa / 3.3058, 0)}평)</td></tr>` : ''}
+  <tr><td>평균 층수</td><td>${(B.length ? fs / B.length : 0).toFixed(1)}층 · 최고 ${fm}층</td></tr><tr><td>연면적</td><td>${U.fmt(gfa, 0)}㎡</td></tr>
+  <tr><td>표고</td><td>${n ? `${zmin.toFixed(1)}–${zmax.toFixed(1)}m (평균 ${(zs / n).toFixed(1)})` : '-'}</td></tr><tr><td>평균 경사</td><td>${n ? (ss / n).toFixed(1) : '-'}%</td></tr></table>${kb ? `<div class="kinds">${kb}</div>` : ''}<p class="note">건폐율·용적률은 분석 범위 전체(도로 포함) 기준이에요. 연면적 = 바닥면적 × 층수.</p>`;
+}
+
+// ---------- 쌓아 보기 (다이어그램을 눕혀 겹쳐 쌓기) ----------
+function stackSVG(ks) {
+  ks = ks.filter(k => !['parcel', 'zone'].includes(k) || (SITE.vw && !SITE.vw.loading && (SITE.vw.parcels.length || SITE.vw.zones.length))); // 브이월드 자료가 없으면 지적·용도지역은 빼고 쌓음
+  const th = THEME[SITE.theme], n = ks.length, W = 1400, gap = n > 8 ? 175 : 205, ph = 560, H = 160 + (n - 1) * gap + ph * 0.5 + 120, cx = 860;
+  let s = `<text x="40" y="60" font-size="30" font-weight="800" fill="${th.text}">${esc(SITE.sheetTitle || '대지분석 다이어그램')}</text><text x="40" y="88" font-size="14" fill="${th.sub}">${esc(siteSub())}</text>`;
+  // 아래 장부터 그려야 위 장이 덮음
+  for (let i = n - 1; i >= 0; i--) {
+    const k = ks[i], cy = 160 + i * gap + ph * 0.25, r = plateSVG(k, { x: 0, y: 0, w: 1000, h: 1000 }, { bare: true });
+    s += `<g transform="translate(${cx} ${cy}) scale(1 0.5) rotate(-45) scale(${ph / 1000 * 1.05}) translate(-500 -500)">${r.svg}</g>`;
+    const nm = (PLATES.find(p => p[0] === k) || [0, k])[1], lx = cx - ph * 0.74, ly = cy + 4;
+    s += `<line x1="${lx + 8}" y1="${ly}" x2="${cx - ph * 0.62}" y2="${ly}" stroke="${th.sub}" stroke-width="0.8"/><text x="${lx}" y="${ly + 5}" text-anchor="end" font-size="16" font-weight="700" fill="${th.text}">${esc(nm)}</text><text x="${lx}" y="${ly + 24}" text-anchor="end" font-size="11" fill="${th.sub}">${String(i + 1).padStart(2, '0')}</text>`;
+  }
+  return { svg: sheet(W, H, s, th), W, H, title: '쌓아 보기' };
+}
+// A3 가로 도판 (제목 + 고른 도판 격자)
+function a3SVG(ks) {
+  const th = THEME[SITE.theme], W = 4200, H = 2970, cols = ks.length <= 2 ? ks.length : ks.length <= 6 ? 3 : 4, rows = Math.ceil(ks.length / cols);
+  const top = 230, cw = (W - 120) / cols, ch = (H - top - 80) / rows, sz = Math.min(cw, ch) - 30;
+  let s = `<text x="60" y="130" font-size="96" font-weight="800" fill="${th.text}">${esc(SITE.sheetTitle || '대지분석')}</text><text x="${W - 60}" y="130" text-anchor="end" font-size="40" fill="${th.sub}">${esc(siteSub())}</text><line x1="60" y1="175" x2="${W - 60}" y2="175" stroke="${th.frame}" stroke-width="3"/>`;
+  ks.forEach((k, i) => { const x = 60 + (i % cols) * cw + (cw - sz) / 2, y = top + Math.floor(i / cols) * ch; const r = plateSVG(k, { x: 0, y: 0, w: 1000, h: 1000 }, { sub: ' ' }); s += `<g transform="translate(${x} ${y}) scale(${sz / 1000})">${r.svg}</g>`; });
+  return { svg: sheet(W, H, s, th), W, H, title: SITE.sheetTitle || '도판_A3' };
+}
+function comboRender() {
+  const th = THEME[SITE.theme], ks = PLATES.filter(p => SITE.combo[p[0]]).map(p => p[0]);
+  if (SITE.comboView === 'one') { const r = plateSVG(SITE.plate, { x: 0, y: 0, w: 1000, h: 1000 }); SITE._planM = r.M; return { svg: sheet(1000, 1000, r.svg, th), W: 1000, H: 1000, title: r.title }; }
+  if (!ks.length) ks.push('all');
+  if (SITE.comboView === 'stack') return stackSVG(ks.slice(0, 10));
+  if (SITE.comboView === 'a3') return a3SVG(ks);
+  return comboSVG();
+}
+// ---------- 전체 내려받기 ----------
+async function siteSaveAll() {
+  busy('모든 도판 만드는 중…'); await tick();
+  const files = [], th = THEME[SITE.theme], enc = (t) => new TextEncoder().encode(t), keep = { tab: SITE.tab, plate: SITE.plate, cv: SITE.comboView };
+  try {
+    for (const [k, l] of PLATES) { busy(`${l} 만드는 중…`); await tick(); const r = plateSVG(k, { x: 0, y: 0, w: 1000, h: 1000 }); files.push({ name: `대지분석_${l.replace(/[\\/:*?"<>|·()\s]+/g, '_')}.svg`, data: enc(sheet(1000, 1000, r.svg, th)) }); }
+    for (const [tab, fn] of [['sun', () => { const r = sunSVG({ x: 0, y: 0, w: 1000, h: 1000 }); return { svg: sheet(1000, 1000, r.svg, th), title: r.title }; }], ['sec', () => sectionSVG(1000)], ['near', () => nearSVG(1440)]]) { busy(`${tab} 만드는 중…`); await tick(); SITE.tab = tab; const o = fn(); files.push({ name: `대지분석_${o.title.replace(/[\\/:*?"<>|·()\s]+/g, '_')}.svg`, data: enc(o.svg) }); }
+    try { if (await wxLoad()) { files.push({ name: '대지분석_바람.svg', data: enc(windSVG().svg) }, { name: '대지분석_열쾌적.svg', data: enc(comfortSVG().svg) }); } } catch (e) { }
+    files.push({ name: '대지분석_쌓아보기.svg', data: enc(stackSVG(PLATES.filter(p => SITE.combo[p[0]]).map(p => p[0]).slice(0, 10)).svg) });
+    SITE.tab = keep.tab;
+    download(U.makeZip(files), '대지분석_전체.zip'); toast(`도판 ${files.length}장을 zip으로 저장했어요 (DXF는 'DXF' 버튼으로 따로)`);
+  } catch (e) { console.error(e); toast('오류: ' + e.message, 5000); }
+  SITE.tab = keep.tab; busy();
+}
+// ---------- 옵션 화면 ----------
+function comboOpts(el) {
+  const v = SITE.comboView, row = ([k, l]) => `<div class="prow${v === 'one' && SITE.plate === k ? ' on' : ''}"><button data-pv="${k}">${l}</button><input type="checkbox" title="결합·쌓기에 넣기" data-combo="${k}"${SITE.combo[k] ? ' checked' : ''}></div>`;
+  let h = `<div class="seg"><button data-cv="one" class="${v === 'one' ? 'on' : ''}">한 장씩</button><button data-cv="grid" class="${v === 'grid' ? 'on' : ''}">결합 보기</button><button data-cv="stack" class="${v === 'stack' ? 'on' : ''}">쌓아 보기</button><button data-cv="a3" class="${v === 'a3' ? 'on' : ''}">A3 도판</button></div>`;
+  h += `<p class="note">이름을 누르면 그 도판을 보고, 오른쪽 체크는 결합·쌓기·A3에 넣을 도판이에요.</p>`;
+  for (const [g, list] of PLATE_GROUPS) h += `<div class="pg">${g}</div>` + list.map(row).join('');
+  if (SITE.plate === 'view' || SITE.combo.view) h += `<label class="lb">조망 눈높이 (m)</label><input type="number" id="spEye" min="0" max="300" step="0.5" value="${SITE.eye}"><p class="note">고층에서 보는 조망은 층수 × 층고 (예: 10층 ≈ 33m)</p>`;
+  if (SITE.plate === 'walk' || SITE.combo.walk) h += `<label class="lb">걷는 속도 (m/분)</label><input type="number" id="spSpeed" min="30" max="150" step="5" value="${SITE.speed}">`;
+  h += `<label class="lb">도판 제목</label><input type="text" id="spTitle" value="${esc(SITE.sheetTitle)}" placeholder="대지분석"><button id="spAll" class="wide">전체 내려받기 (zip)</button>`;
+  el.innerHTML = h;
+  el.querySelectorAll('[data-cv]').forEach(b => b.onclick = () => { SITE.comboView = b.dataset.cv; comboOpts(el); siteRender(); });
+  el.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { SITE.plate = b.dataset.pv; SITE.comboView = 'one'; comboOpts(el); siteRender(); });
+  el.querySelectorAll('[data-combo]').forEach(c => c.onchange = () => { SITE.combo[c.dataset.combo] = c.checked; if (SITE.comboView !== 'one') siteRender(); });
+  const e1 = $('#spEye'); if (e1) e1.onchange = () => { SITE.eye = Math.max(0, +e1.value || 1.6); siteRender(); };
+  const e2 = $('#spSpeed'); if (e2) e2.onchange = () => { SITE.speed = Math.max(30, +e2.value || 80); siteRender(); };
+  $('#spTitle').oninput = (e) => { SITE.sheetTitle = e.target.value; clearTimeout(SITE._st); if (SITE.comboView !== 'one') SITE._st = setTimeout(siteRender, 400); };
+  $('#spAll').onclick = siteSaveAll;
+}
+// 여러 시각 그림자 (최대 4개)
+function multiShadow(M, th) {
+  const hs = String(SITE.hours).split(/[ ,]+/).map(Number).filter(h => h >= 5 && h <= 20).slice(0, 4), cols = ['#3a5a98', '#8a4fa8', '#c0504d', '#2f8f83'], near = bldNear(SITE.r * 1.6);
+  let s = ''; const lg = [];
+  hs.forEach((h, t) => { const sun = sunAt(h); lg.push([cols[t], `${fmtT(h)} · 고도 ${Math.max(0, sun.alt).toFixed(0)}° 방위 ${sun.az.toFixed(0)}°`]); if (sun.alt <= 0) return; let d = ''; for (const f of near) { const v = shadowVec(sun, bH(f)); for (const r of shadowPolys(f, v)) d += M.ring(r) + 'Z'; } s += `<path d="${d}" fill="${cols[t]}" fill-opacity="0.35"/>`; });
+  return { s, lg };
+}
+// 경계 그리기 클릭
+function siteBoundClick(w, dbl) {
+  if (dbl) { const b = $('#spBound'); if (b) { b.textContent = '경계 그리기'; b.classList.remove('on'); } if (SITE.tmp.length > 2) SITE.bound = SITE.tmp.slice(); SITE.pick = null; SITE.tmp = []; siteRender(); siteStats(); return; }
+  SITE.tmp.push(w); siteRender();
+}
+// 탭 다시 그리기 (순서: 도판 결합이 1번)
+$('#spTabs').innerHTML = SITE_TABS.map(([k, n, l]) => `<button data-tab="${k}"><span>${n}</span>${l}</button>`).join('');
+document.querySelectorAll('#spTabs button').forEach(b => b.onclick = () => siteSetTab(b.dataset.tab));
+Object.assign(window.ContaLab.site, { stack: stackSVG, a3: a3SVG, stats: siteStats, saveAll: siteSaveAll });
 
 // ===================== 온라인: 지번만으로 시작 · 브이월드 자동 조회 =====================
 // 1) 연속수치지도 폴더는 한 번만 연결(브라우저가 폴더 위치를 기억) → 지번을 넣으면 그 주변만 골라 읽음
