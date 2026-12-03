@@ -187,6 +187,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 .eum-mine{border-left:4px solid #1f4e8c;background:#eef3fb;padding:9px 12px;margin:10px 0;font-size:13px}.eum-mine b:first-child{color:#1f4e8c;margin-right:6px}
 .eum-lawt{margin-top:12px;text-align:left}.eum-mini2{border-collapse:collapse;width:100%;font-size:12.5px}.eum-mini2 th,.eum-mini2 td{border:1px solid #ccc;padding:6px;text-align:center}.eum-mini2 th{background:#f1f4f9}
 @media(max-width:900px){.eum-row2{grid-template-columns:1fr}}
+.qwarn{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.55;margin-top:6px}.qbtns{display:flex;gap:6px;margin-top:6px}.qbtns button{flex:1}
 @media print{body.eum-printing>*:not(#eumPanel){display:none!important}body.eum-printing #eumPanel{position:static;display:block;background:#fff}body.eum-printing .eum-side{display:none}body.eum-printing #eumDoc{overflow:visible;padding:0}}
 #modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,30,25,.3);z-index:30}
 #modal .card{position:relative;width:340px;padding:16px}
@@ -5074,9 +5075,10 @@ async function dirReady(ask) {
   if (!VW.dir) VW.dir = await kvGet('demDir');
   if (!VW.dir) return false;
   let p = await VW.dir.queryPermission({ mode: 'read' });
-  if (p !== 'granted' && ask) p = await VW.dir.requestPermission({ mode: 'read' });
-  if (p !== 'granted') return false;
-  if (!VW.src) {
+  if (p !== 'granted' && ask) { try { p = await VW.dir.requestPermission({ mode: 'read' }); } catch (e) { VW.needPerm = true; return false; } }
+  if (p !== 'granted') { VW.needPerm = true; return false; }
+  VW.needPerm = false;
+  if (!VW.src) try {
     busy('연결한 수치지도 폴더 살펴보는 중…'); await tick();
     VW.files = await scanDir(VW.dir);
     const zips = VW.files.filter(f => /\.zip$/i.test(f.name)).length;
@@ -5085,7 +5087,8 @@ async function dirReady(ask) {
     if (prjL) { const st = Object.values(prjL.sets).find(s => s.prj); VW.prj = await SHP.Source.readText(st.prj); }
     VW.P = U.parsePrj(VW.prj); busy();
     dirStat(`연결됨: ${VW.dir.name} · 레이어 ${VW.src.list().length}개` + (zips ? ` · zip ${zips}개 (압축을 풀어 두면 훨씬 빨라요)` : ''));
-  }
+    if (!VW.src.list().length) { dirStat(`⚠ ${VW.dir.name} 폴더에서 수치지도(SHP) 레이어를 찾지 못했어요. 시·도 연속수치지도를 압축 푼 폴더를 연결해 주세요`); VW.src = null; return false; }
+  } catch (e) { busy(); VW.src = null; dirStat('⚠ 폴더를 읽지 못했어요: ' + e.message + ' — 폴더를 다시 연결해 주세요'); return false; }
   return true;
 }
 function dirStat(t) { const el = $('#dirStat'); if (el) el.textContent = t; }
@@ -5204,8 +5207,9 @@ async function openAt(it) {
     }
   }
   if (!(await dirReady(true))) {
-    toast('먼저 "수치지도 폴더 연결"로 시·도 연속수치지도 폴더를 한 번 연결해 주세요', 6000);
-    dirStat('⚠ 수치지도 폴더가 연결되지 않았어요 (한 번만 연결하면 돼요)'); return;
+    dirStat('⚠ 수치지도 폴더가 연결되지 않았어요 (한 번만 연결하면 돼요)');
+    const qr = $('#qRes'); if (qr) { qr.innerHTML = `<div class="qwarn"><b>✅ ${U.esc(it.label)}</b> 찾았어요.<br>${VW.needPerm ? '브라우저를 다시 열면 보안 때문에 <b>폴더 사용을 한 번 더 허용</b>해야 해요. 아래 버튼을 누르고 "허용"을 눌러 주세요.' : '토지이음(법규)은 바로 볼 수 있지만, <b>3D 지형·대지분석</b>은 내 컴퓨터의 연속수치지도 폴더가 있어야 만들 수 있어요. 아래 "수치지도 폴더 연결"을 한 번만 해 주세요 (이 브라우저에 기억돼요).'}</div><div class="qbtns"><button id="qGoLink" class="pri">${VW.needPerm ? '폴더 사용 허용' : '수치지도 폴더 연결'}</button><button id="qGoEum">토지이음 열기</button></div>`; $('#qGoLink').onclick = async () => { if (!(VW.dir && await dirReady(true))) await linkDir(); if (await dirReady(false)) openAt(it); }; $('#qGoEum').onclick = () => { $('#eumPanel').hidden = false; }; }
+    return;
   }
   const P = VW.prj ? VW.P : defaultP(), [x, y] = llToTM(P, it.lat, it.lon), m = size / 2 + 250;
   const bbox = [x - m, y - m, x + m, y + m];
