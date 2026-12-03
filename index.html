@@ -171,6 +171,15 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 .eum-mini td{border:0;padding:2px 10px 2px 0;font-size:12px}.eum-map{background:#fff;border:1px solid #cfd6dd;margin-bottom:14px}.eum-mh{display:flex;background:#eef3f8;border-bottom:1px solid #cfd6dd}.eum-mh b,.eum-mh span{padding:8px 10px;font-weight:600;color:#1f3550}.eum-mh b{flex:1}.eum-mh span{width:200px;border-left:1px solid #cfd6dd}
 .eum-mb{display:flex}.eum-svg{flex:1;padding:8px}.eum-lg{width:200px;border-left:1px solid #cfd6dd;margin:0;padding:10px;list-style:none;font-size:12px}.eum-lg li{display:flex;align-items:center;gap:6px;margin:4px 0}.eum-lg i{display:inline-block;width:16px;height:12px;flex:none}
 .eum-s{font-size:15px;color:#1f3550;margin:18px auto 6px}.eum-n{color:#555;font-size:12.5px;line-height:1.6}.eum-note{background:#fff8e6;border:1px solid #f0dfb0;padding:10px 14px;font-size:12px;line-height:1.6;margin-top:16px}.eum-note ol{margin:6px 0 0;padding-left:18px}.eum-err pre{font-size:11px;white-space:pre-wrap}.warn{color:#c0392b}
+.eum-nav .nh{display:block;margin:10px 0 2px;font-size:11.5px;color:#1f4e8c}.eum-nav{display:flex;flex-direction:column;align-items:stretch}.eum-nav button.on{background:#eef3fb!important;color:#1f4e8c!important;font-weight:700}.eum-ord summary{text-align:left}
+.eum-red{color:#d22;font-size:12.5px;margin:6px 0 10px;padding-left:18px;line-height:1.6}
+.eum-calc{border:1px solid #d9d9d9;border-radius:8px;padding:12px 14px;margin:10px 0;background:#fcfcfb}.eum-ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.eum-ch span{font-size:12px;color:#666}
+.eum-cb{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.eum-fl{text-align:center}.eum-fl .big{font-size:26px;font-weight:800;color:#222}.eum-fl small{display:block;color:#888;margin:2px 0 8px}
+.eum-fl button,.eum-ord button{font:inherit;font-size:12px;padding:5px 10px;border-radius:6px;border:1px solid #ccc;cursor:pointer}.eum-ord button.red{background:#d33;color:#fff;border-color:#d33}
+.eum-toon{border-top:1px dashed #ccc;margin-top:10px;padding-top:10px}.eum-tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.eum-tg p{font-size:12px;line-height:1.55;margin:4px 0}
+.eum-h4{margin:16px 0 6px;font-size:14px;color:#1f4e8c}.eum-reg td small{display:block;color:#777;font-size:11px;margin-top:2px}.eum-reg tr.stl td{font-size:11.5px;background:#fafafa;padding-top:3px;padding-bottom:3px}
+.eum-ord{margin:10px 0}.eum-ord summary{cursor:pointer;color:#1f4e8c;font-size:12.5px}.muted{color:#888}
+.sp-q{display:flex;gap:4px;margin:6px 0}.sp-q input{flex:1;min-width:0;padding:6px 8px;border:1px solid #ccc;border-radius:7px}.sp-qres{display:flex;flex-direction:column;gap:3px}.sp-qres button{text-align:left;font-size:12px}
 @media print{body.eum-printing>*:not(#eumPanel){display:none!important}body.eum-printing #eumPanel{position:static;display:block;background:#fff}body.eum-printing .eum-side{display:none}body.eum-printing #eumDoc{overflow:visible;padding:0}}
 #modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(20,30,25,.3);z-index:30}
 #modal .card{position:relative;width:340px;padding:16px}
@@ -344,7 +353,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 <aside class="eum-side"><div class="sp-head"><b>토지이음 · 토지이용계획</b><button id="eumClose" aria-label="닫기">✕</button></div>
 <label class="lb">주소 · 지번</label><div class="eum-q"><input id="eumQ" type="search" placeholder="예: 해운대구 우동 49-3" autocomplete="off"><button id="eumGo" class="pri">열람</button></div>
 <div id="eumRes"></div>
-<div class="eum-nav"><button data-go="eumSec1">지정 현황</button><button data-go="law">행위제한내용</button><button data-go="exp">행위제한내용설명</button></div>
+<div class="eum-nav"><b class="nh">토지이용계획</b><button data-go="eumSec1">지정 현황 · 확인도면</button><button data-go="law">행위제한내용</button><button data-go="exp">행위제한내용설명 (행위가능·건폐율·높이…)</button><b class="nh">관련정보</b><button data-go="pg:info">공시지가 · 토지특성 · 건축물</button><b class="nh">도시계획</b><button data-go="pg:city">도시계획 열람</button><b class="nh">안내</b><button data-go="pg:links">바로가기 · 안 되는 기능</button></div>
 <label class="lb">최근 열람</label><div id="eumHist"></div>
 <div class="eum-btns"><button id="eumPrint">인쇄 · PDF</button><button id="eumSvg">확인도면 SVG</button><button id="eumSite">이 필지로 대지분석</button></div>
 <p class="note">브이월드 공개 자료(연속지적도·용도지역·국가중점 토지이용계획)로 만든 참고용 화면이에요. 법적 효력이 없어요.</p>
@@ -355,6 +364,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:18px}
 <aside class="sp-side">
 <div class="sp-head"><b>대지분석</b><button id="spClose" aria-label="닫기">✕</button></div>
 <section><label class="lb">대지</label><div id="spSiteInfo" class="sp-info"></div>
+<div class="eum-q sp-q"><input id="spQ" type="search" placeholder="지번 · 예: 우동 934-2" autocomplete="off"><button id="spQGo" class="pri">찾기</button></div><div id="spQRes" class="sp-qres"></div>
 <div class="row2"><button id="spPick">지도에서 지정</button><button id="spJibun">지번 위치로</button><button id="spArea">영역 가운데</button></div>
 <label class="lb">분석 범위 <b id="spRV">500m</b></label><input type="range" id="spR" min="200" max="1500" step="50" value="500">
 <div class="seg"><button data-shape="circle" class="on">원형</button><button data-shape="square">정사각형</button></div>
@@ -3695,7 +3705,7 @@ async function jibunSearch() {
     const size = +$('#sArea').value || 1000; S.area = { cx: h.x, cy: h.y, size: Math.min(size, Math.max(DATA.ext[2] - DATA.ext[0], DATA.ext[3] - DATA.ext[1])) };
     el.textContent = `${h.dn ? h.dn + ' ' : ''}${parseInt(h.bon, 10)}${+h.bu ? '-' + parseInt(h.bu, 10) : ''} 기준 ${S.area.size >= 1000 ? (S.area.size / 1000).toFixed(1) + 'km' : S.area.size + 'm'} 영역` + (h.name ? ` · ${h.name}` : '') + (how ? ` (${how})` : '');
     if (typeof SITE !== 'undefined') { SITE.x = h.x; SITE.y = h.y; SITE.sec = null; }
-    areaUI(); rebuild('all').then(() => { fitView('iso'); sel = new Set(); });
+    areaUI(); rebuild('all').then(() => { fitView('iso'); sel = new Set(); linkFromLocal(h.x, h.y, `${h.dn ? h.dn + ' ' : ''}${parseInt(h.bon, 10)}${+h.bu ? '-' + parseInt(h.bu, 10) : ''}`); });
   };
   const pick = (list, head, how) => {
     if (list.length === 1 && !how) { go(list[0]); return; }
@@ -3721,7 +3731,7 @@ async function jibunSearch() {
   const AN = DATA.adminNames || {}, sido = AN[bj.slice(0, 2)] || '', sgg = AN[bj.slice(0, 5)] || '';
   const addr = [J.pre.length ? J.pre.join(' ') : [sido, sgg].filter(Boolean).join(' '), dong || (dEnt && dEnt.name) || '', (J.san ? '산 ' : '') + bon + (bu !== undefined ? '-' + bu : '')].filter(Boolean).join(' ');
   el.textContent = `'${addr}' 주소 검색 중…`;
-  try { const l = await vwSearch(addr); if (l.length) { el.textContent = `${l[0].label} (브이월드 지번 검색)`; await openAt(l[0]); return; } } catch (e) { }
+  try { const l = await vwSearch(addr); if (l.length) { el.textContent = `${l[0].label} (브이월드 지번 검색)`; await linkJibun(l[0], 'main'); return; } } catch (e) { }
   const G = await geocodeJibun(addr);
   if (G.length) { const g = G[0]; go({ x: g.x, y: g.y, dn: dong || (dEnt && dEnt.name) || '', bon, bu: bu || '0', name: '' }, `${g.src} 주소 검색`); return; }
   // 3) 인터넷이 안 되면: 같은 동에서 번호가 가장 가까운 지번 (근처일 가능성이 높음)
@@ -4282,6 +4292,7 @@ function siteInfo() {
   if (SITE.x == null) { el.textContent = '대지가 정해지지 않았어요'; return; }
   const [la, lo] = siteLL(SITE.x, SITE.y), e = DATA.ext, inside = SITE.x - SITE.r >= e[0] && SITE.x + SITE.r <= e[2] && SITE.y - SITE.r >= e[1] && SITE.y + SITE.r <= e[3];
   const pc = typeof siteParcel === 'function' ? siteParcel() : null, V = SITE.vw;
+  if (pc && typeof EUM !== 'undefined' && EUM.cur && EUM.cur.site && EUM.cur.chr && +EUM.cur.chr.lndpclAr && EUM.cur.site.props.pnu === pc.f.props.pnu) pc.area = +EUM.cur.chr.lndpclAr;
   const extra = pc ? `<br><b>${esc(pc.jibun)}</b><br><small>면적 약 ${Math.round(pc.area).toLocaleString()}㎡ · ${esc(pc.zones.join(', ') || '용도지역 정보 없음')}${pc.jiga ? ` · 공시지가 ${pc.jiga.toLocaleString()}원/㎡` : ''}</small>` : V && V.loading ? '<br><small>브이월드에서 필지·용도지역 받는 중…</small>' : V && V.err.length ? '<br><small class="warn">브이월드 자료를 받지 못했어요 (⚙ 연결 점검)</small>' : '';
   const jb = $('#jibun').value.trim(), head = pc && pc.jibun ? '' : esc(jb || '지정한 점');
   el.innerHTML = `${head}${pc ? extra.replace(/^<br>/, '') : extra}<br><small>${la.toFixed(5)}, ${lo.toFixed(5)} · TM ${(SITE.x + DATA.ox).toFixed(0)}, ${(SITE.y + DATA.oy).toFixed(0)}</small>` + (inside ? '' : '<br><small class="warn">분석 범위 일부가 불러온 수치지도 밖이에요</small>');
@@ -5172,7 +5183,7 @@ async function quickJibun(qIn) {
   try { busy('지번 찾는 중…'); list = await vwSearch(q); } catch (e) { busy(); el.insertAdjacentHTML('beforeend', `<small>지번 검색 실패: ${U.esc(e.message)} · ⚙ 브이월드 키와 등록 주소를 확인하거나 '연결 점검'을 눌러 보세요</small>`); return; }
   busy();
   if (!list.length) { el.insertAdjacentHTML('beforeend', '<small>찾지 못했어요. 시·군·구를 앞에 붙여 보세요 (예: 해운대구 우동 934-2)</small>'); return; }
-  const go = async (it) => { el.innerHTML = `<small>${U.esc(it.label)}</small>`; $('#jibun').value = it.label; await openAt(it); };
+  const go = async (it) => { el.innerHTML = `<small>${U.esc(it.label)}</small>`; await linkJibun(it, 'main'); };
   if (list.length === 1) { go(list[0]); return; }
   for (const it of list.slice(0, 10)) { const b = document.createElement('button'); b.textContent = it.label; b.onclick = () => go(it); el.appendChild(b); }
 }
@@ -5388,7 +5399,7 @@ function eumMap(E, W = 760, H = 560, big) {
   const sl = labelAt(s) || [X(cx), Y(cy)]; svg += `<circle cx="${sl[0]}" cy="${sl[1]}" r="${16 * fz}" fill="none" stroke="#e00000" stroke-width="1.2"/>`;
   const placed = []; for (const [l, n, c, fs] of labs) { if (placed.some(p => Math.abs(p[0] - l[0]) < 90 && Math.abs(p[1] - l[1]) < 16)) continue; placed.push(l); svg += `<text x="${l[0]}" y="${l[1] - 6}" text-anchor="middle" font-size="${fs * fz}" fill="${c}" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(n)}</text>`; }
   const bar = Math.round(E.scale / 60 / 5) * 5 || 10, bw = bar * k;
-  svg += `<g font-size="${11 * fz}" fill="#222"><rect x="${W - 24 - bw}" y="${H - 22}" width="${bw}" height="5" fill="#222"/><text x="${W - 24 - bw}" y="${H - 28}">${bar}m · 축척 1/${E.scale.toLocaleString()}</text></g><g transform="translate(${W - 30} 34)"><path d="M0 -18 L7 6 L0 1 L-7 6Z" fill="#222"/><text y="-22" text-anchor="middle" font-size="12" font-weight="700">N</text></g>`;
+  svg += `<g font-size="${11 * fz}" fill="#222"><rect x="${W - 24 - bw}" y="${H - 22}" width="${bw}" height="5" fill="#222"/><text x="${W - 24}" y="${H - 28}" text-anchor="end">${bar}m · 축척 1/${E.scale.toLocaleString()}</text></g><g transform="translate(${W - 30} 34)"><path d="M0 -18 L7 6 L0 1 L-7 6Z" fill="#222"/><text y="-22" text-anchor="middle" font-size="12" font-weight="700">N</text></g>`;
   E._legend = [...used];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" font-family="'Pretendard','Malgun Gothic',sans-serif">${svg}</svg>`;
 }
@@ -5422,11 +5433,6 @@ function eumUseTab(zks) {
   h += `</tbody></table><div class="eum-sym">${['o', 'c', 'x'].map(k => `<span style="color:${SYM[k][1]}">${SYM[k][0]}</span> ${SYM[k][2]}`).join(' &nbsp; ')}</div>
   <p class="eum-n">국토계획법 시행령 별표 2~22를 건축법 별표1 대분류로 요약한 표예요. 바닥면적·층수 제한, 세부 시설 예외, 지구단위계획·다른 법령(교육환경보호구역 등) 제한은 따로 확인해야 해요.</p>`;
   return h;
-}
-function eumFarTab(E, zones, A, addr) {
-  if (!zones.length) return '<p class="eum-n">용도지역을 확인하지 못했어요.</p>';
-  return `<table class="eum-t"><tr><th>용도지역</th><th>건폐율 상한</th><th>용적률 범위</th><th>대지 기준 (최대)</th></tr>${zones.map(z => { const fmax = parseInt(z[2].split('~')[1].replace(/,/g, ''), 10); return `<tr><td>${z[0]}지역</td><td>${z[1]}% 이하</td><td>${z[2]}%</td><td>${A ? `건축면적 ${U.fmt(A * z[1] / 100, 0)}㎡ · 연면적 ${U.fmt(A * fmax / 100, 0)}㎡` : '-'}</td></tr>`; }).join('')}</table>
-  <p class="eum-n">근거: 국토계획법 제77조·제78조, 시행령 제84조·제85조. 실제 한도는 ${esc(addr.split(' ')[0] || '해당 시·군')} 도시계획 조례로 이보다 낮게 정해져 있을 수 있고, 지구단위계획구역이면 그 계획이 우선해요.</p>`;
 }
 function eumHeightTab(zks, names) {
   const res = zks.filter(z => /주거/.test(z)).length > 0, rows = [];
@@ -5467,8 +5473,9 @@ function eumRender() {
   const zones = lawA.map(n => zlimOf(n)).filter(Boolean), A = ar || area;
   const hist = (E.prices || []).filter(p => p.pblntfPclnd || p.pblntfPc).map(p => [p.stdrYear || '', +(p.pblntfPclnd || p.pblntfPc)]).sort((a, b) => String(b[0]).localeCompare(String(a[0]))).slice(0, 10);
   const eumLink = pr.pnu ? `https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?pnu=${pr.pnu}&mode=search&isNoScr=script&selGbn=umd` : 'https://www.eum.go.kr/web/am/amMain.jsp';
+  if (eumPageHook(E, el)) { eumNav(); return; }
   const map = eumMap(E), subs = [['use', '행위가능여부'], ['far', '건폐율·용적률'], ['hgt', '층수·높이제한'], ['line', '건축선'], ['road', '도로조건']];
-  const sub = EUM.sub === 'use' ? eumUseTab(zks) : EUM.sub === 'far' ? eumFarTab(E, zones, A, addr) : EUM.sub === 'hgt' ? eumHeightTab(zks, allNames) : EUM.sub === 'line' ? eumLineTab() : eumRoadTab(ch);
+  const sub = EUM.sub === 'use' ? eumUseTab(zks) : EUM.sub === 'far' ? eumFarTab(E, lawA, A, addr, region) : EUM.sub === 'hgt' ? eumHeightTab(zks, allNames) : EUM.sub === 'line' ? eumLineTab() : eumRoadTab(ch);
   el.innerHTML = `
   <div class="eum-h" id="eumSec1"><h2>토지이용계획</h2><span>${esc(new Date().toLocaleDateString('ko-KR'))} 열람 · 참고용</span></div>
   <table class="eum-t">
@@ -5490,6 +5497,7 @@ function eumRender() {
   el.querySelectorAll('[data-et]').forEach(b => b.onclick = () => { EUM.tab = b.dataset.et; eumRender(); $('#eumSec2').scrollIntoView(); });
   el.querySelectorAll('[data-es]').forEach(b => b.onclick = () => { EUM.sub = b.dataset.es; eumRender(); $('#eumSec2').scrollIntoView(); });
   el.querySelectorAll('[data-fd]').forEach(b => b.onclick = () => { const r = $('#' + b.dataset.fd); r.hidden = !r.hidden; });
+  eumFarBind(); eumNav();
   const fq = $('#eumFq'); if (fq) { const go = () => { EUM.q = fq.value; eumRender(); $('#eumSec2').scrollIntoView(); }; $('#eumFgo').onclick = go; fq.onkeydown = e => { if (e.key === 'Enter') go(); }; $('#eumFx').onclick = () => { EUM.q = ''; eumRender(); $('#eumSec2').scrollIntoView(); }; $('#eumFfav').onclick = () => { EUM.fav = !EUM.fav; $('#eumFav').hidden = !EUM.fav; }; el.querySelectorAll('[data-fq]').forEach(b => b.onclick = () => { EUM.q = b.dataset.fq; eumRender(); $('#eumSec2').scrollIntoView(); }); }
   $('#eumBigT').onchange = (e) => { EUM.bigText = e.target.checked; eumRender(); };
   $('#eumScGo').onclick = () => { const sc = +$('#eumSc').value; const need = Math.hypot(760, 560) * mPerPx * sc / 2; const have = Math.hypot(760, 560) * mPerPx * E.scale / 2; if (sc <= E.scale || need <= have) { E.scale = sc; eumRender(); } else eumLookup(E.it, sc); };
@@ -5516,11 +5524,227 @@ function eumInit() {
   $('#eumPrint').onclick = () => { document.body.classList.add('eum-printing'); window.print(); setTimeout(() => document.body.classList.remove('eum-printing'), 500); };
   $('#eumSvg').onclick = () => { const sv = $('#eumDoc .eum-svg svg'); if (sv) download(new Blob([sv.outerHTML], { type: 'image/svg+xml' }), '토지이용계획_확인도면.svg'); };
   $('#eumSite').onclick = () => { const E = EUM.cur; if (!E || !DATA) { toast('수치지도를 불러온 뒤 쓸 수 있어요'); return; } const t = llToTM(DATA.P, E.it.lat, E.it.lon); SITE.x = t[0] - DATA.ox; SITE.y = t[1] - DATA.oy; SITE.vw = null; SITE.bound = E.site ? E.site.parts[0].map(p => llToTM(DATA.P, ...U.tmInverse(E.P, p[0] + E.o[0], p[1] + E.o[1])).map((v, i) => v - (i ? DATA.oy : DATA.ox))) : []; $('#eumPanel').hidden = true; openSite(); };
-  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { if (!EUM.cur) return; const g = b.dataset.go; if (g === 'eumSec1') { $('#eumSec1').scrollIntoView({ behavior: 'smooth' }); return; } EUM.tab = g; eumRender(); $('#eumSec2').scrollIntoView({ behavior: 'smooth' }); });
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { const g = b.dataset.go; if (/^pg:/.test(g)) { EUM.page = g.slice(3); if (EUM.cur) eumRender(); else if (EUM.page === 'links') $('#eumDoc').innerHTML = eumLinksPage(null); eumNav(); $('#eumDoc').scrollTop = 0; return; } if (!EUM.cur) return; EUM.page = 'plan'; if (g === 'eumSec1') { eumRender(); $('#eumSec1').scrollIntoView({ behavior: 'smooth' }); return; } EUM.tab = g; eumRender(); $('#eumSec2').scrollIntoView({ behavior: 'smooth' }); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#eumPanel').hidden) $('#eumPanel').hidden = true; });
 }
 eumInit();
 Object.assign(window.ContaLab, { eum: { EUM, lookup: eumLookup, search: eumSearch } });
+
+// ===================== 토지이음 2 : 건폐율·용적률(조례), 관련정보, 도시계획, 바로가기 =====================
+// 시·도(시·군) 도시계획 조례 값. ok: 'ok' = 공식 자료로 확인, 'part' = 일부만 확인, 사용자가 고친 값은 localStorage에 저장
+const ORD = {
+  '부산광역시': {
+    law: '부산광역시 도시계획 조례', bArt: '건폐율 조항', fArt: '제50조', ok: 'ok', date: '2026.04.08',
+    srcNote: '부산광역시 누리집 용도지역 현황표 · 토지이음 화면(제2종일반주거 60/220)으로 확인',
+    v: { 제1종전용주거: [50, 100], 제2종전용주거: [40, 120], 제1종일반주거: [60, 180], 제2종일반주거: [60, 220], 제3종일반주거: [50, 300], 준주거: [60, 400], 중심상업: [80, 1300], 일반상업: [60, 1000], 근린상업: [60, 700], 유통상업: [60, 800], 전용공업: [70, 300], 일반공업: [70, 350], 준공업: [70, 400], 보전녹지: [20, 60], 생산녹지: [20, 80], 자연녹지: [20, 80], 자연환경보전: [20, 60] }
+  },
+  '서울특별시': {
+    law: '서울특별시 도시계획 조례', bArt: '제54조', fArt: '제55조', ok: 'part', date: '',
+    srcNote: '제2종일반 60/200, 제3종일반 250, 준주거 400, 일반상업 800은 서울시 자료로 확인 · 나머지는 확인 필요',
+    sure: ['제2종일반주거', '제3종일반주거', '준주거', '일반상업'],
+    v: { 제1종전용주거: [50, 100], 제2종전용주거: [40, 120], 제1종일반주거: [60, 150], 제2종일반주거: [60, 200], 제3종일반주거: [50, 250], 준주거: [60, 400], 중심상업: [60, 1000], 일반상업: [60, 800], 근린상업: [60, 600], 유통상업: [60, 600], 전용공업: [60, 200], 일반공업: [60, 200], 준공업: [60, 400], 보전녹지: [20, 50], 생산녹지: [20, 50], 자연녹지: [20, 50] }
+  }
+};
+const ordKey = (region) => /특별시|광역시|특별자치시/.test(region.sido) || !region.sgg ? region.sido : region.sido + ' ' + region.sgg;
+const ordUser = () => { try { return JSON.parse(localStorage.getItem('contalab.ord') || '{}'); } catch (e) { return {}; } };
+function ordOf(region, zk) {
+  const key = ordKey(region), u = (ordUser()[key] || {})[zk], O = ORD[key] || ORD[region.sido], zl = ZLIM.find(z => z[0] === zk);
+  const lawMax = zl ? [zl[1], parseInt(zl[2].split('~')[1].replace(/,/g, ''), 10)] : null;
+  if (u) return { b: u[0], f: u[1], st: 'user', law: (O && O.law) || key + ' 도시·군계획 조례', bArt: O ? O.bArt : '', fArt: O ? O.fArt : '', lawMax };
+  if (O && O.v[zk]) return { b: O.v[zk][0], f: O.v[zk][1], st: O.ok === 'ok' || (O.sure || []).includes(zk) ? 'ok' : 'unsure', law: O.law, bArt: O.bArt, fArt: O.fArt, date: O.date, note: O.srcNote, lawMax };
+  return lawMax ? { b: lawMax[0], f: lawMax[1], st: 'law', law: key + ' 도시·군계획 조례 (값 미입력)', lawMax } : null;
+}
+const ST_TXT = { ok: ['확인됨', '#1a7a3a'], unsure: ['확인 필요', '#c77700'], user: ['직접 입력', '#1f4e8c'], law: ['조례값 없음 → 법정 상한', '#c22'] };
+// 대지 안 용도지역별 면적 (격자 표본으로 겹친 면적 추정)
+function eumZoneAreas(E, A) {
+  const s = E.site; if (!s) return [];
+  const Z = E.zones.filter(z => z.props._kind === 'zone' && !(z.bbox[2] < s.bbox[0] || z.bbox[0] > s.bbox[2] || z.bbox[3] < s.bbox[1] || z.bbox[1] > s.bbox[3]));
+  const N = 90, b = s.bbox, cnt = new Map(); let tot = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = b[0] + (b[2] - b[0]) * (i + 0.5) / N, y = b[1] + (b[3] - b[1]) * (j + 0.5) / N; if (!inRings(s, x, y)) continue; tot++;
+    for (const z of Z) { const n = featName(z.props); if (!n || /^(도시|관리)지역$/.test(n) || !inRings(z, x, y)) continue; cnt.set(n, (cnt.get(n) || 0) + 1); }
+  }
+  return [...cnt].map(([n, c]) => [n, A * c / tot]).sort((a, b2) => b2[1] - a[1]);
+}
+function eumBldSVG(bcr, far, fl) {
+  const W = 300, H = 210, g = 180, n = Math.max(1, Math.min(fl, 12)), fh = Math.min(26, 130 / n), bw = 220 * bcr / 100, x0 = 40 + (220 - bw) / 2;
+  let s = `<rect x="30" y="${g}" width="240" height="8" fill="#c9b98f"/><text x="150" y="${g + 22}" text-anchor="middle" font-size="11" fill="#666">대지</text>`;
+  for (let i = 0; i < n; i++) { const y = g - (i + 1) * fh; s += `<rect x="${x0}" y="${y}" width="${bw}" height="${fh - 1.5}" fill="${i % 2 ? '#8fb6e0' : '#a9c8ea'}" stroke="#4d7fb5"/>`; for (let w = 0; w < Math.floor(bw / 22); w++) s += `<rect x="${x0 + 8 + w * 22}" y="${y + fh * 0.3}" width="10" height="${fh * 0.35}" fill="#fff" opacity=".85"/>`; s += `<text x="${x0 - 6}" y="${y + fh / 2 + 4}" text-anchor="end" font-size="10" fill="#555">${i + 1}F</text>`; }
+  s += `<path d="M${x0} ${g + 12}h${bw}" stroke="#e05a00" stroke-width="2"/><text x="${x0 + bw / 2}" y="${g - n * fh - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#333">약 ${fl}층</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="300" height="210" font-family="inherit">${s}</svg>`;
+}
+const eumRing = (v, col, lab, mx = 100) => `<div class="eum-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" fill="none" stroke="#eee" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${Math.min(1, v / mx) * 314.16} 400" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="58" text-anchor="middle" font-size="13" fill="#666">${lab}</text><text x="60" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="${col}">${v}%</text></svg></div>`;
+function eumFarTab(E, lawA, A, addr, region) {
+  const zks = [...new Set(lawA.map(zKey).filter(Boolean))];
+  if (!zks.length) return '<p class="eum-n">용도지역을 확인하지 못해 건폐율·용적률을 계산할 수 없어요.</p>';
+  const areas = eumZoneAreas(E, A), rows = zks.map(zk => ({ zk, o: ordOf(region, zk), a: (areas.find(q => zKey(q[0]) === zk) || [])[1] || (zks.length === 1 ? A : 0) }));
+  const main = rows.slice().sort((a, b) => b.a - a.a)[0], o = main.o || { b: 0, f: 0 }, fl = o.b ? Math.floor(o.f / o.b) : 0, key = ordKey(region), O = ORD[key] || ORD[region.sido];
+  const today = new Date().toLocaleDateString('ko-KR').replace(/\s/g, '').replace(/\.$/, '');
+  let h = `<ul class="eum-red"><li>건폐율·용적률은 단순 계산값이며 실제 건축 계획(건축선, 일조, 주차, 지구단위계획 등)에 따라 달라질 수 있어요.</li><li>용도지역별 면적은 도면 겹침으로 추정한 값이라 합계가 전체면적과 다를 수 있어요.</li><li>법적 효력이 없는 참고 자료예요.</li></ul>
+  <table class="eum-t"><tr><th>소재지</th><td>${esc(addr)}</td></tr></table>
+  <div class="eum-calc"><div class="eum-ch"><b>산출정보</b><span>규제 법령 기준일: ${O && O.date ? O.date : '확인 필요'}</span></div>
+  <div class="eum-cb">${eumRing(o.b, '#1f6fd1', '건폐율', 100)}${eumRing(o.f, '#e05a00', '용적률', (o.lawMax && o.lawMax[1]) || 1500)}
+  <div class="eum-fl"><div class="big">약 ${fl}층<sup>*</sup></div><small>※ 최대건폐율 기준</small><button id="eumToon" class="gray">만화설명 보기</button></div>${eumBldSVG(o.b, o.f, fl)}</div>
+  <p class="eum-n">* 기재 층수(A) = 용적률(B) ÷ 건폐율(C) — 대지의 최대 건폐율로 지었을 때 쌓을 수 있는 층수를 대략 계산한 값 (${o.f}% ÷ ${o.b}% = ${o.b ? (o.f / o.b).toFixed(2) : '-'} → 약 ${fl}층)</p>
+  <div id="eumToonBox" class="eum-toon" ${EUM.toon ? '' : 'hidden'}>${eumToon(o.b, o.f, A)}</div></div>
+  <table class="eum-t"><tr><th>전체면적</th><td colspan="2"><b>${U.fmt(A, 1)}㎡</b></td></tr>
+  ${rows.map(r => `<tr><td>${esc(r.zk)}지역</td><td>${r.a ? U.fmt(r.a, 1) + '㎡' : '-'}</td><td>${A && r.o ? `최대 건축면적 ${U.fmt(r.a * r.o.b / 100, 0)}㎡ · 최대 연면적(용적률 산정) ${U.fmt(r.a * r.o.f / 100, 0)}㎡` : ''}</td></tr>`).join('')}
+  <tr><td colspan="3" class="muted">산출면적 기준일: ${today} (열람일) · 면적은 공부상 면적(없으면 도면 계산값) 기준</td></tr></table>
+  <h4 class="eum-h4">규제 법령</h4><table class="eum-t eum-reg"><tr><th>용도지역지구</th><th>건폐율(조례)</th><th>용적률(조례)</th></tr>
+  ${rows.map(r => { const q = r.o; if (!q) return ''; const st = ST_TXT[q.st]; return `<tr><td>${esc(r.zk)}지역</td><td><b>${q.b}%</b> 이하<small>${esc(q.law)}${q.bArt ? ' ' + esc(q.bArt) : ''}${q.lawMax ? ` · 법정 상한 ${q.lawMax[0]}%` : ''}</small></td><td><b>${q.f}%</b> 이하<small>${esc(q.law)}${q.fArt ? ' ' + esc(q.fArt) : ''}${q.lawMax ? ` · 법정 상한 ${q.lawMax[1]}%` : ''}</small></td></tr><tr class="stl"><td colspan="3"><span style="color:${st[1]}">● ${st[0]}</span>${q.note ? ' · ' + esc(q.note) : ''}</td></tr>`; }).join('')}</table>
+  <details class="eum-ord"><summary>조례값 직접 고치기 (${esc(key)})</summary><p class="eum-n">시·군 조례가 바뀌었거나 값이 없으면 여기서 고치세요. 이 컴퓨터(브라우저)에 저장돼요. 조례 원문: <a href="https://www.law.go.kr/자치법규/${encodeURIComponent((O && O.law) || key + ' 도시계획 조례')}" target="_blank" rel="noopener">국가법령정보센터</a> · <a href="https://www.elis.go.kr" target="_blank" rel="noopener">자치법규정보시스템</a></p>
+  <table class="eum-t">${rows.map(r => `<tr><td>${esc(r.zk)}지역</td><td>건폐율 <input class="ordb" data-z="${esc(r.zk)}" type="number" value="${r.o ? r.o.b : ''}" style="width:64px">%</td><td>용적률 <input class="ordf" data-z="${esc(r.zk)}" type="number" value="${r.o ? r.o.f : ''}" style="width:72px">%</td></tr>`).join('')}</table>
+  <button id="eumOrdSave" class="red">저장</button> <button id="eumOrdReset" class="gray">기본값으로</button></details>
+  <p class="eum-n">근거: 국토계획법 제77조·제78조, 시행령 제84조·제85조 (법정 범위) → 실제 한도는 ${esc(key)} 도시·군계획 조례. 지구단위계획구역·정비구역이면 그 결정 내용이 우선하고, 공개공지·리모델링 등 완화 규정은 반영하지 않았어요.</p>`;
+  return h;
+}
+function eumToon(b, f, A) {
+  const a = A || 100, ba = a * b / 100, fa = a * f / 100;
+  return `<div class="eum-tg"><div><svg viewBox="0 0 160 120" width="160"><rect x="10" y="10" width="140" height="100" fill="#f6efd9" stroke="#b9a36a"/><rect x="${80 - 70 * Math.sqrt(b / 100)}" y="${60 - 50 * Math.sqrt(b / 100)}" width="${140 * Math.sqrt(b / 100)}" height="${100 * Math.sqrt(b / 100)}" fill="#a9c8ea" stroke="#4d7fb5"/><text x="80" y="64" text-anchor="middle" font-size="12" font-weight="700">${b}%</text></svg><p><b>① 건폐율</b> 하늘에서 내려다볼 때 대지(${U.fmt(a, 0)}㎡)에서 건물이 덮는 비율. 최대 ${U.fmt(ba, 0)}㎡까지 덮을 수 있어요.</p></div>
+  <div><svg viewBox="0 0 160 120" width="160">${Array.from({ length: Math.min(8, Math.max(1, Math.round(f / b))) }, (_, i) => `<rect x="55" y="${100 - (i + 1) * 11}" width="50" height="10" fill="#f2c29b" stroke="#e05a00"/>`).join('')}<text x="80" y="116" text-anchor="middle" font-size="11">층 바닥면적을 모두 더하면</text></svg><p><b>② 용적률</b> 지상층 바닥면적을 모두 더한 연면적이 대지면적의 몇 %인지. 최대 ${U.fmt(fa, 0)}㎡ (${f}%).</p></div>
+  <div><svg viewBox="0 0 160 120" width="160"><text x="80" y="50" text-anchor="middle" font-size="20" font-weight="800" fill="#333">${f} ÷ ${b}</text><text x="80" y="82" text-anchor="middle" font-size="18" fill="#e05a00">≈ ${b ? (f / b).toFixed(1) : '-'}층</text></svg><p><b>③ 층수 어림</b> 건물을 최대한 넓게(건폐율 꽉 채워) 지으면 용적률 ÷ 건폐율 만큼 쌓을 수 있어요. 덜 넓게 지으면 더 높게 쌓을 수 있지만 높이·일조 제한을 받아요.</p></div></div>`;
+}
+// ---------- 관련정보 ----------
+const CHR_LBL = { ldCodeNm: '법정동', regstrSeCodeNm: '대장 구분', mnnmSlno: '지번', stdrYear: '기준연도', stdrMt: '기준월', lndcgrCodeNm: '지목', lndpclAr: '토지면적(㎡)', prposArea1Nm: '용도지역1', prposArea2Nm: '용도지역2', ladUseSittnNm: '토지이용상황', tpgrphHgCodeNm: '지형 높이', tpgrphFrmCodeNm: '지형 형상', roadSideCodeNm: '도로 접면', pblntfPclnd: '공시지가(원/㎡)', lastUpdtDt: '자료 갱신일' };
+function eumSiteRing(E) {
+  if (!E.site || !DATA) return null;
+  return E.site.parts[0].map(p => { const t = llToTM(DATA.P, ...U.tmInverse(E.P, p[0] + E.o[0], p[1] + E.o[1])); return [t[0] - DATA.ox, t[1] - DATA.oy]; });
+}
+function eumInfoPage(E) {
+  const ch = E.chr || {}, pr = E.site ? E.site.props : {};
+  const hist = (E.prices || []).filter(p => p.pblntfPclnd || p.pblntfPc).map(p => [String(p.stdrYear || ''), +(p.pblntfPclnd || p.pblntfPc)]).sort((a, b) => a[0].localeCompare(b[0]));
+  if (!hist.length && +pr.jiga) hist.push([String(pr.gosi_year || ''), +pr.jiga]);
+  const A = +ch.lndpclAr || 0;
+  let chart = '';
+  if (hist.length > 1) { const W = 560, H = 180, mx = Math.max(...hist.map(h => h[1])), mn = Math.min(...hist.map(h => h[1])) * 0.9, X = (i) => 50 + i * (W - 70) / (hist.length - 1), Y = (v) => H - 25 - (v - mn) / (mx - mn || 1) * (H - 50);
+    chart = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px"><path d="${hist.map((h, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(h[1])).join('')}" fill="none" stroke="#1f4e8c" stroke-width="2"/>${hist.map((h, i) => `<circle cx="${X(i)}" cy="${Y(h[1])}" r="3" fill="#1f4e8c"/><text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#666">${esc(h[0])}</text>`).join('')}<text x="${X(hist.length - 1)}" y="${Y(hist[hist.length - 1][1]) - 8}" text-anchor="end" font-size="11" font-weight="700">${hist[hist.length - 1][1].toLocaleString()}원</text></svg>`; }
+  const keys = Object.keys(ch).filter(k => ch[k] !== '' && ch[k] != null && !/Code$|^pnu$|^ldCode$/.test(k));
+  // 건축물 (불러온 수치지도에서 필지 안 건물)
+  let bld = '<p class="eum-n">3D 수치지도를 이 위치로 불러오면 필지 안 건물을 수치지도에서 찾아 보여줘요.</p>';
+  const ring = eumSiteRing(E);
+  if (ring && DATA && DATA.buildings) {
+    const F = { parts: [ring] }, bs = [];
+    for (const f of DATA.buildings) { const r = f.parts[0]; let cx = 0, cy = 0; for (const p of r) { cx += p[0]; cy += p[1]; } cx /= r.length; cy /= r.length; if (!inRings(F, cx, cy)) continue; bs.push({ name: f.props.name || f.props.anno || '-', kind: T.KIND[f.props.kind] || '-', fl: T.floorsOf(f.props), a: Math.abs(U.area2(r)) / 2 }); }
+    bld = bs.length ? `<table class="eum-t"><tr><th>건물 이름</th><th>종류</th><th>층수(지상)</th><th>바닥면적(도면)</th></tr>${bs.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.kind)}</td><td>${b.fl}층</td><td>${U.fmt(b.a, 1)}㎡</td></tr>`).join('')}<tr><td colspan="3"><b>합계</b> (현재 건폐율 약 ${A ? U.fmt(bs.reduce((s, b) => s + b.a, 0) / A * 100, 1) : '-'}%, 용적률 약 ${A ? U.fmt(bs.reduce((s, b) => s + b.a * b.fl, 0) / A * 100, 1) : '-'}%)</td><td>${U.fmt(bs.reduce((s, b) => s + b.a, 0), 1)}㎡</td></tr></table>` : '<p class="eum-n">수치지도에서 이 필지 안 건물을 찾지 못했어요 (빈 땅이거나 수치지도 범위 밖).</p>';
+  }
+  return `<div class="eum-h"><h2>관련정보</h2><span>${esc(pr.addr || E.it.label)}</span></div>
+  <h4 class="eum-h4">개별공시지가</h4>${hist.length ? `<table class="eum-t"><tr><th>기준연도</th><th>공시지가(원/㎡)</th><th>필지 전체 (면적 × 단가)</th></tr>${hist.slice().reverse().map(h => `<tr><td>${esc(h[0])}</td><td>${h[1].toLocaleString()}</td><td>${A ? Math.round(h[1] * A).toLocaleString() + '원' : '-'}</td></tr>`).join('')}</table>${chart}` : '<p class="eum-n">공시지가 자료를 받지 못했어요.</p>'}
+  <h4 class="eum-h4">토지 특성 (국가중점 토지특성)</h4>${keys.length ? `<table class="eum-t">${keys.map(k => `<tr><th>${esc(CHR_LBL[k] || k)}</th><td>${esc(String(ch[k]))}</td></tr>`).join('')}</table>` : '<p class="eum-n">토지특성 자료를 받지 못했어요.</p>'}
+  <h4 class="eum-h4">건축물 정보</h4>${bld}
+  <p class="eum-n">건축물대장(허가일·사용승인일·구조·용도 상세)은 <a href="https://cloud.eais.go.kr" target="_blank" rel="noopener">세움터</a>, 실거래가는 <a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템</a>에서 확인하세요.</p>`;
+}
+// ---------- 도시계획 ----------
+function eumCityPage(E) {
+  const s = E.site, rel = (z) => { if (!s) return '주변'; if (inRings(z, (s.bbox[0] + s.bbox[2]) / 2, (s.bbox[1] + s.bbox[3]) / 2)) return '포함'; for (const r of s.parts) for (const p of r) if (inRings(z, p[0], p[1])) return '저촉'; return '주변'; };
+  const grp = { zone: '용도지역', line: '용도지구 · 구역 · 지구단위계획', fac: '도시·군계획시설' }, by = {};
+  for (const z of E.zones) { const n = featName(z.props); if (!n) continue; const k = z.props._kind; (by[k] = by[k] || new Map()); const r = rel(z), prev = by[k].get(n); const rank = { 포함: 0, 저촉: 1, 주변: 2 }; if (!prev || rank[r] < rank[prev]) by[k].set(n, r); }
+  let h = `<div class="eum-h"><h2>도시계획</h2><span>확인도면 범위 안 도시·군관리계획 (축척 1/${E.scale.toLocaleString()})</span></div><div class="eum-svg">${eumMap(E, 960, 640)}</div>`;
+  for (const k of ['zone', 'line', 'fac']) { const m = by[k]; h += `<h4 class="eum-h4">${grp[k]}</h4>`; h += m && m.size ? `<table class="eum-t"><tr><th>이름</th><th>대지와의 관계</th></tr>${[...m].sort((a, b) => a[1].localeCompare(b[1])).map(([n, r]) => `<tr><td>${esc(n)}</td><td class="${r === '주변' ? 'muted' : ''}"><b>${r}</b></td></tr>`).join('')}</table>` : '<p class="eum-n">도면 범위 안에서 받은 자료가 없어요.</p>'; }
+  return h + `<p class="eum-n">포함 = 대지 가운데가 들어감, 저촉 = 대지 경계 일부가 걸침, 주변 = 도면 범위 안에 있음. 결정 고시문·지구단위계획 지침 원문은 <a href="https://www.eum.go.kr/web/am/amMain.jsp" target="_blank" rel="noopener">토지이음 고시정보</a>에서 확인하세요.</p>`;
+}
+// ---------- 바로가기 · 안 되는 기능 ----------
+function eumLinksPage(E) {
+  const pnu = E && E.site ? E.site.props.pnu : '', main = 'https://www.eum.go.kr/web/am/amMain.jsp';
+  const L = [
+    ['토지이용계획 원본', pnu ? `https://www.eum.go.kr/web/ar/lu/luLandDet.jsp?pnu=${pnu}&mode=search&isNoScr=script&selGbn=umd` : main, '공식 열람 화면 (같은 필지)'],
+    ['규제법령집', 'https://www.law.go.kr', '국가법령정보센터 · 법령·조례 원문'],
+    ['자치법규 (조례)', 'https://www.elis.go.kr', '시·군 도시계획·건축 조례 원문'],
+    ['고시정보', main, '도시·군관리계획 결정 고시문'],
+    ['용어사전 · 쉬운 규제안내서 · 인허가사례', main, '토지이음 정보마당'],
+    ['주민참여 (의견청취·입안제안)', main, '본인인증 후 토지이음에서 직접'],
+    ['건축물대장', 'https://cloud.eais.go.kr', '세움터'],
+    ['실거래가', 'https://rt.molit.go.kr', '국토교통부 실거래가 공개시스템'],
+    ['부동산 공시가격', 'https://www.realtyprice.kr', '공시가격 알리미']
+  ];
+  const NO = [
+    ['고시정보 (결정 고시문 목록)', '토지이음 자체 데이터베이스라 공개 API가 없고, 화면을 긁어오는 것은 이용약관상 허용되지 않아요.'],
+    ['주민의견청취 공람 · 인터넷 의견청취 · 입안 제안', '본인인증과 공식 제출 절차가 필요한 행정 서비스라 다른 사이트에서 대신할 수 없어요.'],
+    ['공지사항 · 질의회신 · 자료실 · 용어사전 · 쉬운 규제안내서 · 인허가사례', '토지이음이 직접 만든 글·자료라 공개 API가 없고 복제하면 저작권 문제가 있어요. 링크로만 연결했어요.'],
+    ['만화설명 (원본 그림)', '토지이음 저작물이라 그대로 쓸 수 없어 콘타랩 그림으로 새로 그렸어요.'],
+    ['조례 조문 번호 · 값 자동 갱신', '전국 조례를 한 번에 주는 공개 API가 없어요. 부산·서울만 넣었고 나머지는 직접 입력(저장됨)으로 채워요.'],
+    ['실거래가 · 건축물대장 자동 조회', '공공데이터포털 API는 키가 필요하고 브라우저에서 직접 부르면 막혀요(CORS). 중계 서버를 두면 가능해요.'],
+    ['토지이용규제 기본법 시행령 제9조제4항 사항', '공개 API로 제공되지 않아 "-"로 표시해요.']
+  ];
+  return `<div class="eum-h"><h2>바로가기 · 안내</h2></div><table class="eum-t">${L.map(l => `<tr><th>${esc(l[0])}</th><td><a href="${l[1]}" target="_blank" rel="noopener">${esc(l[2])} ↗</a></td></tr>`).join('')}</table>
+  <h4 class="eum-h4">콘타랩에 넣지 못한 기능과 이유</h4><table class="eum-t">${NO.map(n => `<tr><th>${esc(n[0])}</th><td>${esc(n[1])}</td></tr>`).join('')}</table>`;
+}
+function eumPageHook(E, el) {
+  const P = EUM.page || 'plan'; if (P === 'plan') return false;
+  el.innerHTML = P === 'info' ? eumInfoPage(E) : P === 'city' ? eumCityPage(E) : eumLinksPage(E);
+  return true;
+}
+function eumFarBind() {
+  const t = $('#eumToon'); if (t) t.onclick = () => { EUM.toon = !EUM.toon; $('#eumToonBox').hidden = !EUM.toon; };
+  const sv = $('#eumOrdSave'); if (!sv) return;
+  const E = EUM.cur, addr = (E.site && E.site.props.addr) || E.it.label, aw = addr.split(' '), region = { sido: aw[0] || '', sgg: aw[1] && /(시|군|구)$/.test(aw[1]) ? aw[1] : '' }, key = ordKey(region);
+  sv.onclick = () => { const u = ordUser(), m = u[key] || {}; document.querySelectorAll('.ordb').forEach(i => { const f = document.querySelector(`.ordf[data-z="${i.dataset.z}"]`); if (+i.value > 0 && f && +f.value > 0) m[i.dataset.z] = [+i.value, +f.value]; }); u[key] = m; localStorage.setItem('contalab.ord', JSON.stringify(u)); toast('조례값을 저장했어요'); eumRender(); };
+  $('#eumOrdReset').onclick = () => { const u = ordUser(); delete u[key]; localStorage.setItem('contalab.ord', JSON.stringify(u)); eumRender(); };
+}
+function eumNav() { const P = EUM.page || 'plan'; document.querySelectorAll('.eum-nav [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === 'pg:' + P || (P === 'plan' && !/^pg:/.test(b.dataset.go) && b.dataset.go === (EUM.tab || 'law')))); }
+
+// ===================== 지번 하나로 모든 탭 연동 (3D · 대지분석 · 토지이음) =====================
+const LINK = { busy: false, last: '' };
+function linkInputs(label) { for (const id of ['#qJibun', '#jibun', '#eumQ', '#spQ']) { const e = $(id); if (e) e.value = label; } }
+// 토지이음에서 찾은 필지로 대지분석 대지 · 경계를 맞춤
+function linkSiteFromEum() {
+  const E = EUM.cur; if (!E || !DATA) return false;
+  const ring = eumSiteRing(E); if (!ring) return false;
+  let cx = 0, cy = 0; for (const p of ring) { cx += p[0]; cy += p[1]; } cx /= ring.length; cy /= ring.length;
+  const e = DATA.ext; if (cx < e[0] || cx > e[2] || cy < e[1] || cy > e[3]) return false;
+  const F = { parts: [ring] }; if (!inRings(F, cx, cy)) { const t = llToTM(DATA.P, E.it.lat, E.it.lon); cx = t[0] - DATA.ox; cy = t[1] - DATA.oy; }
+  SITE.x = cx; SITE.y = cy; SITE.bound = ring.slice(0, ring.length - (ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? 1 : 0)); SITE.sec = null; SITE.vw = null; SITE.pick = null; SITE.tmp = [];
+  return true;
+}
+function linkRefreshSite() {
+  if ($('#sitePanel').hidden || !DATA) return;
+  try { siteInfo(); siteRender(); siteOnline(); siteStats(); } catch (e) { console.warn(e); }
+}
+// it = {lat, lon, label} (브이월드 지번 검색 결과). from: 'main' | 'eum' | 'site'
+async function linkJibun(it, from) {
+  if (LINK.busy) return; LINK.busy = true; LINK.last = it.label;
+  try {
+    linkInputs(it.label);
+    const pE = eumLookup(it).catch(e => console.warn(e));
+    // 3D: 이미 불러온 범위 안이거나 수치지도 폴더가 연결돼 있으면 같이 옮김
+    let inData = false;
+    if (DATA) { const t = llToTM(DATA.P, it.lat, it.lon), e = DATA.ext, lx = t[0] - DATA.ox, ly = t[1] - DATA.oy; inData = lx >= e[0] && lx <= e[2] && ly >= e[1] && ly <= e[3]; }
+    if (from === 'main' || inData || await dirReady(false)) await openAt(it);
+    else if (from !== 'main') toast('토지이음은 바로 열람해요. 3D·대지분석까지 함께 보려면 첫 화면에서 수치지도 폴더를 한 번 연결해 주세요', 6000);
+    await pE;
+    if (DATA && linkSiteFromEum()) linkRefreshSite();
+  } finally { LINK.busy = false; }
+}
+// 수치지도 안에서 찾은 지번(브이월드 검색 없이)도 토지이음·대지분석에 넘김
+async function linkFromLocal(x, y, label) {
+  if (!DATA) return; const [la, lo] = siteLL(x, y);
+  linkInputs(label); await eumLookup({ lat: la, lon: lo, label }).catch(() => { });
+  if (linkSiteFromEum()) linkRefreshSite();
+}
+// 여러 후보가 나오면 고르게 하는 공통 검색
+async function linkSearch(q, from, resEl) {
+  q = (q || '').trim(); if (resEl) resEl.innerHTML = '';
+  if (!q) { toast('지번을 넣어 주세요 (예: 해운대구 우동 934-2)'); return; }
+  let list; try { busy('지번 찾는 중…'); list = await vwSearch(q); } catch (e) { busy(); if (resEl) resEl.innerHTML = `<small class="warn">지번 검색 실패: ${U.esc(e.message)}</small>`; return; }
+  busy();
+  if (!list.length) { if (resEl) resEl.innerHTML = '<small>찾지 못했어요. 시·군·구를 붙여 보세요 (예: 해운대구 우동 934-2)</small>'; return; }
+  if (list.length === 1) { linkJibun(list[0], from); return; }
+  for (const it of list.slice(0, 10)) { const b = document.createElement('button'); b.textContent = it.label; b.onclick = () => { if (resEl) resEl.innerHTML = ''; linkJibun(it, from); }; resEl && resEl.appendChild(b); }
+}
+function linkInit() {
+  // 토지이음 검색 → 공통 검색
+  $('#eumGo').onclick = () => linkSearch($('#eumQ').value, 'eum', $('#eumRes'));
+  const eq = $('#eumQ'), eq2 = eq.cloneNode(true); eq.replaceWith(eq2); eq2.addEventListener('keydown', e => { if (e.key === 'Enter') linkSearch(eq2.value, 'eum', $('#eumRes')); });
+  // 대지분석 지번 칸
+  $('#spQGo').onclick = () => linkSearch($('#spQ').value, 'site', $('#spQRes'));
+  $('#spQ').addEventListener('keydown', e => { if (e.key === 'Enter') linkSearch($('#spQ').value, 'site', $('#spQRes')); });
+  // 대지분석을 열 때: 연동된 필지가 있으면 그 경계로
+  const bS = $('#bSite'), oldS = bS.onclick; bS.onclick = (ev) => { if (oldS) oldS.call(bS, ev); if (EUM.cur && DATA && SITE.bound.length < 3 && linkSiteFromEum()) linkRefreshSite(); };
+  // 토지이음을 열 때: 이미 연동 검색된 결과가 있으면 그대로, 없으면 3D 대지 위치로
+  $('#bEum').onclick = () => { $('#eumPanel').hidden = false; if (!EUM.cur) { const j = $('#jibun').value.trim() || $('#qJibun').value.trim(); if (j) { $('#eumQ').value = j; linkSearch(j, 'eum', $('#eumRes')); } else if (DATA && SITE.x != null) { const [la, lo] = siteLL(SITE.x, SITE.y); eumLookup({ lat: la, lon: lo, label: '대지분석 대지 위치' }); } } };
+  if (!EUM.cur && !EUM.page) EUM.page = 'plan';
+}
+linkInit();
+Object.assign(window.ContaLab, { link: { linkJibun, linkSearch, linkSiteFromEum } });
 
 }
 
