@@ -5564,9 +5564,9 @@ function eumBldSVG(bcr, far, fl) {
 }
 const eumRing = (v, col, lab, mx = 100) => `<div class="eum-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="50" fill="none" stroke="#eee" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${col}" stroke-width="12" stroke-dasharray="${Math.min(1, v / mx) * 314.16} 400" transform="rotate(-90 60 60)" stroke-linecap="round"/><text x="60" y="58" text-anchor="middle" font-size="13" fill="#666">${lab}</text><text x="60" y="80" text-anchor="middle" font-size="22" font-weight="800" fill="${col}">${v}%</text></svg></div>`;
 function eumFarTab(E, lawA, A, addr, region) {
-  const zks = [...new Set(lawA.map(zKey).filter(Boolean))];
+  const zks = [...new Set(lawA.filter(n => !/\(접함\)/.test(n)).map(zKey).filter(Boolean))];
   if (!zks.length) return '<p class="eum-n">용도지역을 확인하지 못해 건폐율·용적률을 계산할 수 없어요.</p>';
-  const areas = eumZoneAreas(E, A), rows = zks.map(zk => ({ zk, o: ordOf(region, zk), a: (areas.find(q => zKey(q[0]) === zk) || [])[1] || (zks.length === 1 ? A : 0) }));
+  const areas = eumZoneAreas(E, A), rows0 = zks.map(zk => ({ zk, o: ordOf(region, zk), a: (areas.find(q => zKey(q[0]) === zk) || [])[1] || (zks.length === 1 ? A : 0) })), rows = rows0.some(r => r.a > 0) ? rows0.filter(r => r.a > 0) : rows0;
   const main = rows.slice().sort((a, b) => b.a - a.a)[0], o = main.o || { b: 0, f: 0 }, fl = o.b ? Math.floor(o.f / o.b) : 0, key = ordKey(region), O = ORD[key] || ORD[region.sido];
   const today = new Date().toLocaleDateString('ko-KR').replace(/\s/g, '').replace(/\.$/, '');
   let h = `<ul class="eum-red"><li>건폐율·용적률은 단순 계산값이며 실제 건축 계획(건축선, 일조, 주차, 지구단위계획 등)에 따라 달라질 수 있어요.</li><li>용도지역별 면적은 도면 겹침으로 추정한 값이라 합계가 전체면적과 다를 수 있어요.</li><li>법적 효력이 없는 참고 자료예요.</li></ul>
