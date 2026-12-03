@@ -5118,6 +5118,7 @@ function vwCall(base, params, ms = 12000) {
   const d = VW.domain(); if (d) q.set('domain', d);
   return jsonp(`${base}?${q.toString()}`, ms);
 }
+function vwExact(list, q) { const n = (t) => t.replace(/\s|번지/g, ''), k = n(q); const hit = list.filter(it => n(it.label).endsWith(k)); return list.length === 1 ? list[0] : hit.length === 1 ? hit[0] : null; }
 async function vwSearch(query) {
   const r = await vwCall('https://api.vworld.kr/req/search', { service: 'search', request: 'search', version: '2.0', crs: 'EPSG:4326', size: '15', page: '1', query, type: 'address', category: 'parcel' });
   const R = r && r.response; if (!R) throw new Error('응답 없음');
@@ -5194,6 +5195,7 @@ async function quickJibun(qIn) {
   busy();
   if (!list.length) { el.insertAdjacentHTML('beforeend', '<small>찾지 못했어요. 시·군·구를 앞에 붙여 보세요 (예: 해운대구 우동 934-2)</small>'); return; }
   const go = async (it) => { el.innerHTML = `<small>${U.esc(it.label)}</small>`; await linkJibun(it, 'main'); };
+  const ex = vwExact(list, q); if (ex) { go(ex); return; }
   if (list.length === 1) { go(list[0]); return; }
   for (const it of list.slice(0, 10)) { const b = document.createElement('button'); b.textContent = it.label; b.onclick = () => go(it); el.appendChild(b); }
 }
@@ -5858,7 +5860,7 @@ async function linkSearch(q, from, resEl) {
   let list; try { busy('지번 찾는 중…'); list = await vwSearch(q); } catch (e) { busy(); if (resEl) resEl.innerHTML = `<small class="warn">지번 검색 실패: ${U.esc(e.message)}</small>`; return; }
   busy();
   if (!list.length) { if (resEl) resEl.innerHTML = '<small>찾지 못했어요. 시·군·구를 붙여 보세요 (예: 해운대구 우동 934-2)</small>'; return; }
-  if (list.length === 1) { linkJibun(list[0], from); return; }
+  const ex = vwExact(list, q); if (ex) { linkJibun(ex, from); return; }
   for (const it of list.slice(0, 10)) { const b = document.createElement('button'); b.textContent = it.label; b.onclick = () => { if (resEl) resEl.innerHTML = ''; linkJibun(it, from); }; resEl && resEl.appendChild(b); }
 }
 function linkInit() {
